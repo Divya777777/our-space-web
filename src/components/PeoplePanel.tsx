@@ -33,9 +33,9 @@ export function PeoplePanel({ room }: { room: Room }) {
     </div>}
     {others.length > 1 && !call.activeCode && <div className="inset row" style={{ padding: 12 }}>
       <span className="center" style={{ width: 38, height: 38, borderRadius: '50%', background: 'var(--lav-soft)', color: 'var(--lav)' }}><Icon name="users" size={18} /></span>
-      <div className="grow"><p className="h3">Call the room</p><p className="tiny muted">Rings everyone together</p></div>
-      <IconButton size="sm" icon="phone" label="Voice call the room" onClick={() => call.start(room.code, others, false, room.name)} />
-      <IconButton size="sm" icon="video" label="Video call the room" onClick={() => call.start(room.code, others, true, room.name)} />
+      <div className="grow"><p className="h3">Call the den</p><p className="tiny muted">Rings everyone together</p></div>
+      <IconButton size="sm" icon="phone" label="Voice call the den" onClick={() => call.start(room.code, others, false, room.name)} />
+      <IconButton size="sm" icon="video" label="Video call the den" onClick={() => call.start(room.code, others, true, room.name)} />
     </div>}
     <div className="list">
       {room.members.map(m => {
@@ -63,7 +63,7 @@ export function InviteCard({ room, quiet }: { room: Room; quiet?: boolean }) {
   const toast = useToast();
   const share = async () => {
     const text = inviteMessage(room.code, room.name);
-    if (navigator.share) { try { await navigator.share({ title: 'Join me on Our Space', text }); return; } catch { /* cancelled */ } }
+    if (navigator.share) { try { await navigator.share({ title: 'Join me on Denzyy', text }); return; } catch { /* cancelled */ } }
     if (await copyText(text)) toast('Invite copied. Paste it in any chat.', { icon: 'copy' });
   };
   if (quiet) return <Button variant="ghost" icon="share" onClick={() => void share()} style={{ alignSelf: 'flex-start' }}>Invite someone</Button>;
@@ -95,7 +95,7 @@ function PersonSheet({ room, person, admin, blocked, onClose, onRemove, onBlock 
   </Sheet>;
   return <Sheet title={person.name} onClose={onClose}>
     <div className="col gap-8">
-      {admin && <Button variant="secondary" icon="logout" onClick={() => void onRemove()}>Remove from room</Button>}
+      {admin && <Button variant="secondary" icon="logout" onClick={() => void onRemove()}>Remove from den</Button>}
       <Button variant="secondary" icon="shield" onClick={() => void onBlock()}>{blocked ? 'Unblock' : 'Block'}</Button>
       <Button variant="quiet-danger" icon="flag" onClick={() => setMode('report')}>Report</Button>
     </div>

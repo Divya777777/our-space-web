@@ -140,7 +140,7 @@ export default function AppleMusicPlayer({ playback, volume = 100, events }: { p
       {song?.artist && <p className="small muted ellipsis">{song.artist}</p>}
       {!joined ? <div className="col gap-8" style={{ marginTop: 6 }}>
         <button type="button" className="btn primary" disabled={am.loading} onClick={() => void join()}>{am.connected ? 'Listen along' : 'Connect Apple Music'}</button>
-        <p className="tiny muted">{am.server === 'off' ? 'Apple Music isn’t switched on for this server yet.' : am.connected ? 'Plays on this computer with your Apple Music, in sync with the room.' : 'Sign in with your Apple Music account once. Everyone listens with their own subscription.'}</p>
+        <p className="tiny muted">{am.server === 'off' ? 'Apple Music isn’t switched on for this server yet.' : am.connected ? 'Plays on this computer with your Apple Music, in sync with the den.' : 'Sign in with your Apple Music account once. Everyone listens with their own subscription.'}</p>
         {am.error && <p className="tiny" style={{ color: 'var(--danger, #ff6b6b)' }}>{am.error}</p>}
       </div> : <>
         <input type="range" aria-label="Song position" min={0} max={Math.max(1, Math.round(length))} step={1} value={Math.min(Math.round(shownTime), Math.round(length) || 0)} onChange={e => user('seek', Number(e.target.value))} style={{ width: '100%', accentColor: '#fa5c7c' }} />

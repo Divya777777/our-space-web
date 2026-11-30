@@ -116,8 +116,8 @@ export function useMoments() {
   const share = useCallback(async (photo: Uint8Array, thumb: Uint8Array, meta: MomentMeta, codes: string[]) => {
     if (!me) throw new Error('Sign in again to share moments.');
     const { people } = await space.api<{ people: Person[] }>(`/moments/recipients?codes=${encodeURIComponent(codes.join(','))}`);
-    if (!people.some(p => p.id !== myId)) throw new Error('Nobody else is in these rooms yet. Invite someone first.');
-    if (!people.some(p => p.id !== myId && (p.key || p.devices?.length))) throw new Error('The people in these rooms need to open Our Space once before they can see moments.');
+    if (!people.some(p => p.id !== myId)) throw new Error('Nobody else is in these dens yet. Invite someone first.');
+    if (!people.some(p => p.id !== myId && (p.key || p.devices?.length))) throw new Error('The people in these dens need to open Denzyy once before they can see moments.');
     const sealed = sealMoment(photo, thumb, meta, people, me, myId);
     const made = await space.api<{ id: string }>('/moments', { codes, ...sealed });
     await refresh();

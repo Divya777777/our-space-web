@@ -1,5 +1,5 @@
 // Netflix / Prime Video watch party. Each person watches on the real site in their own browser with their own
-// subscription; the Our Space extension reports and controls that player, and this page keeps everyone at the same
+// subscription; the Denzyy extension reports and controls that player, and this page keeps everyone at the same
 // moment by talking over the call's data channel (peer to peer). Nothing about what you watch goes to our server.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { PartyMessage } from '../components/Call';
@@ -81,7 +81,7 @@ const env = import.meta.env as Record<string, string | undefined>;
 /** The published Chrome Web Store listing (Chrome, Edge, Brave, Opera install from here). */
 const CHROME_STORE_ID = 'piogabgjbabmafpglkdfhnjlmmofhlbl';
 export const EXTENSION_URL = (isFirefox ? (env.VITE_FIREFOX_EXTENSION_URL || 'https://addons.mozilla.org/firefox/addon/our-space-watch-together/') : env.VITE_EXTENSION_URL || `https://chromewebstore.google.com/detail/${CHROME_STORE_ID}`) || '';
-/** Safari on a Mac: the "Our Space for Safari" app on the Mac App Store (it carries the Safari extension). Empty until
+/** Safari on a Mac: the "Denzyy for Safari" app on the Mac App Store (it carries the Safari extension). Empty until
  *  that listing is live; Safari then keeps suggesting Chrome, Edge or Firefox. */
 export const SAFARI_URL = env.VITE_SAFARI_EXTENSION_URL || '';
 /** The test download for this browser (until the store listing is live). */
@@ -289,7 +289,7 @@ export function useWatchParty(call: Call, meName: string) {
     wasLive.current = false;
   }, [call.liveWith, service, send, meName]);
 
-  // The Our Space badge on the Netflix / Prime page mirrors the party's status.
+  // The Denzyy badge on the Netflix / Prime page mirrors the party's status.
   const names = Object.values(peers).map(p => p.name.split(' ')[0]).join(' & ');
   const badgeText = !service ? '' : status === 'synced' ? `In sync with ${names || 'everyone'}` : status === 'syncing' ? 'Starting together…' : status === 'choosing' ? 'Pick something — everyone follows' : names ? `Waiting for ${names}…` : 'Waiting for the others…';
   useEffect(() => { extension.send({ type: 'badge', text: badgeText, tone: status === 'synced' ? 'ok' : 'wait' }); }, [badgeText, status]);

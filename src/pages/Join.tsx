@@ -15,7 +15,7 @@ export default function Join() {
   const [error, setError] = useState('');
   const [again, setAgain] = useState(0);
   useEffect(() => {
-    if (!/^[A-Z0-9]{6}$/.test(code)) { setState('error'); setError('That isn’t a valid room code.'); return; }
+    if (!/^[A-Z0-9]{6}$/.test(code)) { setState('error'); setError('That isn’t a valid den code.'); return; }
     if (space.rooms.some(r => r.code === code)) { nav(`/room/${code}`, { replace: true }); return; }
     const abort = new AbortController(); let alive = true;
     (async () => {
@@ -32,7 +32,7 @@ export default function Join() {
             if (r.status === 'declined') { setState('declined'); return; }
           } catch (e) { if (!alive) return; if ((e as { status?: number }).status === 404) throw e; await new Promise(r => setTimeout(r, 2000)); }
         }
-      } catch (e) { if (alive) { setState('error'); setError((e as { status?: number }).status === 404 ? 'We couldn’t find a room with that code. Check it with the person who sent it.' : (e as Error).message); } }
+      } catch (e) { if (alive) { setState('error'); setError((e as { status?: number }).status === 404 ? 'We couldn’t find a den with that code. Check it with the person who sent it.' : (e as Error).message); } }
     })();
     return () => { alive = false; abort.abort(); };
     // Run once per code (and on retry).
@@ -42,10 +42,10 @@ export default function Join() {
   return <div className="page narrow">
     <div className="glass window col gap-20" style={{ padding: 40, marginTop: '8vh', alignItems: 'center', textAlign: 'center' }}>
       <div className={state === 'waiting' ? 'ring' : ''}><Star size={56} glow /></div>
-      <p className="muted small">Room code</p>
+      <p className="muted small">Den code</p>
       <p style={{ fontSize: 32, letterSpacing: '.3em', fontWeight: 600, marginTop: -12 }}>{code || '——'}</p>
       {state === 'asking' && <p className="lead">Asking to join…</p>}
-      {state === 'waiting' && <><h1 className="title">Waiting for the admin</h1><p className="lead">They’ve been told you’re here. This page opens the room by itself as soon as they let you in — you can keep it open in a tab.</p></>}
+      {state === 'waiting' && <><h1 className="title">Waiting for the admin</h1><p className="lead">They’ve been told you’re here. This page opens the den by itself as soon as they let you in — you can keep it open in a tab.</p></>}
       {state === 'declined' && <><h1 className="title">Not this time</h1><p className="lead">The admin didn’t let you in. If that seems wrong, ask them and try again.</p><Button onClick={() => setAgain(n => n + 1)}>Ask again</Button></>}
       {state === 'error' && <><Notice tone="error">{error}</Notice><Button variant="secondary" onClick={() => setEnter(true)}>Enter a different code</Button></>}
       <Button variant="ghost" onClick={() => nav('/')}>Back home</Button>

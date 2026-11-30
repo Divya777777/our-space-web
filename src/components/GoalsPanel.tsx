@@ -168,7 +168,7 @@ function GoalCard({ g, partner, myId, group, onSet, onCheer, onCheerPerson, onJo
       </div>)}
     </div>) : g.owner === 'both' ? (g.invited ? <p className="tiny muted">{partner} asked you to do this together.</p> : <>{bar('me', 'var(--lav)', 'You')}{g.pending ? <p className="tiny muted">{partner} will see this as a request to join.</p> : bar('them', 'var(--mint)', partner)}</>)
       : g.track === 'check' ? null : bar(g.owner === 'me' ? 'me' : 'them', g.owner === 'me' ? 'var(--lav)' : 'var(--mint)', g.owner === 'me' ? 'You' : group && g.ownerName ? first(g.ownerName) : partner)}
-    {phoneOnly && <GetAppPrompt compact text="Your steps count automatically in the Our Space phone app." reason="Steps are counted by your phone’s health app (Google Health Connect or Apple Health), so they need the phone app." />}
+    {phoneOnly && <GetAppPrompt compact text="Your steps count automatically in the Denzyy phone app." reason="Steps are counted by your phone’s health app (Google Health Connect or Apple Health), so they need the phone app." />}
   </div>;
 }
 
@@ -197,7 +197,7 @@ function AddGoal({ draft: d, taken, partner, hasPartner, members, onChange, onCl
   return <Sheet title="Who is it for?" sub={`Step 2 of 2 · ${d.name}`} onClose={onClose} back={() => setStep(1)}
     footer={<Button block busy={busy} onClick={() => void save()}>{d.owner === 'both' ? `Add & invite ${partner}` : 'Add goal'}</Button>}>
     {who('me', 'Just me', `A personal goal. ${partner} can see it and cheer you on.`)}
-    {who('both', 'Both of us', hasPartner ? `Each of you does it. ${partner} gets a request to join.` : 'Invite someone to this room first.', !hasPartner)}
+    {who('both', 'Both of us', hasPartner ? `Each of you does it. ${partner} gets a request to join.` : 'Invite someone to this den first.', !hasPartner)}
     <div className="chips">{spans.map(([k, l]) => <button key={k} className={`chip ${d.span === k ? 'on' : ''}`} onClick={() => set({ span: k })}>{l}</button>)}</div>
     <label className="row gap-8 small"><input type="checkbox" checked={d.remind} onChange={e => set({ remind: e.target.checked })} /> Evening reminder on the phone app if it isn’t done yet</label>
     {error && <Notice tone="error">{error}</Notice>}
@@ -211,14 +211,14 @@ function GoalPeople({ members, value, onChange }: { members: { id: string; name:
   const toggle = (id: string) => onChange(value.includes(id) ? value.filter(x => x !== id) : [...value, id]);
   const first = (n: string) => n.split(' ')[0];
   return <div className="col gap-12">
-    <div className="row between"><span className="tiny muted" style={{ letterSpacing: '.12em', textTransform: 'uppercase' }}>Goal is for</span><span className="small muted">{!value.length ? 'Just you · others can cheer' : all ? 'Everyone in the room' : `You + ${value.length} ${value.length === 1 ? 'person' : 'people'}`}</span></div>
+    <div className="row between"><span className="tiny muted" style={{ letterSpacing: '.12em', textTransform: 'uppercase' }}>Goal is for</span><span className="small muted">{!value.length ? 'Just you · others can cheer' : all ? 'Everyone in the den' : `You + ${value.length} ${value.length === 1 ? 'person' : 'people'}`}</span></div>
     <div className="goal-people">
       <span className="gp-chip me"><Avatar name="You" size={28} />You</span>
       {members.filter(m => value.includes(m.id)).map(m => <button key={m.id} className="gp-chip" onClick={() => toggle(m.id)} aria-label={`Remove ${first(m.name)}`}><Avatar name={m.name} size={28} />{first(m.name)}<Icon name="x" size={13} /></button>)}
       <button className="gp-add" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-label="Add people"><Icon name="plus" size={18} /></button>
     </div>
-    {open && <div className="gp-list" role="group" aria-label="People in this room">
-      <label className="gp-row strong"><span className="center" style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--lav-soft)', color: 'var(--lav)' }}><Icon name="users" size={16} /></span><span className="grow">Everyone in the room</span><input type="checkbox" checked={all} onChange={() => onChange(all ? [] : members.map(m => m.id))} /></label>
+    {open && <div className="gp-list" role="group" aria-label="People in this den">
+      <label className="gp-row strong"><span className="center" style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--lav-soft)', color: 'var(--lav)' }}><Icon name="users" size={16} /></span><span className="grow">Everyone in the den</span><input type="checkbox" checked={all} onChange={() => onChange(all ? [] : members.map(m => m.id))} /></label>
       {members.map(m => <label key={m.id} className="gp-row"><Avatar name={m.name} size={32} /><span className="grow">{m.name}</span><input type="checkbox" checked={value.includes(m.id)} onChange={() => toggle(m.id)} /></label>)}
     </div>}
   </div>;

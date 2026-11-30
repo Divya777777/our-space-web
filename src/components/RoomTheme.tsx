@@ -197,9 +197,9 @@ export function ThemePicker({ value, onPick }: { value: ThemeId; onPick: (id: Th
     <span className="theme-card-text"><b>{t.name}</b><small>{t.line}</small></span>
     {value === t.id && <span className="theme-card-check"><Icon name="check" size={14} /></span>}
   </button>;
-  return <div className="col gap-16" role="radiogroup" aria-label="Room theme">
+  return <div className="col gap-16" role="radiogroup" aria-label="Den theme">
     <div className="col gap-8">
-      <p className="small muted">Worlds · the whole room changes, with characters who react to what you do</p>
+      <p className="small muted">Worlds · the whole den changes, with characters who react to what you do</p>
       <div className="theme-grid worlds">{THEMES.filter(t => t.world).map(card)}</div>
     </div>
     <div className="col gap-8">

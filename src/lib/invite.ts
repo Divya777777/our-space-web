@@ -4,4 +4,4 @@ const SITE = (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://g
 export const inviteLink = (code: string) => `${SITE}/j/${encodeURIComponent(code)}`;
 export const webJoinLink = (code: string) => `${window.location.origin}${import.meta.env.BASE_URL}join?code=${encodeURIComponent(code)}`;
 export const inviteMessage = (code: string, roomName?: string) =>
-  `Come hang out with me in ${roomName ? `“${roomName}”` : 'my space'} on Our Space. Tap to join: ${inviteLink(code)}\n\nOr open Our Space → Join a room → ${code}`;
+  `Come hang out with me in ${roomName ? `“${roomName}”` : 'my den'} on Denzyy. Tap to join: ${inviteLink(code)}\n\nOr open Denzyy → Join a den → ${code}`;

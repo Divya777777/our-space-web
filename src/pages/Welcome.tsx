@@ -28,7 +28,7 @@ export default function Welcome() {
   return <div className="w-page">
     <div className="w-glow" aria-hidden="true" />
     <header className="w-top">
-      <Link to="/" aria-label="Our Space home" style={{ textDecoration: 'none' }}><Wordmark size={20} /></Link>
+      <Link to="/" aria-label="Denzyy home" style={{ textDecoration: 'none' }}><Wordmark size={20} /></Link>
       {ANDROID_LIVE ? <a className="w-link" href={ANDROID_URL} target="_blank" rel="noreferrer">Get the Android app</a>
         : <span className="w-link w-soon">Android app <em>coming soon</em></span>}
     </header>
@@ -36,7 +36,7 @@ export default function Welcome() {
     <div className="w-body">
     <main className="w-main">
       <h1 className="w-title">Watch together,<br />from anywhere.</h1>
-      <p className="w-lead">A private room for you and your person. Press play and it plays for both of you, with a call right on top.</p>
+      <p className="w-lead">A private den for you and your person. Press play and it plays for both of you, with a call right on top.</p>
 
       <div className="w-signin">
         <div ref={slot} className="w-google" style={{ opacity: busy ? .4 : 1 }} aria-busy={busy} />

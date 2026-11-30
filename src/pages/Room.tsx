@@ -127,10 +127,10 @@ export default function RoomPage() {
   const playingNow = !!gate.playback?.playing;
   useEffect(() => {
     const ms = navigator.mediaSession; if (!ms) return;
-    try { ms.playbackState = playingNow ? 'playing' : gate.playback ? 'paused' : 'none'; if (room && gate.playback) ms.metadata = new MediaMetadata({ title: title || room.name, artist: room.name, album: 'Our Space', artwork: [{ src: thumbnail(gate.playback.videoId), sizes: '320x180', type: 'image/jpeg' }] }); } catch { /* unsupported */ }
+    try { ms.playbackState = playingNow ? 'playing' : gate.playback ? 'paused' : 'none'; if (room && gate.playback) ms.metadata = new MediaMetadata({ title: title || room.name, artist: room.name, album: 'Denzyy', artwork: [{ src: thumbnail(gate.playback.videoId), sizes: '320x180', type: 'image/jpeg' }] }); } catch { /* unsupported */ }
   }, [playingNow, title, room?.name, gate.playback?.videoId]);
   // The browser tab shows a dot when there are unread messages, so you notice from another tab.
-  useEffect(() => { document.title = room ? `${unread ? '● ' : ''}${room.name} · Our Space` : 'Our Space'; return () => { document.title = 'Our Space'; }; }, [room?.name, unread]);
+  useEffect(() => { document.title = room ? `${unread ? '● ' : ''}${room.name} · Denzyy` : 'Denzyy'; return () => { document.title = 'Denzyy'; }; }, [room?.name, unread]);
   // Keyboard: Space or K = play / pause for everyone, M = mute yourself on the call (never while typing).
   const keys = useRef<{ toggle?: () => void }>({});
   useEffect(() => {
@@ -165,11 +165,11 @@ export default function RoomPage() {
   // This room's header holds the call's controls, so the floating call pill isn't needed here.
   const setDocked = call.setDocked;
   useEffect(() => { setDocked(code); return () => setDocked(null); }, [setDocked, code]);
-  // Watching Netflix / Prime together: the floating window shows only the call's faces, never the room's YouTube video.
+  // Watching Netflix / Prime together: the floating window shows only the call's faces, never the den's YouTube video.
   const partyOn = !!watch.party.service;
   useWantPip('video', !partyOn && !!gate.playback && (gate.playback.playing || !!pip.slots));
-  if (problem === 'missing') return <Gone text="This room was closed, or the code is wrong." />;
-  if (problem === 'waiting') return <Gone text="You’re not in this room yet." action={<Button onClick={() => nav(`/join?code=${code}`)}>Ask to join</Button>} />;
+  if (problem === 'missing') return <Gone text="This den was closed, or the code is wrong." />;
+  if (problem === 'waiting') return <Gone text="You’re not in this den yet." action={<Button onClick={() => nav(`/join?code=${code}`)}>Ask to join</Button>} />;
   if (!room) return <div className="room"><div className="room-top"><Skeleton h={44} w={260} /></div><div className="stage"><Skeleton h={420} r={30} /></div><div className="side glass"><Skeleton h={600} /></div></div>;
 
   const admin = room.hostId === space.user.id;
@@ -191,7 +191,7 @@ export default function RoomPage() {
     const where = availability(service);
     if (where.ok === 'no') { toast(where.note, { tone: 'error' }); return; }
     if (where.ok === 'maybe') toast(where.note, { tone: 'info' });
-    if (!others.length) { toast('Invite someone to this room first — then watch together.', { tone: 'error' }); return; }
+    if (!others.length) { toast('Invite someone to this den first — then watch together.', { tone: 'error' }); return; }
     // Not installed yet: open the store window on this same click (browsers block it later), and wait.
     // Safari on a Mac can't add the helper: explain and offer the room link instead of downloading anything.
     if (isDesktopSafari) { setInstallFor({ service, host }); return; }
@@ -199,7 +199,7 @@ export default function RoomPage() {
     // An older extension doesn't know this service yet: get the new version (the store updates by itself; the test
     // version is downloaded again).
     if (needsUpdate(service, extension.version)) {
-      toast(`Update the Our Space extension to watch ${SERVICES[service].name} together.`, { tone: 'info', action: { label: 'Get update', run: () => { if (!openStore()) downloadTestVersion(); } } });
+      toast(`Update the Denzyy extension to watch ${SERVICES[service].name} together.`, { tone: 'info', action: { label: 'Get update', run: () => { if (!openStore()) downloadTestVersion(); } } });
       return;
     }
     beginParty(service, host, true);
@@ -246,7 +246,7 @@ export default function RoomPage() {
   const pipPlayer = floating && gate.playback ? <YouTubePlayer key={`pip-${code}`} playback={gate.playback} events={{ onStarted: () => setLiveIn(pip.slots) }} follow={mainTime} /> : null;
 
   const theme = themeId(room.theme);
-  // Someone started a live game while you're on this room's call (on any tab): "Kabir started Scribble · Join".
+  // Someone started a live game while you're on this den's call (on any tab): "Kabir started Scribble · Join".
   const onThisCall = call.activeCode === code && call.liveWith > 0;
   const g = room.games;
   const gameOn = onThisCall && g ? ([g.scribble && { kind: 'scribble' as const, ...g.scribble }, g.td && { kind: 'td' as const, ...g.td }].find(x => x && x.by !== space.user.id && !x.players.includes(space.user.id)) || null) : null;
@@ -265,7 +265,7 @@ export default function RoomPage() {
   // showing who's already in it — like WhatsApp's "Tap to join".
   const liveCall = room.call && call.activeId !== room.call.id ? { ...room.call, people: room.call.people.filter(p => p.id !== space.user.id) } : null;
   const joinable = liveCall && liveCall.people.length ? liveCall : null;
-  const joinBar = joinable && <div className="call-join glass" role="region" aria-label="Call going on in this room">
+  const joinBar = joinable && <div className="call-join glass" role="region" aria-label="Call going on in this den">
     <span className="call-join-icon" aria-hidden="true"><Icon name={joinable.video ? 'video' : 'phone'} size={18} /></span>
     <div className="stack" aria-hidden="true">{joinable.people.slice(0, 4).map(p => <Avatar key={p.id} name={p.name} size={30} />)}</div>
     <div className="grow" style={{ minWidth: 0 }}>
@@ -278,13 +278,13 @@ export default function RoomPage() {
     <IconButton icon="back" label="Back home" onClick={() => nav('/')} />
     <div className="grow" style={{ minWidth: 0 }}>
       <h1 className="ellipsis room-name" title={room.name}>{room.name}</h1>
-      <button className="small muted row gap-4" onClick={async () => { if (await copyText(room.code)) toast('Room code copied.', { icon: 'copy' }); }} aria-label={`Copy room code ${room.code}`}><span className="room-code">{room.code}</span> <Icon name="copy" size={13} /></button>
+      <button className="small muted row gap-4" onClick={async () => { if (await copyText(room.code)) toast('Den code copied.', { icon: 'copy' }); }} aria-label={`Copy den code ${room.code}`}><span className="room-code">{room.code}</span> <Icon name="copy" size={13} /></button>
     </div>
     {fullscreenSupported && <IconButton icon={full ? 'collapse' : 'expand'} label={full ? 'Exit full screen' : 'Full screen'} onClick={() => void toggleFullscreen()} />}
-    <div className="stack" aria-label={`${room.members.length} people in this room`}>{room.members.slice(0, 4).map(m => <Avatar key={m.id} name={m.name} size={34} />)}</div>
+    <div className="stack" aria-label={`${room.members.length} people in this den`}>{room.members.slice(0, 4).map(m => <Avatar key={m.id} name={m.name} size={34} />)}</div>
     {others.length > 0 && !call.activeCode && !joinable && <>
-      <IconButton icon="phone" label={others.length > 1 ? 'Voice call the room' : `Voice call ${others[0].name}`} onClick={() => call.start(code, others, false, others.length > 1 ? room.name : others[0].name)} />
-      <IconButton icon="video" label={others.length > 1 ? 'Video call the room' : `Video call ${others[0].name}`} onClick={() => call.start(code, others, true, others.length > 1 ? room.name : others[0].name)} />
+      <IconButton icon="phone" label={others.length > 1 ? 'Voice call the den' : `Voice call ${others[0].name}`} onClick={() => call.start(code, others, false, others.length > 1 ? room.name : others[0].name)} />
+      <IconButton icon="video" label={others.length > 1 ? 'Video call the den' : `Video call ${others[0].name}`} onClick={() => call.start(code, others, true, others.length > 1 ? room.name : others[0].name)} />
     </>}
     {call.activeCode === code && <div className="call-dock" role="group" aria-label="Your call">
       <button className="call-dock-time" onClick={call.open} title="Back to the call"><span className="live-dot" />{call.status}</button>
@@ -294,7 +294,7 @@ export default function RoomPage() {
       <IconButton size="sm" icon="hangup" variant="end" label="End call" onClick={call.hangup} />
       <Button size="sm" variant="secondary" onClick={call.open}>Back to call</Button>
     </div>}
-    <IconButton icon="dots" label="Room options" onClick={() => setMenu(true)} />
+    <IconButton icon="dots" label="Den options" onClick={() => setMenu(true)} />
     <WorldPerch theme={theme} />
   </div>;
 
@@ -318,7 +318,7 @@ export default function RoomPage() {
           <span className="ad-wait-dot" aria-hidden="true" /><p className="h3">{firstName(pb.hold.name)} is watching an ad</p>
           <p className="muted small" style={{ maxWidth: 320 }}>The video waits here and starts again for both of you when the ad ends.</p></div></div>}
         {gate.waiting && <div className="gate"><div className="col gap-16" style={{ alignItems: 'center', textAlign: 'center' }}>
-          <p className="h2">{pb?.updatedBy && pb.updatedBy !== space.user.id ? `${firstName(room.members.find(m => m.id === pb.updatedBy)?.name || 'Someone')} is playing something` : 'This room is playing'}</p>
+          <p className="h2">{pb?.updatedBy && pb.updatedBy !== space.user.id ? `${firstName(room.members.find(m => m.id === pb.updatedBy)?.name || 'Someone')} is playing something` : 'This den is playing'}</p>
           <Button icon="play" onClick={gate.join}>Join in</Button></div></div>}
       </div>
       {playerError && <Notice tone="error">{playerError}</Notice>}
@@ -338,7 +338,7 @@ export default function RoomPage() {
           <IconButton size="sm" icon="next" label="Skip to the next video" disabled={!room.queue?.length} onClick={next} />
           <span className="grow tiny ellipsis" style={{ fontWeight: 600 }}>{title || room.name}</span>
           <IconButton size="sm" icon="volume" label="Close this window and keep playing in the background" onClick={pip.background} />
-          <IconButton size="sm" icon="back" label="Back to the room" onClick={() => { pip.close(); window.focus(); }} />
+          <IconButton size="sm" icon="back" label="Back to the den" onClick={() => { pip.close(); window.focus(); }} />
         </div>
       </div>, pip.slots!.video)}
       {watch.party.invite && !watch.party.service && <PartyInvite invite={watch.party.invite} onJoin={() => pickService(watch.party.invite!.service, false)} onDismiss={watch.dismissInvite} />}
@@ -356,8 +356,8 @@ export default function RoomPage() {
     </section>
     {/* Phones: the panel sits below the video, so a small button jumps to the chat (with a dot for new messages). */}
     <button className="room-jump glass" onClick={() => { setTab('chat'); document.getElementById('room-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} aria-label={unread ? 'Open chat, new messages' : 'Open chat'}><Icon name="chat" size={18} />Chat{unread && <i />}</button>
-    <aside className="side glass" id="room-panel" data-tab={tab} aria-label="Room panel">
-      <div className="side-tabs"><Segments label="Room panel" value={tab} onChange={setTab} options={[
+    <aside className="side glass" id="room-panel" data-tab={tab} aria-label="Den panel">
+      <div className="side-tabs"><Segments label="Den panel" value={tab} onChange={setTab} options={[
         { value: 'chat', label: 'Chat', dot: unread }, { value: 'next', label: 'Up next' },
         { value: 'people', label: 'People', dot: admin && room.requests.length > 0 }, { value: 'goals', label: 'Goals' }, { value: 'play', label: 'Play' },
       ]} /></div>
@@ -371,27 +371,27 @@ export default function RoomPage() {
     </aside>
     {inviteEl}
     {save && <SaveSheet track={save} roomCode={code} onClose={() => setSave(null)} />}
-    {menu && <Sheet title={room.name} sub={admin ? 'You’re the admin of this room.' : undefined} onClose={() => setMenu(false)}>
+    {menu && <Sheet title={room.name} sub={admin ? 'You’re the admin of this den.' : undefined} onClose={() => setMenu(false)}>
       <div className="col gap-8">
         <button className="theme-row" onClick={() => { setMenu(false); setThemes(true); }}>
           <Scene id={theme} />
-          <span className="grow"><b>Room theme</b><small>{THEMES.find(t => t.id === theme)?.name} · tap to change</small></span>
+          <span className="grow"><b>Den theme</b><small>{THEMES.find(t => t.id === theme)?.name} · tap to change</small></span>
           <Icon name="fwd" size={18} />
         </button>
-        {admin && <Button variant="secondary" icon="edit" onClick={() => { setMenu(false); setRename(room.name); }}>Rename room</Button>}
-        <Button variant="secondary" icon="copy" onClick={async () => { if (await copyText(room.code)) toast('Room code copied.', { icon: 'copy' }); }}>Copy room code</Button>
+        {admin && <Button variant="secondary" icon="edit" onClick={() => { setMenu(false); setRename(room.name); }}>Rename den</Button>}
+        <Button variant="secondary" icon="copy" onClick={async () => { if (await copyText(room.code)) toast('Den code copied.', { icon: 'copy' }); }}>Copy den code</Button>
         <Button variant="quiet-danger" icon={admin ? 'trash' : 'logout'} onClick={async () => {
           setMenu(false);
-          if (!(await confirm(admin ? { title: `Delete “${room.name}”?`, body: 'It closes for everyone. Shared playlists in it are removed. This can’t be undone.', confirmLabel: 'Delete room', danger: true } : { title: `Leave “${room.name}”?`, body: 'You can ask to join again with the code.', confirmLabel: 'Leave room', danger: true }))) return;
-          try { const r = await space.deleteRoom(code); toast(r === 'deleted' ? 'Room deleted.' : 'You left the room.'); nav('/'); } catch (e) { fail(e); }
-        }}>{admin ? 'Delete room' : 'Leave room'}</Button>
+          if (!(await confirm(admin ? { title: `Delete “${room.name}”?`, body: 'It closes for everyone. Shared playlists in it are removed. This can’t be undone.', confirmLabel: 'Delete den', danger: true } : { title: `Leave “${room.name}”?`, body: 'You can ask to join again with the code.', confirmLabel: 'Leave den', danger: true }))) return;
+          try { const r = await space.deleteRoom(code); toast(r === 'deleted' ? 'Den deleted.' : 'You left the den.'); nav('/'); } catch (e) { fail(e); }
+        }}>{admin ? 'Delete den' : 'Leave den'}</Button>
       </div>
     </Sheet>}
-    {themes && <Sheet title="Room theme" sub="Sets the mood for everyone in this room." onClose={() => setThemes(false)}>
+    {themes && <Sheet title="Den theme" sub="Sets the mood for everyone in this den." onClose={() => setThemes(false)}>
       <ThemePicker value={theme} onPick={async id => { if (id === theme) return; try { await space.setRoomTheme(code, id); } catch (e) { fail(e); } }} />
     </Sheet>}
-    {rename !== null && <Sheet title="Rename room" onClose={() => setRename(null)} footer={<Button block disabled={!rename.trim()} onClick={async () => { try { await space.renameRoom(code, rename); setRename(null); toast('Renamed.'); } catch (e) { fail(e); } }}>Save</Button>}>
-      <input aria-label="Room name" className="input" maxLength={50} value={rename} onChange={e => setRename(e.target.value)} />
+    {rename !== null && <Sheet title="Rename den" onClose={() => setRename(null)} footer={<Button block disabled={!rename.trim()} onClick={async () => { try { await space.renameRoom(code, rename); setRename(null); toast('Renamed.'); } catch (e) { fail(e); } }}>Save</Button>}>
+      <input aria-label="Den name" className="input" maxLength={50} value={rename} onChange={e => setRename(e.target.value)} />
     </Sheet>}
   </div>;
 }

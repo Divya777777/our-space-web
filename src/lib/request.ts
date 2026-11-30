@@ -42,7 +42,7 @@ export async function jsonRequest<T>(url: string, body?: unknown, token?: string
     if ((failure as { status?: number })?.status === undefined) networkHooks.failure();
     if (!isTransient(failure)) throw failure;
     if (attempt + 1 < attempts) { await pause((options.retryDelayMs ?? 400) * (attempt + 1), signal); continue; }
-    throw Object.assign(new Error('Could not reach Our Space. Check your connection and try again.'), { status: (failure as { status?: number })?.status, cause: failure });
+    throw Object.assign(new Error('Could not reach Denzyy. Check your connection and try again.'), { status: (failure as { status?: number })?.status, cause: failure });
   }
   throw new Error('Could not complete the request.');
 }

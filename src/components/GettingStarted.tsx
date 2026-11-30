@@ -5,11 +5,11 @@ import { Button, IconButton, firstName } from './ui';
 import { Icon, IconName } from './Icon';
 import { OrbitGlobe } from './Space';
 
-/** Shown on Home when the account has no rooms: what Our Space is, in three steps, and how to start. */
+/** Shown on Home when the account has no rooms: what Denzyy is, in three steps, and how to start. */
 export function FirstRun({ onCreate, onJoin }: { onCreate: () => void; onJoin: () => void }) {
   const space = useSpace();
   const steps: [IconName, string, string][] = [
-    ['plus', 'Create a room', 'Give it a name. It’s private — only people you let in can see it.'],
+    ['plus', 'Create a den', 'Give it a name. It’s private — only people you let in can see it.'],
     ['share', 'Invite your person', 'Send them the link or the six-letter code. You approve them once.'],
     ['play', 'Press play together', 'Pick any YouTube video. It plays for both of you at the same moment. Call on top.'],
   ];
@@ -17,14 +17,14 @@ export function FirstRun({ onCreate, onJoin }: { onCreate: () => void; onJoin: (
     <div className="first-run-globe" aria-hidden="true"><OrbitGlobe size={420} /></div>
     <div className="first-run-copy">
       <p className="muted">Welcome, {firstName(space.user.name)}</p>
-      <h2 className="featured-title">Your space<br />is ready.</h2>
+      <h2 className="featured-title">Your den<br />is ready.</h2>
       <ol className="journey">
         {steps.map(([icon, title, body], i) => <li key={title} className={i === 0 ? 'now' : ''}>
           <span className="journey-dot"><Icon name={icon} size={16} stroke={2.2} /></span>
           <span><b>{title}</b><span className="small muted">{body}</span></span>
         </li>)}
       </ol>
-      <div className="row gap-8 wrap"><Button icon="plus" onClick={onCreate}>Create your first room</Button><Button variant="secondary" icon="enter" onClick={onJoin}>I have a code</Button></div>
+      <div className="row gap-8 wrap"><Button icon="plus" onClick={onCreate}>Create your first den</Button><Button variant="secondary" icon="enter" onClick={onJoin}>I have a code</Button></div>
     </div>
   </section>;
 }
@@ -35,9 +35,9 @@ export function Checklist({ onInvite, onPlay }: { onInvite: () => void; onPlay: 
   const space = useSpace();
   const [hidden, setHidden] = useState(() => { try { return localStorage.getItem(KEY) === space.user.id; } catch { return false; } });
   const items: { done: boolean; label: string; hint: string; action?: () => void; cta?: string }[] = [
-    { done: space.rooms.length > 0, label: 'Create a room', hint: 'Done' },
-    { done: space.rooms.some(r => r.members.length > 1), label: 'Invite your person', hint: 'Send the link from a room', action: onInvite, cta: 'Invite' },
-    { done: space.rooms.some(r => !!r.playback), label: 'Watch something together', hint: 'Search YouTube inside a room', action: onPlay, cta: 'Open room' },
+    { done: space.rooms.length > 0, label: 'Create a den', hint: 'Done' },
+    { done: space.rooms.some(r => r.members.length > 1), label: 'Invite your person', hint: 'Send the link from a den', action: onInvite, cta: 'Invite' },
+    { done: space.rooms.some(r => !!r.playback), label: 'Watch something together', hint: 'Search YouTube inside a den', action: onPlay, cta: 'Open den' },
     { done: space.playlists.some(p => p.tracks.length > 0), label: 'Save a favourite', hint: 'Tap the bookmark under the video' },
   ];
   const left = items.filter(i => !i.done).length;

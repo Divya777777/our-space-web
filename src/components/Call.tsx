@@ -433,7 +433,7 @@ export function CallProvider({ children }: React.PropsWithChildren) {
       const target: ActiveCall = {
         code: signal.code, id: callId || `legacy-${signal.id}`, starter: from, mine: false, video: signal.payload.video !== false,
         members: ids.filter(id => id !== latest.current.user.id).map(id => ({ id, name: room?.members.find(m => m.id === id)?.name || 'Member' })),
-        title: group ? (typeof signal.payload.title === 'string' ? signal.payload.title : room?.name || 'Your room') : from.name,
+        title: group ? (typeof signal.payload.title === 'string' ? signal.payload.title : room?.name || 'Your den') : from.name,
         offer: offer && typeof offer.sdp === 'string' && offer.type === 'offer' ? offer : undefined,
       };
       live.current = new Set([from.id]); helloed.current.clear();
@@ -441,7 +441,7 @@ export function CallProvider({ children }: React.PropsWithChildren) {
       if (crossed) { void accept(); return; }
       tone.current = ringtone();
       if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
-        const n = new Notification(group ? `${from.name} is calling ${target.title}` : `${from.name} is calling`, { body: target.video ? 'Video call · Our Space' : 'Voice call · Our Space', icon: `${import.meta.env.BASE_URL}icon-192.png`, tag: 'call-' + target.id, requireInteraction: true });
+        const n = new Notification(group ? `${from.name} is calling ${target.title}` : `${from.name} is calling`, { body: target.video ? 'Video call · Denzyy' : 'Voice call · Denzyy', icon: `${import.meta.env.BASE_URL}icon-192.png`, tag: 'call-' + target.id, requireInteraction: true });
         n.onclick = () => { window.focus(); n.close(); };
       }
       void latest.current.iceServers().then(s => { ice.current = s; }).catch(() => {});
@@ -810,7 +810,7 @@ export function CallProvider({ children }: React.PropsWithChildren) {
   const group = (call?.members.length || 0) > 1 || others.length > 1;
   // 1:30:05 after an hour (it used to say 90:05).
   const clock = `${elapsed >= 3600 ? `${Math.floor(elapsed / 3600)}:` : ''}${String(Math.floor(elapsed / 60) % (elapsed >= 3600 ? 60 : 1e9)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
-  const status = phase === 'incoming' ? (group ? `${firstName(call?.starter.name || '')} is calling the room` : `Incoming ${call?.video ? 'video' : 'voice'} call`)
+  const status = phase === 'incoming' ? (group ? `${firstName(call?.starter.name || '')} is calling the den` : `Incoming ${call?.video ? 'video' : 'voice'} call`)
     : phase === 'outgoing' ? 'Ringing…' : phase === 'connecting' ? 'Connecting…' : phase === 'reconnecting' ? 'Reconnecting…' : group ? `${others.filter(p => p.state === 'connected').length + 1} in call · ${clock}` : clock;
   const controls = <>
     {connected && <IconButton size="lg" icon={muted ? 'micOff' : 'mic'} variant={muted ? 'on' : undefined} label={muted ? 'Unmute' : 'Mute'} onClick={toggleMute} />}
@@ -839,7 +839,7 @@ export function CallProvider({ children }: React.PropsWithChildren) {
   }, [layerShown, connected]);
   const layerEl = layerShown && call ? <div className={`call-layer${uiIdle ? ' ui-idle' : ''}`} role="dialog" aria-label={`Call · ${call.title}`}>
       <div className="call-top">
-        <IconButton icon="down" label="Back to the room, the call continues" onClick={() => setExpanded(false)} />
+        <IconButton icon="down" label="Back to the den, the call continues" onClick={() => setExpanded(false)} />
         {!pip.supported && canFloat && <IconButton icon="pip" label="Float the call over other apps" onClick={() => void floatCall()} />}
         <div className="grow"><p className="h3">{group ? call.title : others[0]?.name || call.title}</p><p className="small muted">{!group && others[0]?.muted && connected ? 'Muted · ' : ''}{status}</p></div>
         {error && <span className="small rose">{error}</span>}

@@ -33,7 +33,7 @@ export function LinkSheet({ onClose }: { onClose: () => void }) {
       </div>
       {expired ? <p className="small muted">This code expired.</p> : <p className="tiny muted">Expires in {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</p>}
       <ol className="steps">
-        <li>Open <b>Our Space</b> on your phone, signed in to the same account.</li>
+        <li>Open <b>Denzyy</b> on your phone, signed in to the same account.</li>
         <li>Go to <b>You → Use chat on a computer</b>, or point your phone’s camera at this code.</li>
         <li>Tap <b>Copy chats</b>. Keep this page open until it’s done.</li>
       </ol>
@@ -43,7 +43,7 @@ export function LinkSheet({ onClose }: { onClose: () => void }) {
     {state.step === 'done' && <div className="col gap-16" style={{ alignItems: 'center', textAlign: 'center', padding: '12px 0' }}>
       <span className="done-badge"><Icon name="check" size={30} stroke={2.4} /></span>
       <p className="h2">{state.messages ? `${state.messages.toLocaleString()} messages copied` : 'You’re all caught up'}</p>
-      <p className="small muted">{state.messages ? `From ${state.rooms} room${state.rooms === 1 ? '' : 's'}. New messages now arrive on your phone and here automatically.` : 'This browser already had everything your phone has.'}</p>
+      <p className="small muted">{state.messages ? `From ${state.rooms} den${state.rooms === 1 ? '' : 's'}. New messages now arrive on your phone and here automatically.` : 'This browser already had everything your phone has.'}</p>
       {state.skipped > 0 && <Notice>{state.skipped} large file{state.skipped === 1 ? ' was' : 's were'} left on your phone to keep the transfer quick.</Notice>}
     </div>}
     {state.step === 'error' && <Notice tone="error">{state.message}</Notice>}

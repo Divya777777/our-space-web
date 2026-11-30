@@ -11,33 +11,33 @@ function Mark({ service, size = 40 }: { service: Service; size?: number }) {
   return <span className="svc-mark" style={{ width: size, height: size, fontSize: size * (len >= 3 ? .3 : .38), background: `linear-gradient(150deg, ${s.from}, ${s.to})` }} aria-hidden="true">{s.mark}</span>;
 }
 
-/** Safari on a Mac: the services need the Our Space helper, which Safari can't add yet. Copy the room link and
+/** Safari on a Mac: the services need the Denzyy helper, which Safari can't add yet. Copy the room link and
  *  open it in Chrome, Edge or Firefox on the same Mac; the call and the room carry on there. */
 function SafariSheet({ name, onClose }: { name: string; onClose: () => void }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { window.prompt('Copy this link', window.location.href); }
   };
-  return <Sheet title={`${name} together`} sub="Open this room in Chrome, Edge or Firefox" onClose={onClose}>
-    <p className="muted">{name} plays in sync through a small Our Space helper that Chrome, Edge, Brave, Opera and Firefox can add. Safari can’t add it yet.</p>
+  return <Sheet title={`${name} together`} sub="Open this den in Chrome, Edge or Firefox" onClose={onClose}>
+    <p className="muted">{name} plays in sync through a small Denzyy helper that Chrome, Edge, Brave, Opera and Firefox can add. Safari can’t add it yet.</p>
     <ol className="install-steps small">
-      <li>Copy this room’s link.</li>
-      <li>Open Chrome, Edge or Firefox on this Mac and paste it. Sign in with the same Google account and you’re back in this room.</li>
+      <li>Copy this den’s link.</li>
+      <li>Open Chrome, Edge or Firefox on this Mac and paste it. Sign in with the same Google account and you’re back in this den.</li>
       <li>Pick {name} there. It takes about a minute the first time.</li>
     </ol>
-    <Button onClick={copy}>{copied ? 'Link copied' : 'Copy room link'}</Button>
+    <Button onClick={copy}>{copied ? 'Link copied' : 'Copy den link'}</Button>
     <button className="btn ghost" onClick={onClose}>Not now</button>
   </Sheet>;
 }
 
-/** Safari on a Mac, once "Our Space for Safari" is on the Mac App Store: install it, switch the extension on, allow it
- *  on Our Space and the streaming site. The sheet moves on by itself as soon as Safari runs the extension here. */
+/** Safari on a Mac, once "Denzyy for Safari" is on the Mac App Store: install it, switch the extension on, allow it
+ *  on Denzyy and the streaming site. The sheet moves on by itself as soon as Safari runs the extension here. */
 function SafariSetupSheet({ name, onClose }: { name: string; onClose: () => void }) {
   return <Sheet title={`Set up ${name} in Safari`} sub="Only the first time" onClose={onClose}>
-    <p className="muted">{name} plays in sync through the small Our Space extension for Safari.</p>
+    <p className="muted">{name} plays in sync through the small Denzyy extension for Safari.</p>
     <ol className="install-steps small">
-      <li>Get <b>Our Space for Safari</b> from the Mac App Store (free) and open it once.</li>
-      <li>In Safari, choose <b>Safari › Settings › Extensions</b> and tick <b>Our Space</b>.</li>
+      <li>Get <b>Denzyy for Safari</b> from the Mac App Store (free) and open it once.</li>
+      <li>In Safari, choose <b>Safari › Settings › Extensions</b> and tick <b>Denzyy</b>.</li>
       <li>When Safari asks, choose <b>Always Allow on These Websites</b> (or allow it on getourspace.com and {name}).</li>
       <li>Come back to this tab. It carries on by itself.</li>
     </ol>
@@ -51,7 +51,7 @@ export function StreamTiles({ onPick }: { onPick: (s: Service) => void }) {
   const list = all ? (Object.keys(SERVICES) as Service[]) : FEATURED;
   const more = Object.keys(SERVICES).length - FEATURED.length;
   // Phones and tablets: streaming services need a computer here (or the phone app), so one quiet line instead of tiles.
-  if (!showStreamTiles) return <p className="stream-note small muted"><Icon name="film" size={16} />Netflix, Prime Video and more play together on a computer, or in the Our Space phone app.</p>;
+  if (!showStreamTiles) return <p className="stream-note small muted"><Icon name="film" size={16} />Netflix, Prime Video and more play together on a computer, or in the Denzyy phone app.</p>;
   return <section className="stream-tiles" aria-label="Watch a streaming service together">
     <div className="row between"><p className="h3">Also watch together on</p><span className="tiny muted">Each of you uses your own account · {isDesktopSafari && !SAFARI_URL ? 'in Chrome, Edge or Firefox' : 'on a computer'}</span></div>
     <div className="stream-row">

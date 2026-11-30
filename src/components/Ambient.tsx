@@ -1,4 +1,4 @@
-// A soft, blurred glow of video thumbnails behind a whole page (the room's video, or on Home the featured room's
+// A soft, blurred glow of video thumbnails behind a whole page (the room's video, or on Home the featured den's
 // videos, one after another with a slow cross-fade). Purely decorative.
 import { useEffect, useState } from 'react';
 import { thumbnail } from '../lib/youtube';

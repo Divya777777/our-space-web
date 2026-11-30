@@ -139,7 +139,7 @@ export function MomentViewer({ moments, startId, onClose, onSnapBack }: { moment
         {(photo || m.thumbUrl) && <img className="mo-photo-bg" src={photo?.url || m.thumbUrl || ''} alt="" aria-hidden="true" />}
         {photo ? <img className="mo-photo" src={photo.url} alt={meta?.caption || `${m.from.name}'s moment`} />
           : m.thumbUrl ? <img className="mo-photo blur" src={m.thumbUrl} alt="" />
-            : <div className="mo-photo mo-cant"><Icon name="lock" size={28} /><p>This browser can’t open this moment.<br />Open it in the Our Space app.</p></div>}
+            : <div className="mo-photo mo-cant"><Icon name="lock" size={28} /><p>This browser can’t open this moment.<br />Open it in the Denzyy app.</p></div>}
         <div className="mo-shade" />
         <div className="mo-bars">{order.map((x, i) => <span key={x.id}><i style={{ width: `${i < index ? 100 : i === index ? progress * 100 : 0}%` }} /></span>)}</div>
         <div className="mo-head">
@@ -308,7 +308,7 @@ export function MomentCapture({ moments, onClose, onShared }: { moments: Moments
   const toggleRoom = (code: string) => setCodes(c => { const cur = c === 'all' ? [] : c; const next = cur.includes(code) ? cur.filter(x => x !== code) : [...cur, code]; return next.length ? next : 'all'; });
   const share = async () => {
     if (!base || busy) return;
-    if (!chosen.length) { toast('Create or join a room first.', { tone: 'error' }); return; }
+    if (!chosen.length) { toast('Create or join a den first.', { tone: 'error' }); return; }
     setBusy(true);
     try {
       const done = applyFilter(base, filter);
@@ -328,7 +328,7 @@ export function MomentCapture({ moments, onClose, onShared }: { moments: Moments
   return createPortal(<div className="mo-snap-scrim" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
     <div className="mo-snap" role="dialog" aria-modal="true" aria-label="Share a moment">
       <div className="mo-snap-main">
-        <div className="row between"><h2 className="h2">Share the moment</h2><span className="small muted">Seen by your rooms for 24 hours</span></div>
+        <div className="row between"><h2 className="h2">Share the moment</h2><span className="small muted">Seen by your dens for 24 hours</span></div>
         <div className="mo-snap-frame">
           {err ? <p className="muted center" style={{ padding: 40 }}>{err}</p>
             : shot ? (preview ? <img src={preview} alt="Your photo with the filter" /> : <div className="skeleton" style={{ width: '100%', height: '100%' }} />)
@@ -356,7 +356,7 @@ export function MomentCapture({ moments, onClose, onShared }: { moments: Moments
               <span className="small">{f.name}</span>
             </button>)}
           </div>
-          {filterById(filter).plus && <p className="small muted">Plus filters are free while Our Space is in early access.</p>}
+          {filterById(filter).plus && <p className="small muted">Plus filters are free while Denzyy is in early access.</p>}
         </div>
         <div className="col gap-8">
           <label htmlFor="mo-caption" className="small muted">Caption</label>
@@ -373,7 +373,7 @@ export function MomentCapture({ moments, onClose, onShared }: { moments: Moments
         <div className="col gap-8">
           <span className="small muted">Share to</span>
           <div className="row wrap gap-8">
-            <button className={`chip ${codes === 'all' ? 'on' : ''}`} aria-pressed={codes === 'all'} onClick={() => setCodes('all')}>All my rooms</button>
+            <button className={`chip ${codes === 'all' ? 'on' : ''}`} aria-pressed={codes === 'all'} onClick={() => setCodes('all')}>All my dens</button>
             {roomList.map(r => <button key={r.code} className={`chip ${codes !== 'all' && codes.includes(r.code) ? 'on' : ''}`} aria-pressed={codes !== 'all' && codes.includes(r.code)} onClick={() => toggleRoom(r.code)}>{r.name}</button>)}
           </div>
         </div>

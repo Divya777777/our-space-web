@@ -14,7 +14,7 @@ export function NotifyPrompt() {
   const dismiss = () => { setHidden(true); try { localStorage.setItem(KEY, '1'); } catch { /* fine */ } };
   return <div className="glass panel row gap-12 notify-prompt" role="status">
     <span className="lav"><Icon name="bell" size={20} /></span>
-    <span className="grow small"><b>Never miss a call.</b> Get calls and messages on this computer, even when Our Space is closed.</span>
+    <span className="grow small"><b>Never miss a call.</b> Get calls and messages on this computer, even when Denzyy is closed.</span>
     <Button size="sm" busy={busy} onClick={async () => { setBusy(true); await enableNotifications(space.api, true); setBusy(false); setHidden(true); }}>Turn on</Button>
     <IconButton size="sm" variant="plain" icon="x" label="Not now" onClick={dismiss} />
   </div>;

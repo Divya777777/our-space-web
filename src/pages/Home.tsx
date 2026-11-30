@@ -46,7 +46,7 @@ export default function Home() {
     {!fresh && <div style={{ marginBottom: 18 }}><NotifyPrompt /></div>}
     {!fresh && <div className="row between wrap gap-16">
       <div className="col gap-4"><p className="muted">{greeting()}, {firstName(space.user.name)}</p><h1 className="display" style={{ fontSize: 40 }}>Where to <b>tonight?</b></h1></div>
-      {!fresh && <div className="row gap-8"><Button variant="secondary" icon="camera" onClick={() => setSnapping(true)}>Share a moment</Button><Button variant="secondary" icon="enter" onClick={() => setSheet('join')}>Join with code</Button><Button icon="plus" onClick={() => setSheet('create')}>Create a room</Button></div>}
+      {!fresh && <div className="row gap-8"><Button variant="secondary" icon="camera" onClick={() => setSnapping(true)}>Share a moment</Button><Button variant="secondary" icon="enter" onClick={() => setSheet('join')}>Join with code</Button><Button icon="plus" onClick={() => setSheet('create')}>Create a den</Button></div>}
     </div>}
     {space.waking && <div style={{ marginTop: 20 }}><Notice icon="moon">Waking up the server… this can take up to 30 seconds after a quiet spell.</Notice></div>}
     {space.error && !space.waking && space.rooms.length === 0 && <div style={{ marginTop: 20 }}><Notice tone="error">{space.error} <button className="lav" onClick={() => void space.refresh()}>Try again</button></Notice></div>}
@@ -61,10 +61,10 @@ export default function Home() {
         : live ? <div key={live.code} className="featured featured-swap">
           <div className="featured-bg"><CoverArt name={live.name} videos={roomVideos(live, space.playlists)} /></div>
           <div className="featured-body">
-            {live.playback?.playing ? <span className="chip-live" style={{ alignSelf: 'flex-start' }}><span className="eq"><i /><i /><i /></span>Playing now</span> : <span className="small muted">{lead ? 'Pick up where you left off' : 'Your shared space'}</span>}
+            {live.playback?.playing ? <span className="chip-live" style={{ alignSelf: 'flex-start' }}><span className="eq"><i /><i /><i /></span>Playing now</span> : <span className="small muted">{lead ? 'Pick up where you left off' : 'Your den'}</span>}
             <h2 className="featured-title">{live.name}</h2>
             <p className="muted">{others.length ? `With ${others.slice(0, 3).map(o => firstName(o.name)).join(', ')}${others.length > 3 ? ` and ${others.length - 3} more` : ''}` : 'Only you so far — invite your person from inside.'}</p>
-            <div className="row gap-16"><Link to={`/room/${live.code}`} className="btn primary"><Icon name="play" size={16} />{live.playback?.playing ? 'Jump back in' : 'Enter room'}</Link><span className="room-code">{live.code}</span></div>
+            <div className="row gap-16"><Link to={`/room/${live.code}`} className="btn primary"><Icon name="play" size={16} />{live.playback?.playing ? 'Jump back in' : 'Enter den'}</Link><span className="room-code">{live.code}</span></div>
           </div>
           <div className="featured-side"><div className="stack">{live.members.slice(0, 5).map(m => <Avatar key={m.id} name={m.name} size={38} />)}</div></div>
         </div>
@@ -72,7 +72,7 @@ export default function Home() {
     </div>
 
     {space.synced && live && ordered.length > 1 && <>
-      <div className="section-head"><h2 className="h2">Your other rooms</h2><Link to="/rooms" className="small">See all</Link></div>
+      <div className="section-head"><h2 className="h2">Your other dens</h2><Link to="/rooms" className="small">See all</Link></div>
       <RoomCircles rooms={ordered.filter(r => r.code !== live.code)} playlists={space.playlists} onPick={setPicked} />
     </>}
 

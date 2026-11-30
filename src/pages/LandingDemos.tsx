@@ -92,7 +92,7 @@ export function SyncDemo() {
 export function CallDemo() {
   const [ref, step] = useChapter(4);
   return <Chapter n={2} tone="mint" kicker="Call while you watch" title="Your faces, right on top of the video." step={step} chapterRef={ref}
-    lines={['Start a voice or video call from your room.', 'Riya picks up. Your faces float over the video.', 'Tap to make the call big for a proper talk…', '…and tap again to go back to watching.']}>
+    lines={['Start a voice or video call from your den.', 'Riya picks up. Your faces float over the video.', 'Tap to make the call big for a proper talk…', '…and tap again to go back to watching.']}>
     <Laptop className="solo">
       <RoomBar live={step >= 1 ? '24:10' : undefined} />
       <div className="dm-video tall"><Scene className="run" />
@@ -135,10 +135,10 @@ export function ChatDemo() {
 export function StreamDemo() {
   const [ref, step] = useChapter(4);
   return <Chapter n={4} tone="red" kicker="Netflix, Prime & more" title="Movie night on Netflix, Prime, Hotstar and more." step={step} chapterRef={ref}
-    lines={['On a computer, pick a service in your room: Netflix, Prime Video, Apple TV+, JioHotstar and five more.', 'Add the small Our Space extension once. That’s all the setup.', 'Each of you watches on your own account, perfectly in sync.', 'And your call floats on top the whole movie.']}>
+    lines={['On a computer, pick a service in your den: Netflix, Prime Video, Apple TV+, JioHotstar and five more.', 'Add the small Denzyy extension once. That’s all the setup.', 'Each of you watches on your own account, perfectly in sync.', 'And your call floats on top the whole movie.']}>
     <Laptop className="solo">
-      <div className="dm-tabs"><span className="dot" /><span className="dot" /><span className="dot" /><span className="dm-tab on">{step === 0 ? 'Our Space' : 'Netflix'}</span>
-        <span className={`dm-ext ${step >= 1 ? 'on' : ''}`}><span className="dm-star" />{step >= 1 ? 'Our Space' : ''}</span></div>
+      <div className="dm-tabs"><span className="dot" /><span className="dot" /><span className="dot" /><span className="dm-tab on">{step === 0 ? 'Denzyy' : 'Netflix'}</span>
+        <span className={`dm-ext ${step >= 1 ? 'on' : ''}`}><span className="dm-star" />{step >= 1 ? 'Denzyy' : ''}</span></div>
       <div className="dm-video tall film">
         <div className="dm-film" />
         {step === 0 && <div className="dm-pick"><p>Watch together on</p><div><span className="n">Netflix</span><span className="p">Prime Video</span><span className="a">Apple TV+</span><span className="h">JioHotstar</span><span className="y">+5 more</span></div></div>}

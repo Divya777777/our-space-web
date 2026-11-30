@@ -62,7 +62,7 @@ export function startLink(api: Api, userId: string, report: (s: LinkState) => vo
 export async function importArchive(bytes: Uint8Array, userId: string) {
   const length = readU32(bytes);
   const manifest = JSON.parse(strFromU8(inflateSync(bytes.subarray(4, 4 + length)))) as Manifest;
-  if (manifest.v !== 1) throw new Error('Update Our Space on your phone, then try again.');
+  if (manifest.v !== 1) throw new Error('Update Denzyy on your phone, then try again.');
   if (manifest.user !== userId) throw new Error('That phone is signed in to a different account.');
   const blob = bytes.subarray(4 + length);
   let messages = 0; const codes: string[] = [];

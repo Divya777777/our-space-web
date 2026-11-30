@@ -65,7 +65,7 @@ export function PipProvider({ children }: React.PropsWithChildren) {
     try { w = await api.requestWindow({ width: 480, height: 300 }); } catch { return false; }
     win.current = w;
     copyStyles(document, w.document);
-    w.document.title = 'Our Space';
+    w.document.title = 'Denzyy';
     w.document.documentElement.classList.add('pip-doc');
     const root = w.document.createElement('div'); root.className = 'pip-root';
     const v = w.document.createElement('div'); v.className = 'pip-video';

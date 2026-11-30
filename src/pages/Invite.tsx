@@ -33,15 +33,15 @@ export default function Invite() {
     <div className="invite-card">
       <Star size={44} />
       <h1>You’re invited.</h1>
-      <p className="muted">Someone saved you a seat in their room on Our Space.</p>
-      <div className="invite-code" aria-label={`Room code ${code.split('').join(' ')}`}>{code}</div>
+      <p className="muted">Someone saved you a seat in their den on Denzyy.</p>
+      <div className="invite-code" aria-label={`Den code ${code.split('').join(' ')}`}>{code}</div>
       {onIos ? <>
-        <a className="btn primary block" href={scheme}>Open in the Our Space app</a>
+        <a className="btn primary block" href={scheme}>Open in the Denzyy app</a>
         {IOS_URL ? <a className="btn secondary block" href={IOS_URL}>Get the app on the App Store</a> : null}
         <a className="invite-alt" href={web}>Join in the browser instead</a>
       </> : <>
-        <p className="small muted">Opening Our Space…</p>
-        <a className="btn primary block" href={`intent://join?code=${code}#Intent;scheme=ourspace;package=com.ourspace.mobile;end`}>Open in the Our Space app</a>
+        <p className="small muted">Opening Denzyy…</p>
+        <a className="btn primary block" href={`intent://join?code=${code}#Intent;scheme=ourspace;package=com.ourspace.mobile;end`}>Open in the Denzyy app</a>
         {ANDROID_LIVE ? <a className="btn secondary block" href={ANDROID_URL}>Get the app on Google Play</a> : null}
         <a className="invite-alt" href={web}>Join in the browser instead</a>
       </>}

@@ -40,7 +40,7 @@ type Space = {
   iceServers: () => Promise<IceServer[]>;
   callInbox: (after: number, cursor?: number, signal?: AbortSignal) => Promise<{ signals: CallSignal[]; cursor: number }>;
   signalCall: (code: string, to: string, type: CallSignal['type'], payload?: Record<string, unknown>) => Promise<void>;
-  /** "Still in this room's call" (every ~15 s while connected), or leave: true on hang-up. */
+  /** "Still in this den's call" (every ~15 s while connected), or leave: true on hang-up. */
   callLive: (code: string, body: { callId: string; video?: boolean; title?: string; leave?: boolean }) => Promise<void>;
 };
 const Context = createContext<Space | null>(null);
@@ -172,13 +172,13 @@ export function SpaceProvider({ children }: React.PropsWithChildren) {
       catch (e) { setError((e as Error).message); }
     },
     async createRoom(name) {
-      if (!name.trim()) throw new Error('Give your room a name.');
+      if (!name.trim()) throw new Error('Give your den a name.');
       const room = await request<Room>('/rooms', { name: name.trim() });
       mergeRoom(room); void loadPlan(); void request<Playlist[]>('/playlists').then(setPlaylists).catch(() => {});
       return room;
     },
     async renameRoom(code, name) {
-      if (!name.trim()) throw new Error('Give your room a name.');
+      if (!name.trim()) throw new Error('Give your den a name.');
       mergeRoom(await request<Room>(`/rooms/${code}`, { name: name.trim() }, 'PATCH'));
       void request<Playlist[]>('/playlists').then(setPlaylists).catch(() => {});
     },
@@ -198,7 +198,7 @@ export function SpaceProvider({ children }: React.PropsWithChildren) {
     },
     async join(code) {
       const clean = code.trim().toUpperCase();
-      if (!/^[A-Z0-9]{6}$/.test(clean)) throw new Error('Enter the six-character room code.');
+      if (!/^[A-Z0-9]{6}$/.test(clean)) throw new Error('Enter the six-character den code.');
       const r = await request<{ approved: boolean }>(`/rooms/${clean}/join`, {});
       if (r.approved) mergeRoom(await request<Room>(`/rooms/${clean}`));
       return r.approved;

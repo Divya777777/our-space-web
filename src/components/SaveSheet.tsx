@@ -26,7 +26,7 @@ export function SaveSheet({ track, roomCode, onClose }: { track: Track; roomCode
   return <Sheet title="Save to a playlist" onClose={onClose}>
     <div className="row inset" style={{ padding: 10 }}><img className="thumb sm" src={thumbnail(track.videoId)} alt="" /><span className="small grow" style={{ fontWeight: 600 }}>{track.title}</span></div>
     {roomCode && <div className="seg" style={{ alignSelf: 'flex-start' }}>
-      <button className={scope === 'room' ? 'on' : ''} onClick={() => setScope('room')}><Icon name="users" size={15} />This room</button>
+      <button className={scope === 'room' ? 'on' : ''} onClick={() => setScope('room')}><Icon name="users" size={15} />This den</button>
       <button className={scope === 'personal' ? 'on' : ''} onClick={() => setScope('personal')}><Icon name="bookmark" size={15} />Just mine</button>
     </div>}
     <div className="col gap-8">{lists.map(p => { const has = p.tracks.some(t => t.videoId === track.videoId); return <button key={p.id} disabled={has || !!busy} className="list-row inset" onClick={() => void save(p.id, p.name)}>

@@ -1,5 +1,5 @@
 // Apple Music on the web (MusicKit on the Web, v3). Each person plays music with their own Apple Music subscription;
-// Our Space only keeps everyone on the same song and second (same rules as YouTube). Non-subscribers hear previews.
+// Denzyy only keeps everyone on the same song and second (same rules as YouTube). Non-subscribers hear previews.
 // Songs in rooms are "am:<catalogue id>"; YouTube videos keep their 11-character ids.
 import { useSyncExternalStore } from 'react';
 
@@ -45,7 +45,7 @@ export function loadMusicKit(api: Api): Promise<MusicKitInstance> {
       const s = document.createElement('script'); s.src = 'https://js-cdn.music.apple.com/musickit/v3/musickit.js'; s.async = true; s.dataset.webComponents = '';
       s.onerror = () => reject(new Error('Apple Music didn’t load. Check your connection and try again.')); document.head.appendChild(s);
     })]);
-    const mk = await window.MusicKit!.configure({ developerToken: token, app: { name: 'Our Space', build: '1.0.0' } });
+    const mk = await window.MusicKit!.configure({ developerToken: token, app: { name: 'Denzyy', build: '1.0.0' } });
     instance = mk; set({ connected: mk.isAuthorized });
     return mk;
   })();

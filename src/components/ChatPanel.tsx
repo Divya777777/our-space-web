@@ -202,13 +202,13 @@ export function ChatPanel({ room, chat, onReport, compact }: { room: Room; chat:
   };
   const react = (item: ChatItem, emoji: string) => { void chat.react(item, item.reactions?.[space.user.id] === emoji ? '' : emoji).catch(e => toast((e as Error).message || 'Couldn’t react.', { tone: 'error' })); };
   const deleteAll = async (item: ChatItem) => {
-    if (!await confirm({ title: 'Delete for everyone?', body: 'It’s removed from this chat for everyone in the room.', confirmLabel: 'Delete for everyone', danger: true })) return;
+    if (!await confirm({ title: 'Delete for everyone?', body: 'It’s removed from this chat for everyone in the den.', confirmLabel: 'Delete for everyone', danger: true })) return;
     try { await chat.deleteForEveryone(item); } catch (e) { toast((e as Error).message || 'Couldn’t delete it.', { tone: 'error' }); }
   };
   const deleteMine = async (item: ChatItem) => {
-    if (await confirm({ title: item.kind === 'image' ? 'Delete this photo for you?' : item.kind === 'file' ? 'Delete this file for you?' : 'Delete this message for you?', body: 'It’s removed from this device only. Everyone else in the room still has it.', confirmLabel: 'Delete for me', danger: true })) chat.deleteForMe(item.id);
+    if (await confirm({ title: item.kind === 'image' ? 'Delete this photo for you?' : item.kind === 'file' ? 'Delete this file for you?' : 'Delete this message for you?', body: 'It’s removed from this device only. Everyone else in the den still has it.', confirmLabel: 'Delete for me', danger: true })) chat.deleteForMe(item.id);
   };
-  // Who's around: a green dot when someone has Our Space open, "last seen" otherwise (two-person rooms, at the top).
+  // Who's around: a green dot when someone has Denzyy open, "last seen" otherwise (two-person rooms, at the top).
   const online = new Set(room.online || []);
   const solo = others.length === 1 ? room.members.find(m => m.id === others[0]) : null;
   // One or many photos / files: each goes as its own message, in order.
@@ -262,10 +262,10 @@ export function ChatPanel({ room, chat, onReport, compact }: { room: Room; chat:
   return <div className={`col chat-drop ${dropping ? 'dropping' : ''}`} style={{ flex: 1, minHeight: 0, gap: 0 }} {...dragProps}>
     {dropping && <div className="drop-hint" aria-hidden="true"><Icon name="paperclip" size={22} />Drop to add</div>}
     <div className={`chat-presence chat-head${pmTo ? ' private' : ''}${compact ? ' compact' : ''}`} ref={pickerRef}>
-        {canPrivate ? <button className="convo-btn" aria-haspopup="listbox" aria-expanded={picker} aria-label={`${pmTo ? `Private chat with ${privateName}` : 'Room chat'}. Choose who to chat with`} onClick={() => setPicker(p => !p)}>
+        {canPrivate ? <button className="convo-btn" aria-haspopup="listbox" aria-expanded={picker} aria-label={`${pmTo ? `Private chat with ${privateName}` : 'Den chat'}. Choose who to chat with`} onClick={() => setPicker(p => !p)}>
           <span className="presence-av">{pmTo ? <><Avatar name={room.members.find(m => m.id === privateTo)?.name || ''} size={30} />{online.has(privateTo!) && <i className="online-dot" />}</> : <Avatar name={room.name} size={30} />}</span>
           <span className="convo-text">
-            <span className="convo-title">{pmTo && <Icon name="lock" size={12} />}{pmTo ? privateName : 'Room chat'}<Icon name="down" size={14} />{elsewhere > 0 && <span className="convo-badge">{elsewhere > 99 ? '99+' : elsewhere}</span>}</span>
+            <span className="convo-title">{pmTo && <Icon name="lock" size={12} />}{pmTo ? privateName : 'Den chat'}<Icon name="down" size={14} />{elsewhere > 0 && <span className="convo-badge">{elsewhere > 99 ? '99+' : elsewhere}</span>}</span>
             <span className="tiny muted">{pmTo ? <><span style={{ color: 'var(--gold, #E6C994)' }}>Private</span> · {online.has(privateTo!) ? <span style={{ color: '#3DD68C' }}>Online</span> : room.lastSeen?.[privateTo!] ? `Last seen ${ago(room.lastSeen[privateTo!])}` : 'Offline'}</> : <>{room.name} · {room.members.length} people · {online.size ? <span style={{ color: '#3DD68C' }}>{online.size} online</span> : 'nobody else online'}</>}</span>
           </span>
         </button>
@@ -278,7 +278,7 @@ export function ChatPanel({ room, chat, onReport, compact }: { room: Room; chat:
         {!pmTo && <IconButton size="sm" variant="plain" icon="qr" label="Bring older chats from your phone (QR code)" onClick={() => setLinking(true)} />}
         {picker && <div className="convo-menu" role="listbox" aria-label="Who to chat with">
           <button role="option" aria-selected={!pmTo} className={!pmTo ? 'on' : ''} onClick={() => openConvo(null)}>
-            <Avatar name={room.name} size={36} /><span className="grow"><b>Room chat</b><span className="tiny muted">Everyone in {room.name} sees these messages</span></span>
+            <Avatar name={room.name} size={36} /><span className="grow"><b>Den chat</b><span className="tiny muted">Everyone in {room.name} sees these messages</span></span>
             {unread[''] ? <span className="convo-badge">{unread['']}</span> : !pmTo ? <Icon name="check" size={16} /> : null}
           </button>
           <span className="convo-sec">Private chats</span>
@@ -293,10 +293,10 @@ export function ChatPanel({ room, chat, onReport, compact }: { room: Room; chat:
     {pmNote && <button className="pm-note" onClick={() => openConvo(pmNote.id)}><Icon name="lock" size={14} /><span className="grow"><b>{pmNote.name}</b> sent you a private message</span><span className="pm-note-open">Open</span></button>}
     <div className="chat" ref={list}>
       {pmTo ? <p className="pm-banner"><Icon name="lock" size={13} />Only you and {privateName} see this chat</p>
-        : <p className="tiny quiet row gap-8" style={{ justifyContent: 'center', padding: '4px 0 10px', textAlign: 'center' }}><Icon name="lock" size={13} />Private. Only people in this room can read it. History stays in this browser.</p>}
+        : <p className="tiny quiet row gap-8" style={{ justifyContent: 'center', padding: '4px 0 10px', textAlign: 'center' }}><Icon name="lock" size={13} />Private. Only people in this den can read it. History stays in this browser.</p>}
       {!hideLink && !compact && !pmTo && <div className="link-cta-wrap"><button className="link-cta" onClick={() => setLinking(true)}>
         <span className="center" style={{ width: 36, height: 36, borderRadius: 12, background: 'rgba(200,182,255,.18)', color: 'var(--lav)', flex: 'none' }}><Icon name="phone" size={18} /></span>
-        <span className="grow"><span className="small" style={{ fontWeight: 600, display: 'block' }}>Bring older chats from your phone</span><span className="tiny muted">Scan a QR code with Our Space on your phone</span></span>
+        <span className="grow"><span className="small" style={{ fontWeight: 600, display: 'block' }}>Bring older chats from your phone</span><span className="tiny muted">Scan a QR code with Denzyy on your phone</span></span>
       </button>
         <button className="link-cta-x" aria-label="Hide this (you can find it under You)" title="Hide (it stays under You)" onClick={() => { setHideLink(true); try { localStorage.setItem('ourspace.hideLinkCta', '1'); } catch { /* fine */ } }}><Icon name="x" size={14} /></button></div>}
       {!chat.loaded && <p className="small muted">Loading messages…</p>}
@@ -325,7 +325,7 @@ export function ChatPanel({ room, chat, onReport, compact }: { room: Room; chat:
     {camera && <CameraSheet onShot={f => stage([f])} onClose={() => setCamera(false)} />}
     {sheet === 'media' && <MediaSheet items={items} names={names} onOpen={(url, name) => setViewer({ url, name })} onClose={() => setSheet(null)} />}
     {sheet === 'starred' && <StarredSheet items={items} starred={chat.starred} names={names} onGo={goTo} onUnstar={id => chat.toggleStar(id)} onClose={() => setSheet(null)} />}
-    {chat.waitingForKeys.length > 0 && <div style={{ marginTop: 10 }}><Notice>{chat.waitingForKeys.map(firstName).join(', ')} will see messages once they open Our Space on an updated app.</Notice></div>}
+    {chat.waitingForKeys.length > 0 && <div style={{ marginTop: 10 }}><Notice>{chat.waitingForKeys.map(firstName).join(', ')} will see messages once they open Denzyy on an updated app.</Notice></div>}
     {allBlocked ? <div style={{ marginTop: 12 }}><Notice icon="lock">You blocked {others.length > 1 ? 'everyone else here' : firstName(room.members.find(m => m.id === others[0])?.name || 'them')}. Messages and calls are off; songs and the room still work. Unblock under People to chat again.</Notice></div> : <>
     {staged.length > 0 && <div className="staged" aria-label="Ready to send">
       {staged.map(x => <div key={x.id} className={`staged-item${x.url ? '' : ' file'}`} title={x.file.name}>

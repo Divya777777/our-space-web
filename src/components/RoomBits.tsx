@@ -37,7 +37,7 @@ export function RoomCarousel({ rooms }: { rooms: Room[] }) {
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
   const go = (i: number) => setAt(Math.max(0, Math.min(rooms.length - 1, i)));
   if (!rooms.length) return null;
-  return <div className="carousel" role="region" aria-roledescription="carousel" aria-label="Your rooms" tabIndex={0}
+  return <div className="carousel" role="region" aria-roledescription="carousel" aria-label="Your dens" tabIndex={0}
     onKeyDown={e => { if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); }}
     onPointerDown={e => { drag.current = { x: e.clientX, moved: false }; }}
     onPointerMove={e => { const d = drag.current; if (d && Math.abs(e.clientX - d.x) > 60) { go(at + (e.clientX < d.x ? 1 : -1)); d.x = e.clientX; d.moved = true; } }}
@@ -52,9 +52,9 @@ export function RoomCarousel({ rooms }: { rooms: Room[] }) {
       </div>; })}
     </div>
     {rooms.length > 1 && <div className="carousel-nav">
-      <IconButton size="sm" icon="back" label="Previous room" disabled={at === 0} onClick={() => go(at - 1)} />
+      <IconButton size="sm" icon="back" label="Previous den" disabled={at === 0} onClick={() => go(at - 1)} />
       <div className="dots">{rooms.map((r, i) => <button key={r.code} aria-label={`Show ${r.name}`} className={i === at ? 'on' : ''} onClick={() => go(i)} />)}</div>
-      <IconButton size="sm" icon="fwd" label="Next room" disabled={at === rooms.length - 1} onClick={() => go(at + 1)} />
+      <IconButton size="sm" icon="fwd" label="Next den" disabled={at === rooms.length - 1} onClick={() => go(at + 1)} />
     </div>}
   </div>;
 }
@@ -69,13 +69,13 @@ export function CreateRoomSheet({ onClose }: { onClose: () => void }) {
   const limit = space.plan.limits && space.plan.usage.rooms >= space.plan.limits.rooms;
   const create = async () => {
     setBusy(true); setError('');
-    try { const room = await space.createRoom(name.trim() || 'Our little universe'); toast('Room created. Invite someone to start.', { icon: 'check' }); onClose(); nav(`/room/${room.code}`); }
-    catch (e) { setError(plusLimit(e) ? 'You’ve reached the free plan’s room limit. Delete a room you no longer use to make a new one.' : (e as Error).message); }
+    try { const room = await space.createRoom(name.trim() || 'Our little universe'); toast('Den created. Invite someone to start.', { icon: 'check' }); onClose(); nav(`/room/${room.code}`); }
+    catch (e) { setError(plusLimit(e) ? 'You’ve reached the free plan’s den limit. Delete a den you no longer use to make a new one.' : (e as Error).message); }
     finally { setBusy(false); }
   };
-  return <Sheet title="Create a room" sub="A private place for you and your people. Only people you approve can come in." onClose={onClose}
-    footer={<Button block busy={busy} onClick={() => void create()}>Create room</Button>}>
-    <div className="field"><label htmlFor="room-name">Room name</label>
+  return <Sheet title="Create a den" sub="A private place for you and your people. Only people you approve can come in." onClose={onClose}
+    footer={<Button block busy={busy} onClick={() => void create()}>Create den</Button>}>
+    <div className="field"><label htmlFor="room-name">Den name</label>
       <input id="room-name" className="input" value={name} maxLength={50} placeholder="Our little universe" onChange={e => setName(e.target.value)} autoFocus onKeyDown={e => { if (e.key === 'Enter') void create(); }} /></div>
     <div className="col gap-8"><div className="row between"><span className="small muted">Need an idea?</span><button className="btn ghost sm" onClick={() => setIdeas(roomIdeas(4, ideas))}>More ideas</button></div>
       <div className="chips">{ideas.map(i => <button key={i} className="chip" onClick={() => setName(i)}>{i}</button>)}</div></div>
@@ -87,10 +87,10 @@ export function CreateRoomSheet({ onClose }: { onClose: () => void }) {
 export function JoinRoomSheet({ onClose, initial = '' }: { onClose: () => void; initial?: string }) {
   const nav = useNavigate();
   const [code, setCode] = useState(initial);
-  return <Sheet title="Join with a code" sub="Ask the person who made the room for its six-character code." onClose={onClose}
+  return <Sheet title="Join with a code" sub="Ask the person who made the den for its six-character code." onClose={onClose}
     footer={<Button block disabled={code.trim().length !== 6} onClick={() => { onClose(); nav(`/join?code=${code.trim().toUpperCase()}`); }}>Ask to join</Button>}>
-    <input aria-label="Room code" className="input code-input" value={code} maxLength={6} autoComplete="off" spellCheck={false} placeholder="ABC123"
+    <input aria-label="Den code" className="input code-input" value={code} maxLength={6} autoComplete="off" spellCheck={false} placeholder="ABC123"
       onChange={e => setCode(e.target.value.replace(/[^a-z0-9]/gi, '').toUpperCase())} onKeyDown={e => { if (e.key === 'Enter' && code.length === 6) { onClose(); nav(`/join?code=${code}`); } }} />
-    <p className="small muted row gap-8"><Icon name="shield" size={16} /> The room’s admin approves you before you can see anything inside.</p>
+    <p className="small muted row gap-8"><Icon name="shield" size={16} /> The den’s admin approves you before you can see anything inside.</p>
   </Sheet>;
 }

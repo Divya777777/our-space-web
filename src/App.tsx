@@ -31,7 +31,7 @@ function Gate() {
   // Invite links work signed in or not: they pick the app, the store or the website by themselves.
   if (location.pathname.startsWith('/j/')) return <Routes><Route path="/j/:code" element={<Invite />} /></Routes>;
   if (!space.signedIn) {
-    // The front page explains Our Space; "Log in" leads to /signin. Every other link (an invite, a room) goes
+    // The front page explains Denzyy; "Log in" leads to /signin. Every other link (an invite, a room) goes
     // straight to sign-in and comes back to where it pointed afterwards.
     if (location.pathname === '/') return <Landing />;
     if (location.pathname === '/join' || location.pathname.startsWith('/room/')) sessionStorage.setItem('ourspace.afterSignIn', location.pathname + location.search);
@@ -62,7 +62,7 @@ function Gate() {
 }
 
 const NAV: { to: string; label: string; icon: IconName }[] = [
-  { to: '/', label: 'Home', icon: 'home' }, { to: '/rooms', label: 'Rooms', icon: 'rooms' },
+  { to: '/', label: 'Home', icon: 'home' }, { to: '/rooms', label: 'Dens', icon: 'rooms' },
   { to: '/library', label: 'Library', icon: 'library' }, { to: '/you', label: 'You', icon: 'user' },
 ];
 function useRequests() { const space = useSpace(); return space.rooms.some(r => r.hostId === space.user.id && r.requests.length > 0); }
@@ -71,7 +71,7 @@ function Rail() {
   const [feedback, setFeedback] = useState(false);
   return <nav className="rail" aria-label="Main">
     <div className="rail-inner glass">
-      <NavLink to="/" className="rail-brand" aria-label="Our Space home"><Star size={30} /></NavLink>
+      <NavLink to="/" className="rail-brand" aria-label="Denzyy home"><Star size={30} /></NavLink>
       {NAV.map(n => <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => isActive ? 'active' : ''}>
         <Icon name={n.icon} size={22} /><span className="tip">{n.label}</span>{n.to === '/rooms' && requests && <span className="badge" />}
       </NavLink>)}
@@ -97,7 +97,7 @@ function NameSetup() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const save = async () => { setBusy(true); setError(''); try { await space.setDisplayName(name); } catch (e) { setError((e as Error).message); } finally { setBusy(false); } };
-  return <Sheet title="What should we call you?" sub="This is the name your people see in rooms, chat and calls." onClose={() => void save()}
+  return <Sheet title="What should we call you?" sub="This is the name your people see in dens, chat and calls." onClose={() => void save()}
     footer={<Button block busy={busy} onClick={() => void save()}>Save name</Button>}>
     <div className="field"><label htmlFor="display-name">Your name</label><input id="display-name" className="input" value={name} maxLength={30} onChange={e => setName(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') void save(); }} /></div>
     {error && <Notice tone="error">{error}</Notice>}

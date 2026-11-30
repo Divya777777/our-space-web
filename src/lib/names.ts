@@ -2,7 +2,7 @@
 const ROOM_IDEAS = [
   'Moonlit lounge', 'Our little universe', 'Late night talks', 'Movie nights', 'Long distance, short hearts', 'Sunday chai club', 'Starlight corner',
   'The cozy couch', 'Rainy day hideout', 'Midnight jam', 'Two moons', 'Popcorn & pillows', 'Study buddies', 'Family ghar', 'Squad hangout',
-  'Golden hour', 'Our secret orbit', 'Velvet sky', 'Weekend vibes', 'The listening room', 'Chill zone', 'Dream deck', 'Sleepless in sync', 'Home away from home',
+  'Golden hour', 'Our secret orbit', 'Velvet sky', 'Weekend vibes', 'The listening den', 'Chill zone', 'Dream deck', 'Sleepless in sync', 'Home away from home',
 ];
 const PLAYLIST_IDEAS = [
   'Late-night favorites', 'Monsoon baarish', 'Sunday chai', 'Road trip anthems', 'Lofi study', 'Us forever', 'Gym beast mode', 'Goa sunset',

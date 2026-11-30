@@ -30,24 +30,24 @@ export default function You() {
   return <div className="page narrow">
     <div className="glass window row gap-20" style={{ padding: 28 }}>
       <Avatar name={space.user.name} size={72} />
-      <div className="grow"><h1 className="title">{space.user.name}</h1><p className="small muted">{space.plan.plan === 'plus' ? 'Our Space Plus' : 'Free plan'}</p></div>
+      <div className="grow"><h1 className="title">{space.user.name}</h1><p className="small muted">{space.plan.plan === 'plus' ? 'Denzyy Plus' : 'Free plan'}</p></div>
       <Button variant="secondary" icon="edit" onClick={() => setEdit(true)}>Edit name</Button>
     </div>
 
     <div className="section-head"><h2 className="h2">Your plan</h2></div>
     <div className="glass panel col gap-16" style={{ padding: 20 }}>
       {limits ? <>
-        <Usage label="Rooms you host" used={space.plan.usage.rooms} max={limits.rooms} />
+        <Usage label="Dens you host" used={space.plan.usage.rooms} max={limits.rooms} />
         <Usage label="Personal playlists" used={space.plan.usage.personalPlaylists} max={limits.personalPlaylists} />
-        <p className="small muted">Watching, calls, private chat, games and goals are free. Plus — with unlimited rooms and playlists — is coming soon.</p>
-      </> : <p className="muted">Plus: unlimited rooms and playlists. Thank you for supporting Our Space.</p>}
+        <p className="small muted">Watching, calls, private chat, games and goals are free. Plus — with unlimited dens and playlists — is coming soon.</p>
+      </> : <p className="muted">Plus: unlimited dens and playlists. Thank you for supporting Denzyy.</p>}
     </div>
 
     <div className="section-head"><h2 className="h2">This browser</h2></div>
     <div className="glass panel list" style={{ padding: 8 }}>
-      {row('bell', 'Notifications on this computer', perm === 'granted' ? 'On — calls, messages and join requests show up on this computer, even when Our Space isn’t open. To turn them off, click the icon left of the address bar → Notifications.' : perm === 'denied' ? 'Off. To turn them on, click the icon left of the address bar → Notifications → Allow, then reload.' : 'Get calls, messages and join requests on this computer, even when Our Space isn’t open.',
+      {row('bell', 'Notifications on this computer', perm === 'granted' ? 'On — calls, messages and join requests show up on this computer, even when Denzyy isn’t open. To turn them off, click the icon left of the address bar → Notifications.' : perm === 'denied' ? 'Off. To turn them on, click the icon left of the address bar → Notifications → Allow, then reload.' : 'Get calls, messages and join requests on this computer, even when Denzyy isn’t open.',
         perm === 'default' ? <Button size="sm" variant="secondary" onClick={async () => { const r = await enableNotifications(space.api, true); setPerm(typeof Notification === 'undefined' ? 'unsupported' : Notification.permission); if (r === 'error') toast('Couldn’t connect notifications. Try again in a moment.', { tone: 'error' }); }}>Turn on</Button> : undefined)}
-      {row('phone', 'Bring chats from your phone', 'Scan a QR code with Our Space on your phone to copy your older private messages here.', <Button size="sm" variant="secondary" onClick={() => setLinking(true)}>Show QR code</Button>)}
+      {row('phone', 'Bring chats from your phone', 'Scan a QR code with Denzyy on your phone to copy your older private messages here.', <Button size="sm" variant="secondary" onClick={() => setLinking(true)}>Show QR code</Button>)}
       {row('lock', 'Private chat on this browser', 'Messages are end-to-end encrypted. New messages arrive here and on your phone automatically.')}
     </div>
 
@@ -60,7 +60,7 @@ export default function You() {
       </button>
       {row('bulb', 'Tell us what should be better', 'An idea, a problem, or something you love', <Button size="sm" variant="secondary" onClick={() => setFeedback(true)}>Write a note</Button>)}
       {row('shield', 'Privacy policy', 'What we keep and why', undefined, `${backendUrl}/privacy`)}
-      {row('book', 'Terms', 'The rules for using Our Space', undefined, `${backendUrl}/terms`)}
+      {row('book', 'Terms', 'The rules for using Denzyy', undefined, `${backendUrl}/terms`)}
       {row('chat', 'Help and support', 'Questions, problems or ideas', undefined, `${backendUrl}/support`)}
     </div>
 
@@ -71,24 +71,24 @@ export default function You() {
 
     {linking && <LinkSheet onClose={() => setLinking(false)} />}
     {feedback && <FeedbackSheet onClose={() => setFeedback(false)} />}
-    {blockedOpen && <Sheet title="Blocked members" sub="Everyone you blocked, in any room. They aren’t told when you block or unblock them." onClose={() => setBlockedOpen(false)}>
+    {blockedOpen && <Sheet title="Blocked members" sub="Everyone you blocked, in any den. They aren’t told when you block or unblock them." onClose={() => setBlockedOpen(false)}>
       {blocked.length ? <div className="list">{blocked.map(b => {
         // The rooms you share with them, so you know who this is.
         const shared = space.rooms.filter(r => r.members.some(m => m.id === b.id)).map(r => r.name);
         return <div key={b.id} className="list-row">
           <Avatar name={b.name} size={40} />
-          <span className="grow" style={{ minWidth: 0 }}><span className="h3 ellipsis" style={{ display: 'block' }}>{b.name}</span><span className="small muted">{shared.length ? `In ${shared.slice(0, 2).join(', ')}${shared.length > 2 ? ` and ${shared.length - 2} more` : ''}` : 'Not in any of your rooms now'}</span></span>
+          <span className="grow" style={{ minWidth: 0 }}><span className="h3 ellipsis" style={{ display: 'block' }}>{b.name}</span><span className="small muted">{shared.length ? `In ${shared.slice(0, 2).join(', ')}${shared.length > 2 ? ` and ${shared.length - 2} more` : ''}` : 'Not in any of your dens now'}</span></span>
           <Button size="sm" variant="secondary" onClick={async () => {
             if (!(await confirm({ title: `Unblock ${b.name}?`, body: 'You’ll see their messages again, and you can call each other.', confirmLabel: 'Unblock' }))) return;
             try { await unblockUser(space.api, b.id); toast(`${b.name} is unblocked.`); } catch (e) { toast((e as Error).message || 'Couldn’t unblock. Try again.', { tone: 'error' }); }
           }}>Unblock</Button>
         </div>;
-      })}</div> : <p className="muted">No one is blocked. You can block someone from a room’s People tab.</p>}
+      })}</div> : <p className="muted">No one is blocked. You can block someone from a den’s People tab.</p>}
     </Sheet>}
-    {edit && <Sheet title="Your name" sub="The name your people see in rooms, chat and calls." onClose={() => setEdit(false)} footer={<Button block onClick={async () => { setError(''); try { await space.setDisplayName(name); setEdit(false); toast('Name saved.'); } catch (e) { setError((e as Error).message); } }}>Save name</Button>}>
+    {edit && <Sheet title="Your name" sub="The name your people see in dens, chat and calls." onClose={() => setEdit(false)} footer={<Button block onClick={async () => { setError(''); try { await space.setDisplayName(name); setEdit(false); toast('Name saved.'); } catch (e) { setError((e as Error).message); } }}>Save name</Button>}>
       <input aria-label="Your name" className="input" maxLength={30} value={name} onChange={e => setName(e.target.value)} />{error && <Notice tone="error">{error}</Notice>}
     </Sheet>}
-    {del && <Sheet title="Delete your account?" sub="This removes your account, the rooms you host and your playlists, on every device. It can’t be undone." onClose={() => setDel(false)}
+    {del && <Sheet title="Delete your account?" sub="This removes your account, the dens you host and your playlists, on every device. It can’t be undone." onClose={() => setDel(false)}
       footer={<Button block variant="danger" disabled={typed !== 'DELETE'} onClick={async () => { try { await space.deleteAccount(); } catch (e) { toast((e as Error).message, { tone: 'error' }); } }}>Delete my account</Button>}>
       <div className="field"><label htmlFor="del">Type DELETE to confirm</label><input id="del" className="input" value={typed} onChange={e => setTyped(e.target.value)} /></div>
     </Sheet>}

@@ -24,7 +24,7 @@ export const FILTERS: FilterDef[] = [
   { id: 'warm', name: 'Warm', plus: false, note: 'Golden skin tones, cosy rooms.' },
   { id: 'film', name: 'Film', plus: false, note: 'Faded blacks and fine grain.' },
   { id: 'mono', name: 'Mono', plus: false, note: 'Black and white, a little punch.' },
-  { id: 'night', name: 'Night', plus: false, note: 'Navy tint in Our Space colours.' },
+  { id: 'night', name: 'Night', plus: false, note: 'Navy tint in Denzyy colours.' },
   { id: 'dreamy', name: 'Dreamy', plus: true, note: 'Soft lavender glow.' },
   { id: 'polaroid', name: 'Polaroid', plus: true, note: 'White instant-photo frame.' },
   { id: 'kira', name: 'Kira Kira', plus: true, note: 'Pastel sky and sparkles.' },

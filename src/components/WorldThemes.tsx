@@ -1,4 +1,4 @@
-// World themes: rooms where every part is dressed for one world, with its own characters (all original to Our Space).
+// World themes: rooms where every part is dressed for one world, with its own characters (all original to Denzyy).
 //   Spellbound — a moonlit tower library. Wick (a candle sprite) keeps you company; Page (a paper bird) carries messages.
 //   Kira Kira  — an anime rooftop at sunset. Mochi (a round, sleepy companion) and Hoshi (a star-hooded kid) live here.
 // This file draws the two backdrops and the characters, and runs the room's reactions (play, pause, messages, someone

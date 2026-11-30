@@ -21,11 +21,11 @@ export function GetAppSheet({ reason, onClose }: { reason: string; onClose: () =
   // One code for both phones is ideal; with only Android listed, point the code at the Play Store.
   const qrTarget = IOS_URL && !ANDROID_URL ? IOS_URL : ANDROID_URL;
   useEffect(() => { if (onAndroid || onIos || !(ANDROID_LIVE || IOS_URL)) return; void QRCode.toString(qrTarget, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0C101C', light: '#F4F1EA' } }).then(setSvg); }, [qrTarget]);
-  return <Sheet title="Get Our Space on your phone" sub={reason} onClose={onClose}>
+  return <Sheet title="Get Denzyy on your phone" sub={reason} onClose={onClose}>
     <div className="col gap-16" style={{ alignItems: 'center', textAlign: 'center' }}>
       {!onAndroid && !onIos && (ANDROID_LIVE || IOS_URL) && <>
         <div className="qr-frame" style={{ width: 200, height: 200, padding: 12 }} dangerouslySetInnerHTML={{ __html: svg }} />
-        <p className="small muted" style={{ maxWidth: 320 }}>Scan with your phone’s camera, then sign in with the same Google account. Your goals, rooms and chats are already there.</p>
+        <p className="small muted" style={{ maxWidth: 320 }}>Scan with your phone’s camera, then sign in with the same Google account. Your goals, dens and chats are already there.</p>
       </>}
       <div className="row gap-8 wrap" style={{ justifyContent: 'center' }}>
         {!onIos && (ANDROID_LIVE ? <a className="btn primary" href={ANDROID_URL} target="_blank" rel="noreferrer"><Icon name="download" size={16} />Google Play</a>
