@@ -25,7 +25,7 @@ export function RoomCard({ room }: { room: Room }) {
     </div>
     <div className="poster-body">
       <h3 className="poster-title">{room.name}</h3>
-      <div className="row between"><span className="small poster-sub ellipsis">{who}</span><div className="stack">{room.members.slice(0, 3).map(m => <Avatar key={m.id} name={m.name} size={24} />)}</div></div>
+      <div className="row between"><span className="small poster-sub ellipsis">{who}</span><div className="stack">{room.members.slice(0, 3).map(m => <Avatar key={m.id} id={m.id} name={m.name} size={24} />)}</div></div>
     </div>
     <span className="poster-play" aria-hidden="true"><Icon name="play" size={18} /></span>
   </Link>;

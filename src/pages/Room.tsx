@@ -267,7 +267,7 @@ export default function RoomPage() {
   const joinable = liveCall && liveCall.people.length ? liveCall : null;
   const joinBar = joinable && <div className="call-join glass" role="region" aria-label="Call going on in this den">
     <span className="call-join-icon" aria-hidden="true"><Icon name={joinable.video ? 'video' : 'phone'} size={18} /></span>
-    <div className="stack" aria-hidden="true">{joinable.people.slice(0, 4).map(p => <Avatar key={p.id} name={p.name} size={30} />)}</div>
+    <div className="stack" aria-hidden="true">{joinable.people.slice(0, 4).map(p => <Avatar key={p.id} id={p.id} name={p.name} size={30} />)}</div>
     <div className="grow" style={{ minWidth: 0 }}>
       <p className="small ellipsis" style={{ fontWeight: 650 }}>{joinable.video ? 'Video' : 'Voice'} call going on</p>
       <p className="tiny muted ellipsis">{listNames(joinable.people.map(p => firstName(p.name)))} {joinable.people.length === 1 ? 'is' : 'are'} in it</p>
@@ -281,7 +281,7 @@ export default function RoomPage() {
       <button className="small muted row gap-4" onClick={async () => { if (await copyText(room.code)) toast('Den code copied.', { icon: 'copy' }); }} aria-label={`Copy den code ${room.code}`}><span className="room-code">{room.code}</span> <Icon name="copy" size={13} /></button>
     </div>
     {fullscreenSupported && <IconButton icon={full ? 'collapse' : 'expand'} label={full ? 'Exit full screen' : 'Full screen'} onClick={() => void toggleFullscreen()} />}
-    <div className="stack" aria-label={`${room.members.length} people in this den`}>{room.members.slice(0, 4).map(m => <Avatar key={m.id} name={m.name} size={34} />)}</div>
+    <div className="stack" aria-label={`${room.members.length} people in this den`}>{room.members.slice(0, 4).map(m => <Avatar key={m.id} id={m.id} name={m.name} size={34} />)}</div>
     {others.length > 0 && !call.activeCode && !joinable && <>
       <IconButton icon="phone" label={others.length > 1 ? 'Voice call the den' : `Voice call ${others[0].name}`} onClick={() => call.start(code, others, false, others.length > 1 ? room.name : others[0].name)} />
       <IconButton icon="video" label={others.length > 1 ? 'Video call the den' : `Video call ${others[0].name}`} onClick={() => call.start(code, others, true, others.length > 1 ? room.name : others[0].name)} />

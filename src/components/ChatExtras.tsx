@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChatItem, fileUrl } from '../lib/chatStore';
-import { EMOJI_CATS, GIPHY_KEY, Gif, gifs, recentEmoji, rememberEmoji, searchEmoji } from '../lib/emoji';
+import { EMOJI_CATS, Gif, gifs, recentEmoji, rememberEmoji, searchEmoji, stickers } from '../lib/emoji';
+import { useSpace } from '../lib/space';
 import { Icon } from './Icon';
 import { Sheet, firstName } from './ui';
 
@@ -11,6 +12,10 @@ export function EmojiPicker({ onPick, onGif, onClose, inline }: { onPick: (e: st
   const box = useRef<HTMLDivElement>(null);
   const [gifList, setGifList] = useState<Gif[] | null>(null);
   const [gifErr, setGifErr] = useState('');
+  const space = useSpace();
+  const [stickerList, setStickerList] = useState<Gif[] | null>(null);
+  const [hidden, setHidden] = useState<string[]>([]);
+  useEffect(() => { if (tab === 'sticker' && !stickerList) void stickers(space.api).then(setStickerList).catch(() => setStickerList([])); }, [tab, stickerList, space.api]);
   useEffect(() => {
     if (inline) return;
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node) && !(e.target as HTMLElement).closest?.('.emoji-toggle')) onClose(); };
@@ -21,19 +26,23 @@ export function EmojiPicker({ onPick, onGif, onClose, inline }: { onPick: (e: st
   useEffect(() => {
     if (tab !== 'gif') return;
     const ctl = new AbortController(); setGifErr('');
-    const t = setTimeout(() => { gifs(q, ctl.signal).then(setGifList).catch(e => { if (!ctl.signal.aborted) setGifErr((e as Error).message); }); }, q ? 300 : 0);
+    const t = setTimeout(() => { gifs(space.api, q, ctl.signal).then(setGifList).catch(e => { if (!ctl.signal.aborted) setGifErr((e as Error).message); }); }, q ? 300 : 0);
     return () => { clearTimeout(t); ctl.abort(); };
-  }, [tab, q]);
+  }, [tab, q, space.api]);
   const pick = (e: string) => { rememberEmoji(e); onPick(e); };
-  const list = q && tab !== 'gif' ? searchEmoji(q) : tab === 'recent' ? recentEmoji() : EMOJI_CATS.find(c => c.id === tab)?.list || [];
+  const list = q && tab !== 'gif' && tab !== 'sticker' ? searchEmoji(q) : tab === 'recent' ? recentEmoji() : EMOJI_CATS.find(c => c.id === tab)?.list || [];
   return <div className={`emoji-pop${inline ? ' inline' : ''}`} ref={box} role="dialog" aria-label="Emoji and GIFs">
-    <div className="emoji-search"><Icon name="search" size={15} /><input autoFocus={!inline} placeholder={tab === 'gif' ? 'Search GIFs' : 'Search emoji (love, lol, pizza…)'} value={q} onChange={e => setQ(e.target.value)} /></div>
+    <div className="emoji-search"><Icon name="search" size={15} /><input autoFocus={!inline} placeholder={tab === 'gif' ? 'Search GIFs' : tab === 'sticker' ? 'Stickers' : 'Search emoji (love, lol, pizza…)'} value={q} onChange={e => setQ(e.target.value)} /></div>
     <div className="emoji-tabs" role="tablist">
       {recentEmoji().length > 0 && <button role="tab" aria-selected={tab === 'recent'} className={tab === 'recent' ? 'on' : ''} onClick={() => setTab('recent')} title="Recent"><Icon name="clock" size={16} /></button>}
       {EMOJI_CATS.map(c => <button key={c.id} role="tab" aria-selected={tab === c.id} className={tab === c.id ? 'on' : ''} onClick={() => setTab(c.id)} title={c.label}>{c.icon}</button>)}
-      {GIPHY_KEY && onGif && <button role="tab" aria-selected={tab === 'gif'} className={`gif-tab ${tab === 'gif' ? 'on' : ''}`} onClick={() => setTab('gif')} title="GIFs">GIF</button>}
+      {onGif && <button role="tab" aria-selected={tab === 'sticker'} className={tab === 'sticker' ? 'on' : ''} onClick={() => setTab('sticker')} title="Stickers">🥰</button>}
+      {onGif && <button role="tab" aria-selected={tab === 'gif'} className={`gif-tab ${tab === 'gif' ? 'on' : ''}`} onClick={() => setTab('gif')} title="GIFs">GIF</button>}
     </div>
-    {tab === 'gif' ? <div className="gif-grid">
+    {tab === 'sticker' && onGif ? <div className="sticker-grid">
+      {!stickerList ? <p className="small muted" style={{ gridColumn: '1 / -1', padding: 12 }}>Loading stickers…</p>
+        : stickerList.filter(g => !hidden.includes(g.id)).map(g => <button key={g.id} className="sticker-btn" onClick={() => onGif(g)} aria-label="Send this sticker"><img src={g.preview} alt="" loading="lazy" onError={() => setHidden(h => [...h, g.id])} /></button>)}
+    </div> : tab === 'gif' ? <div className="gif-grid">
       {gifErr ? <p className="small muted" style={{ padding: 12 }}>{gifErr}</p> : !gifList ? <p className="small muted" style={{ padding: 12 }}>Loading GIFs…</p> : !gifList.length ? <p className="small muted" style={{ padding: 12 }}>No GIFs for that.</p>
         : gifList.map(g => <button key={g.id} className="gif-btn" onClick={() => onGif?.(g)} title={g.title}><img src={g.preview} alt={g.title} loading="lazy" /></button>)}
       <span className="tiny quiet gif-credit">Powered by GIPHY</span>

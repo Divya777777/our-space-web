@@ -893,7 +893,7 @@ export function CallProvider({ children }: React.PropsWithChildren) {
     {!call && error && <div className="toasts" style={{ bottom: 96 }}><div className="toast">{error}<button onClick={() => setError('')}>OK</button></div></div>}
     {call && phase === 'incoming' && <div className="scrim" style={{ zIndex: 95 }}>
       <div className="sheet col gap-20" role="alertdialog" aria-label={status} style={{ padding: 32, alignItems: 'center', textAlign: 'center', width: 'min(380px, 100%)' }}>
-        <div className="ring"><Avatar name={call.starter.name} size={96} /></div>
+        <div className="ring"><Avatar id={call.starter.id} name={call.starter.name} size={96} /></div>
         <div><h2 className="title">{call.title}</h2><p className="muted">{status}</p></div>
         <div className="row gap-24"><div className="col gap-8" style={{ alignItems: 'center' }}><IconButton size="lg" icon="hangup" variant="end" label="Decline" onClick={() => finish(true)} /><span className="small muted">Decline</span></div>
           <div className="col gap-8" style={{ alignItems: 'center' }}><IconButton size="lg" icon={call.video ? 'video' : 'phone'} variant="mint" label="Answer" onClick={() => void accept()} /><span className="small muted">Answer</span></div></div>
@@ -906,7 +906,7 @@ export function CallProvider({ children }: React.PropsWithChildren) {
       <IconButton size="sm" icon="hangup" variant="end" label="End call" onClick={() => finish()} />
     </>} />}
     {inPip && call && createPortal(phase === 'incoming' ? <div className="pip-callview"><div className="pip-ring">
-        <Avatar name={call.starter.name} size={56} />
+        <Avatar id={call.starter.id} name={call.starter.name} size={56} />
         <div style={{ textAlign: 'center' }}><p className="h3 ellipsis">{call.title}</p><p className="tiny muted">{status}</p></div>
         <div className="row gap-16"><IconButton icon="hangup" variant="end" label="Decline" onClick={() => finish(true)} /><IconButton icon={call.video ? 'video' : 'phone'} variant="mint" label="Answer" onClick={() => void accept()} /></div>
       </div></div>
@@ -946,7 +946,7 @@ function GameFace({ f }: { f: Face }) {
   const show = !!f.stream && !f.cameraOff && f.stream.getVideoTracks().length > 0;
   const speaking = useVoice(f.self ? '' : f.id);
   return <div className={`game-face ${speaking ? 'speaking' : ''} ${f.self ? 'self' : ''}`}>
-    {show ? <VideoEl stream={f.stream!} muted /> : <span className="center" style={{ position: 'absolute', inset: 0 }}><Avatar name={f.name} size={44} /></span>}
+    {show ? <VideoEl stream={f.stream!} muted /> : <span className="center" style={{ position: 'absolute', inset: 0 }}><Avatar id={f.id} name={f.name} size={44} /></span>}
     <span className="game-face-name">{f.self ? 'You' : firstName(f.name)}{f.muted && <Icon name="micOff" size={12} />}</span>
   </div>;
 }
@@ -954,7 +954,7 @@ function GameFace({ f }: { f: Face }) {
 const FIT_W = (rows: number, ratio = 1.6) => `calc((100dvh - 172px - ${(rows - 1) * 10}px) / ${rows} * ${ratio})`;
 export function Stage({ others, connected, video, title, status, ringing, layout = 'auto', pinned = null, onPin, speaker = null }: { others: PeerView[]; connected: boolean; video: boolean; title: string; status: string; ringing: CallPeer[]; layout?: Layout; pinned?: string | null; onPin?: (id: string | null) => void; speaker?: string | null }) {
   if (!connected || !others.length) return <div className="call-stage"><div className="col gap-16" style={{ alignItems: 'center' }}>
-    <div className="stack ring">{(others.length ? others : ringing).slice(0, 4).map(p => <Avatar key={p.id} name={p.name} size={104} />)}</div>
+    <div className="stack ring">{(others.length ? others : ringing).slice(0, 4).map(p => <Avatar key={p.id} id={p.id} name={p.name} size={104} />)}</div>
     <p className="title">{title}</p><p className="muted">{status}</p></div></div>;
   const n = others.length;
   // Two people: exactly as before. Groups: grid up to 6 others, speaker view above that or when someone is pinned.
@@ -989,7 +989,7 @@ function PeerTile({ p, video, pinned, onPin }: { p: PeerView; video: boolean; pi
   const tall = live && ratio < 0.9 && !p.screen;
   return <div className={`tile ${speaking ? 'speaking' : ''}${tall ? ' tall' : ''}${p.screen && live ? ' screen' : ''}`} style={tall ? { '--ar': ratio } as React.CSSProperties : undefined}>
     {showVideo && <VideoEl stream={p.stream!} muted remote onPicture={setRatio} veiled={!live} />}
-    <div className={`tile-wait${live ? ' gone' : ''}`}><Avatar name={p.name} size={92} /><span className="small muted">{p.state === 'connected' ? (showVideo ? 'Starting video…' : video ? 'Camera off' : 'On the call') : p.state === 'reconnecting' ? 'Reconnecting…' : 'Connecting…'}</span></div>
+    <div className={`tile-wait${live ? ' gone' : ''}`}><Avatar id={p.id} name={p.name} size={92} /><span className="small muted">{p.state === 'connected' ? (showVideo ? 'Starting video…' : video ? 'Camera off' : 'On the call') : p.state === 'reconnecting' ? 'Reconnecting…' : 'Connecting…'}</span></div>
     <span className="name">{p.muted && <Icon name="micOff" size={13} />}{firstName(p.name)}{p.screen ? '’s screen' : ''}</span>
     {p.weak && p.state === 'connected' && <span className="tile-net"><i />Weak connection</span>}
     {onPin && <button className={`float-pin tile-pin ${pinned ? 'on' : ''}`} onClick={onPin} aria-label={pinned ? `Unpin ${firstName(p.name)}` : `Pin ${firstName(p.name)} as the big picture`} title={pinned ? 'Unpin' : 'Pin as the big picture'}><Icon name="star" size={14} fill={pinned} /></button>}
@@ -1042,7 +1042,7 @@ function MiniCall({ others, spotId, onPin, self, status, title, onOpen, controls
 }
 function PillFace({ p, big, onPick }: { p: PeerView; big: boolean; onPick: () => void }) {
   const speaking = useVoice(p.id);
-  return <button className={`pill-face ${speaking ? 'speaking' : ''} ${big ? 'big' : ''}`} onClick={onPick} aria-label={`Make ${firstName(p.name)} big`} title={firstName(p.name)}><Avatar name={p.name} size={30} /></button>;
+  return <button className={`pill-face ${speaking ? 'speaking' : ''} ${big ? 'big' : ''}`} onClick={onPick} aria-label={`Make ${firstName(p.name)} big`} title={firstName(p.name)}><Avatar id={p.id} name={p.name} size={30} /></button>;
 }
 function VideoEl({ stream, muted, remote, onPicture, veiled }: { stream: MediaStream; muted?: boolean; remote?: boolean; /** Loaded and playing but not drawn yet. */ veiled?: boolean; /** Called with width / height when the first frame arrives and when the picture's shape changes. */ onPicture?: (ratio: number) => void }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -1097,7 +1097,7 @@ function FloatTile({ p, video, pinned, speaking, onPin, onPick }: { p: PeerView;
   return <div className={`float-tile ${speaking ? 'speaking' : ''} ${onPick ? 'pick' : ''}`} onClick={onPick} role={onPick ? 'button' : undefined} tabIndex={onPick ? 0 : undefined} aria-label={onPick ? `Make ${firstName(p.name)} big` : undefined} onKeyDown={onPick ? e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(); } } : undefined}>
     {/* A soft, blurred copy fills the sides when a phone's tall picture sits in a wide window (nothing is cropped). */}
     {showVideo && <div className="float-fill" aria-hidden="true"><VideoEl stream={p.stream!} muted /></div>}
-    {showVideo ? <VideoEl stream={p.stream!} muted /> : <Avatar name={p.name} size={52} />}
+    {showVideo ? <VideoEl stream={p.stream!} muted /> : <Avatar id={p.id} name={p.name} size={52} />}
     <span className="name">{p.muted && <Icon name="micOff" size={11} />}{firstName(p.name)}{pinned && ' · pinned'}</span>
     {onPin && <button className={`float-pin ${pinned ? 'on' : ''}`} onClick={onPin} aria-label={pinned ? `Unpin ${firstName(p.name)}` : `Pin ${firstName(p.name)} as the big face`}><Icon name="star" size={13} fill={pinned} /></button>}
   </div>;

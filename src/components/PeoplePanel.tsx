@@ -26,7 +26,7 @@ export function PeoplePanel({ room }: { room: Room }) {
     {admin && room.requests.length > 0 && <div className="col gap-8">
       <p className="small muted">Waiting to come in</p>
       {room.requests.map(p => <div key={p.id} className="inset row" style={{ padding: 12 }}>
-        <Avatar name={p.name} size={38} /><span className="grow h3 ellipsis" title={p.name}>{firstName(p.name)}</span>
+        <Avatar id={p.id} name={p.name} size={38} /><span className="grow h3 ellipsis" title={p.name}>{firstName(p.name)}</span>
         <Button size="sm" variant="secondary" disabled={busy === p.id} onClick={() => void decide(p.id, false)}>Not now</Button>
         <Button size="sm" busy={busy === p.id} onClick={() => void decide(p.id, true)}>Let them in</Button>
       </div>)}
@@ -41,7 +41,7 @@ export function PeoplePanel({ room }: { room: Room }) {
       {room.members.map(m => {
         const me = m.id === space.user.id; const isBlocked = isBlockedId(blocked, m.id);
         return <div key={m.id} className="list-row" style={{ padding: '10px 8px' }}>
-          <span className="presence-av"><Avatar name={m.name} size={40} />{!me && room.online?.includes(m.id) && <i className="online-dot" title="Online" />}</span>
+          <span className="presence-av"><Avatar id={m.id} name={m.name} size={40} />{!me && room.online?.includes(m.id) && <i className="online-dot" title="Online" />}</span>
           <div className="grow"><p className="h3 ellipsis">{m.name}{me && <span className="muted" style={{ fontWeight: 400 }}> (you)</span>}</p><p className="tiny muted">{m.id === room.hostId ? 'Admin' : isBlocked ? 'Blocked' : 'Member'}{!me && !isBlocked && (room.online?.includes(m.id) ? <span style={{ color: 'var(--mint)' }}> · Online</span> : '')}</p></div>
           {!me && !call.activeCode && !isBlocked && <>
             <IconButton size="sm" variant="plain" icon="phone" label={`Voice call ${m.name}`} onClick={() => call.start(room.code, [m], false, m.name)} />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSpace } from '../lib/space';
+import { useAvatarUrl } from '../lib/avatars';
 import { backendUrl } from '../lib/account';
 import { unblockUser, useBlocked } from '../lib/safety';
 import { Avatar, Button, Notice, Sheet, useConfirm, useToast } from '../components/ui';
@@ -26,12 +27,34 @@ export default function You() {
     const body = <><span className="center" style={{ width: 40, height: 40, borderRadius: 12, background: 'rgba(255,255,255,.06)', flex: 'none' }}><Icon name={icon} /></span><span className="grow"><span className="h3" style={{ display: 'block' }}>{title}</span><span className="small muted">{sub}</span></span>{action}</>;
     return href ? <a className="list-row" href={href} target="_blank" rel="noreferrer" style={{ color: 'var(--text)' }}>{body}<Icon name="fwd" size={16} /></a> : <div className="list-row">{body}</div>;
   };
+  // Profile picture: centre square, 320 px JPEG. Removing it brings your initials back.
+  const myPhoto = useAvatarUrl(space.user.id);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const savePhoto = async (file: File | null) => {
+    setPhotoBusy(true);
+    try {
+      if (!file) { await space.setPhoto(null); toast('Picture removed'); return; }
+      const bmp = await createImageBitmap(file);
+      const side = Math.min(bmp.width, bmp.height), c = document.createElement('canvas'); c.width = 320; c.height = 320;
+      c.getContext('2d')!.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 320, 320); bmp.close?.();
+      await space.setPhoto(c.toDataURL('image/jpeg', 0.82).split(',')[1]);
+      toast('Picture updated');
+    } catch (e) { toast((e as Error).message || 'That picture couldn’t be used. Try another one.', { tone: 'error' }); }
+    finally { setPhotoBusy(false); }
+  };
   const limits = space.plan.limits;
   return <div className="page narrow">
     <div className="glass window row gap-20" style={{ padding: 28 }}>
-      <Avatar name={space.user.name} size={72} />
+      <label className="you-photo" title={myPhoto ? 'Change your picture' : 'Add a picture'} style={{ position: 'relative', cursor: 'pointer', flex: 'none' }}>
+        <Avatar id={space.user.id} name={space.user.name} size={72} />
+        <span style={{ position: 'absolute', right: -2, bottom: -2, width: 26, height: 26, borderRadius: 13, background: 'var(--lav)', color: 'var(--void)', display: 'grid', placeItems: 'center', border: '2px solid var(--void)' }}><Icon name="camera" size={13} /></span>
+        <input type="file" accept="image/*" hidden disabled={photoBusy} onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void savePhoto(f); }} />
+      </label>
       <div className="grow"><h1 className="title">{space.user.name}</h1><p className="small muted">{space.plan.plan === 'plus' ? 'Denzyy Plus' : 'Free plan'}</p></div>
-      <Button variant="secondary" icon="edit" onClick={() => setEdit(true)}>Edit name</Button>
+      <div className="col gap-8">
+        <Button variant="secondary" icon="edit" onClick={() => setEdit(true)}>Edit name</Button>
+        {myPhoto && <Button variant="ghost" size="sm" disabled={photoBusy} onClick={() => void savePhoto(null)}>Remove picture</Button>}
+      </div>
     </div>
 
     <div className="section-head"><h2 className="h2">Your plan</h2></div>
@@ -76,7 +99,7 @@ export default function You() {
         // The rooms you share with them, so you know who this is.
         const shared = space.rooms.filter(r => r.members.some(m => m.id === b.id)).map(r => r.name);
         return <div key={b.id} className="list-row">
-          <Avatar name={b.name} size={40} />
+          <Avatar id={b.id} name={b.name} size={40} />
           <span className="grow" style={{ minWidth: 0 }}><span className="h3 ellipsis" style={{ display: 'block' }}>{b.name}</span><span className="small muted">{shared.length ? `In ${shared.slice(0, 2).join(', ')}${shared.length > 2 ? ` and ${shared.length - 2} more` : ''}` : 'Not in any of your dens now'}</span></span>
           <Button size="sm" variant="secondary" onClick={async () => {
             if (!(await confirm({ title: `Unblock ${b.name}?`, body: 'You’ll see their messages again, and you can call each other.', confirmLabel: 'Unblock' }))) return;

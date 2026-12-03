@@ -263,13 +263,13 @@ export function ChatPanel({ room, chat, onReport, compact }: { room: Room; chat:
     {dropping && <div className="drop-hint" aria-hidden="true"><Icon name="paperclip" size={22} />Drop to add</div>}
     <div className={`chat-presence chat-head${pmTo ? ' private' : ''}${compact ? ' compact' : ''}`} ref={pickerRef}>
         {canPrivate ? <button className="convo-btn" aria-haspopup="listbox" aria-expanded={picker} aria-label={`${pmTo ? `Private chat with ${privateName}` : 'Den chat'}. Choose who to chat with`} onClick={() => setPicker(p => !p)}>
-          <span className="presence-av">{pmTo ? <><Avatar name={room.members.find(m => m.id === privateTo)?.name || ''} size={30} />{online.has(privateTo!) && <i className="online-dot" />}</> : <Avatar name={room.name} size={30} />}</span>
+          <span className="presence-av">{pmTo ? <><Avatar id={privateTo || undefined} name={room.members.find(m => m.id === privateTo)?.name || ''} size={30} />{online.has(privateTo!) && <i className="online-dot" />}</> : <Avatar name={room.name} size={30} />}</span>
           <span className="convo-text">
             <span className="convo-title">{pmTo && <Icon name="lock" size={12} />}{pmTo ? privateName : 'Den chat'}<Icon name="down" size={14} />{elsewhere > 0 && <span className="convo-badge">{elsewhere > 99 ? '99+' : elsewhere}</span>}</span>
             <span className="tiny muted">{pmTo ? <><span style={{ color: 'var(--gold, #E6C994)' }}>Private</span> · {online.has(privateTo!) ? <span style={{ color: '#3DD68C' }}>Online</span> : room.lastSeen?.[privateTo!] ? `Last seen ${ago(room.lastSeen[privateTo!])}` : 'Offline'}</> : <>{room.name} · {room.members.length} people · {online.size ? <span style={{ color: '#3DD68C' }}>{online.size} online</span> : 'nobody else online'}</>}</span>
           </span>
         </button>
-        : solo ? <><span className="presence-av"><Avatar name={solo.name} size={28} />{online.has(solo.id) && <i className="online-dot" />}</span><span className="small" style={{ fontWeight: 600 }}>{firstName(solo.name)}</span><span className="tiny muted">{online.has(solo.id) ? 'Online' : room.lastSeen?.[solo.id] ? `Last seen ${ago(room.lastSeen[solo.id])}` : 'Offline'}</span></>
+        : solo ? <><span className="presence-av"><Avatar id={solo.id} name={solo.name} size={28} />{online.has(solo.id) && <i className="online-dot" />}</span><span className="small" style={{ fontWeight: 600 }}>{firstName(solo.name)}</span><span className="tiny muted">{online.has(solo.id) ? 'Online' : room.lastSeen?.[solo.id] ? `Last seen ${ago(room.lastSeen[solo.id])}` : 'Offline'}</span></>
           : <><span className="presence-av"><Avatar name={room.name} size={28} /></span><span className="small" style={{ fontWeight: 600 }}>{room.name}</span></>}
         <span className="grow" />
         <IconButton size="sm" variant="plain" icon="image" label="Media: photos, files and voice messages" onClick={() => setSheet('media')} />
@@ -283,7 +283,7 @@ export function ChatPanel({ room, chat, onReport, compact }: { room: Room; chat:
           </button>
           <span className="convo-sec">Private chats</span>
           {reachable.map(m => <button key={m.id} role="option" aria-selected={privateTo === m.id && !!pmTo} className={privateTo === m.id && pmTo ? 'on' : ''} onClick={() => openConvo(m.id)}>
-            <span className="presence-av"><Avatar name={m.name} size={36} />{online.has(m.id) && <i className="online-dot" />}</span>
+            <span className="presence-av"><Avatar id={m.id} name={m.name} size={36} />{online.has(m.id) && <i className="online-dot" />}</span>
             <span className="grow" style={{ minWidth: 0 }}><b>{firstName(m.name)}</b><span className="tiny muted ellipsis" style={{ display: 'block' }}>{previews[m.id] || 'No private messages yet'}</span></span>
             <span className="convo-side"><span className="tiny" style={{ color: online.has(m.id) ? '#3DD68C' : 'var(--muted)' }}>{online.has(m.id) ? 'Online' : room.lastSeen?.[m.id] ? ago(room.lastSeen[m.id]) : 'Offline'}</span>{unread[m.id] ? <span className="convo-badge">{unread[m.id]}</span> : null}</span>
           </button>)}

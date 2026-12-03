@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon, IconName } from './Icon';
+import { useAvatarUrl } from '../lib/avatars';
 
 export function Button({ children, variant = 'primary', icon, size, block, busy, className = '', ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'quiet-danger'; icon?: IconName; size?: 'sm'; block?: boolean; busy?: boolean }) {
   return <button type="button" className={`btn ${variant} ${size || ''} ${block ? 'block' : ''} ${className}`} disabled={rest.disabled || busy} {...rest}>
@@ -15,7 +16,11 @@ export function IconButton({ icon, label, size, variant, className = '', iconSiz
 
 const HUES = ['#C8B6FF', '#B6DDCF', '#E6C994', '#F2AAAA', '#A9C8F5', '#F5C2E7'];
 export const hueFor = (s: string) => HUES[[...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length];
-export function Avatar({ name, size = 40, ring }: { name: string; size?: number; ring?: string }) {
+/** A person's picture, or their initials. Pass `id` (a person's id) to show their profile picture. */
+export function Avatar({ name, size = 40, ring, id }: { name: string; size?: number; ring?: string; id?: string }) {
+  const url = useAvatarUrl(id);
+  const [broken, setBroken] = useState('');
+  if (url && broken !== url) return <img className="avatar" src={url} alt="" title={name} onError={() => setBroken(url)} style={{ width: size, height: size, objectFit: 'cover', ...(ring ? { boxShadow: `0 0 0 3px ${ring}` } : {}) }} />;
   const initials = (name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase()).join('') || '?';
   return <span className="avatar" title={name} style={{ width: size, height: size, fontSize: size * 0.38, background: hueFor(name || '?'), ...(ring ? { boxShadow: `0 0 0 3px ${ring}` } : {}) }}>{initials}</span>;
 }

@@ -33,7 +33,7 @@ export function MomentsPile({ moments, onOpen }: { moments: MomentsApi; onOpen: 
     <button className="mo-pile-stack" onClick={() => onOpen(order[0].id)} aria-label={unseen ? `Open ${unseen} new moments` : 'Open moments'}>
       {top.map((m, i) => <span key={m.id} className={`mo-pile-card c${top.length - 1 - i}`}>
         {m.thumbUrl ? <img src={m.thumbUrl} alt="" /> : <span className="mo-locked"><Icon name="lock" size={16} /></span>}
-        {i === top.length - 1 && <span className="mo-pile-face"><Avatar name={m.from.name} size={24} ring={!m.seen ? 'var(--lav)' : undefined} /></span>}
+        {i === top.length - 1 && <span className="mo-pile-face"><Avatar id={m.from.id} name={m.from.name} size={24} ring={!m.seen ? 'var(--lav)' : undefined} /></span>}
       </span>)}
       {unseen > 0 && <span className="mo-pile-badge">{unseen}</span>}
     </button>
@@ -61,7 +61,7 @@ export function MomentsFaces({ moments, onOpen, onSnap }: { moments: MomentsApi;
       <span className="small muted">{mine ? 'Yours' : 'Share'}</span>
     </button>
     {people.map(p => <button key={p.id} role="listitem" className="mo-face" onClick={() => onOpen(p.first)} aria-label={`${p.name}'s moment${p.unseen ? ', new' : ''}`}>
-      <span className={`mo-face-ring ${p.unseen ? 'new' : 'seen'}`}>{p.thumb ? <img src={p.thumb} alt="" /> : <Avatar name={p.name} size={54} />}</span>
+      <span className={`mo-face-ring ${p.unseen ? 'new' : 'seen'}`}>{p.thumb ? <img src={p.thumb} alt="" /> : <Avatar id={p.id} name={p.name} size={54} />}</span>
       <span className="small muted ellipsis" style={{ maxWidth: 72 }}>{firstName(p.name)}</span>
     </button>)}
   </div>;
@@ -143,7 +143,7 @@ export function MomentViewer({ moments, startId, onClose, onSnapBack }: { moment
         <div className="mo-shade" />
         <div className="mo-bars">{order.map((x, i) => <span key={x.id}><i style={{ width: `${i < index ? 100 : i === index ? progress * 100 : 0}%` }} /></span>)}</div>
         <div className="mo-head">
-          <Avatar name={m.from.name} size={36} />
+          <Avatar id={m.from.id} name={m.from.name} size={36} />
           <div className="grow"><b>{mine ? 'You' : m.from.name}</b> <span className="mo-dim">· {ago(m.at)}</span><div className="mo-dim small">{m.rooms.map(r => r.name).join(', ')}</div></div>
           {paused && <span className="mo-chip">Paused</span>}
         </div>
@@ -207,7 +207,7 @@ function CommentsPanel({ moments, m, onClose }: { moments: MomentsApi; m: Moment
     <div className="mo-comment-list">
       {items === null ? <p className="small muted">Loading…</p> : !items.length ? <p className="small muted">No comments yet. Say something nice.</p>
         : items.map(c => <div key={c.id} className="mo-comment">
-          <Avatar name={c.name} size={30} />
+          <Avatar id={c.userId} name={c.name} size={30} />
           <div className="grow"><b className="small">{c.userId === moments.myId ? 'You' : c.name}</b> <span className="mo-dim small">{ago(c.at)}</span><p>{c.text ?? <i className="muted">Can’t open this one here.</i>}</p></div>
           {(c.userId === moments.myId || mineMoment) && <IconButton icon="trash" label="Remove comment" size="sm" variant="plain" onClick={() => void moments.removeComment(m, c.id).then(load).catch(() => {})} />}
         </div>)}

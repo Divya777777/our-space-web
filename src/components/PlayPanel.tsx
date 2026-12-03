@@ -151,7 +151,7 @@ function LiveScribble({ api, onClose }: { api: GamesApi; onClose: () => void }) 
     <div className="scribble-side">
     {(view.players?.length ?? 0) > 2 && <div className="scoreboard" aria-label="Players">
       {[...view.players!].sort((a, b) => b.pts - a.pts).map(p => <span key={p.id} className={`score-chip ${p.id === view.drawer ? 'drawing' : ''} ${p.here ? '' : 'away'}`}>
-        <Avatar name={p.name} size={24} /><span>{p.id === myId ? 'You' : firstName(p.name)}</span><b>{p.pts}</b>{p.id === view.drawer && <Icon name="pencil" size={13} />}{view.guesses.some(g => g.by === p.id && g.ok) && <Icon name="check" size={13} />}
+        <Avatar id={p.id} name={p.name} size={24} /><span>{p.id === myId ? 'You' : firstName(p.name)}</span><b>{p.pts}</b>{p.id === view.drawer && <Icon name="pencil" size={13} />}{view.guesses.some(g => g.by === p.id && g.ok) && <Icon name="check" size={13} />}
       </span>)}
     </div>}
     <div className="chips">{view.guesses.length ? view.guesses.map((g, i) => <span key={i} className={`tag ${g.ok ? 'mint' : 'plain'}`} style={{ height: 28, fontSize: 13 }}>{g.by === myId ? 'You' : firstName(g.name)}: {g.text}</span>) : <span className="small muted">{drawer ? 'The others see your lines live and type guesses.' : 'Type what you think it is.'}</span>}</div>

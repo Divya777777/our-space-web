@@ -1,3 +1,4 @@
+import { apiBase } from './avatars';
 // Emoji for the chat picker and the suggestions above the message box. No library: a curated set that covers what
 // people actually send, with search words for each.
 export type EmojiCat = { id: string; label: string; icon: string; list: string[] };
@@ -53,14 +54,16 @@ const RECENT = 'ourspace.recentEmoji';
 export function recentEmoji(): string[] { try { return JSON.parse(localStorage.getItem(RECENT) || '[]'); } catch { return []; } }
 export function rememberEmoji(e: string) { try { localStorage.setItem(RECENT, JSON.stringify([e, ...recentEmoji().filter(x => x !== e)].slice(0, 24))); } catch { /* fine */ } }
 
-/** GIFs from GIPHY when a key is set (VITE_GIPHY_KEY); without one the GIF tab is hidden. */
-export const GIPHY_KEY = (import.meta.env as Record<string, string | undefined>).VITE_GIPHY_KEY || '';
-export type Gif = { id: string; preview: string; send: string; w: number; h: number; title: string };
-export async function gifs(q: string, signal?: AbortSignal): Promise<Gif[]> {
-  if (!GIPHY_KEY) return [];
-  const u = q.trim() ? `https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_KEY}&q=${encodeURIComponent(q.trim())}&limit=24&rating=pg-13`
-    : `https://api.giphy.com/v1/gifs/trending?api_key=${GIPHY_KEY}&limit=24&rating=pg-13`;
-  const r = await fetch(u, { signal }); if (!r.ok) throw new Error('GIFs aren’t loading right now.');
-  const j = await r.json() as { data: { id: string; title: string; images: Record<string, { url: string; width: string; height: string }> }[] };
-  return j.data.map(g => ({ id: g.id, title: g.title, preview: g.images.fixed_width?.url || g.images.downsized.url, send: g.images.downsized?.url || g.images.original.url, w: Number(g.images.fixed_width?.width || 200), h: Number(g.images.fixed_width?.height || 200) }));
+/** GIFs (GIPHY, searched by our server so no key ships in the app; the server answers 503 until GIPHY_API_KEY is set)
+ *  and the built-in animated stickers (always on). Both are sent like a photo. */
+type Api = <T>(path: string, body?: unknown, method?: string, signal?: AbortSignal) => Promise<T>;
+export type Gif = { id: string; preview: string; send: string; w: number; h: number; title: string; sticker?: boolean };
+export async function gifs(api: Api, q: string, signal?: AbortSignal): Promise<Gif[]> {
+  const r = await api<{ gifs: Gif[] }>(`/media/gifs${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`, undefined, undefined, signal);
+  return r.gifs;
+}
+let stickerCodes: string[] | null = null;
+export async function stickers(api: Api): Promise<Gif[]> {
+  if (!stickerCodes) stickerCodes = (await api<{ stickers: string[] }>('/media/stickers')).stickers;
+  return stickerCodes.map(code => { const url = `${apiBase()}/stickers/${code}.gif`; return { id: 's' + code, title: 'Sticker', preview: url, send: url, w: 512, h: 512, sticker: true }; });
 }

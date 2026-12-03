@@ -160,7 +160,7 @@ function GoalCard({ g, partner, myId, group, onSet, onCheer, onCheerPerson, onJo
     </div>
     {people ? (g.invited ? <p className="tiny muted">You’re invited to do this with {people.filter(p => p.id !== myId && p.joined).map(p => first(p.name)).join(', ') || 'the others'}.</p> : <div className="col gap-8">
       {ranked.map(p => <div key={p.id} className="row gap-8">
-        <Avatar name={p.name} size={24} />
+        <Avatar id={p.id} name={p.name} size={24} />
         <span className="tiny ellipsis" style={{ width: 64 }}>{p.id === myId ? 'You' : first(p.name)}</span>
         {p.joined ? <div className="bar"><i style={{ width: `${Math.min(100, (p.value ?? 0) / g.target * 100)}%`, background: p.id === myId ? 'var(--lav)' : 'var(--mint)' }} /></div> : <span className="tiny muted grow">Invited</span>}
         <span className="tiny" style={{ minWidth: 70, textAlign: 'right' }}>{p.joined ? (g.track === 'check' ? ((p.value ?? 0) >= g.target ? 'Done' : 'Not yet') : `${fmt(p.value ?? 0)}${g.target > 1 ? ' / ' + fmt(g.target) : ''}`) : ''}</span>
@@ -214,12 +214,12 @@ function GoalPeople({ members, value, onChange }: { members: { id: string; name:
     <div className="row between"><span className="tiny muted" style={{ letterSpacing: '.12em', textTransform: 'uppercase' }}>Goal is for</span><span className="small muted">{!value.length ? 'Just you · others can cheer' : all ? 'Everyone in the den' : `You + ${value.length} ${value.length === 1 ? 'person' : 'people'}`}</span></div>
     <div className="goal-people">
       <span className="gp-chip me"><Avatar name="You" size={28} />You</span>
-      {members.filter(m => value.includes(m.id)).map(m => <button key={m.id} className="gp-chip" onClick={() => toggle(m.id)} aria-label={`Remove ${first(m.name)}`}><Avatar name={m.name} size={28} />{first(m.name)}<Icon name="x" size={13} /></button>)}
+      {members.filter(m => value.includes(m.id)).map(m => <button key={m.id} className="gp-chip" onClick={() => toggle(m.id)} aria-label={`Remove ${first(m.name)}`}><Avatar id={m.id} name={m.name} size={28} />{first(m.name)}<Icon name="x" size={13} /></button>)}
       <button className="gp-add" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-label="Add people"><Icon name="plus" size={18} /></button>
     </div>
     {open && <div className="gp-list" role="group" aria-label="People in this den">
       <label className="gp-row strong"><span className="center" style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--lav-soft)', color: 'var(--lav)' }}><Icon name="users" size={16} /></span><span className="grow">Everyone in the den</span><input type="checkbox" checked={all} onChange={() => onChange(all ? [] : members.map(m => m.id))} /></label>
-      {members.map(m => <label key={m.id} className="gp-row"><Avatar name={m.name} size={32} /><span className="grow">{m.name}</span><input type="checkbox" checked={value.includes(m.id)} onChange={() => toggle(m.id)} /></label>)}
+      {members.map(m => <label key={m.id} className="gp-row"><Avatar id={m.id} name={m.name} size={32} /><span className="grow">{m.name}</span><input type="checkbox" checked={value.includes(m.id)} onChange={() => toggle(m.id)} /></label>)}
     </div>}
   </div>;
 }

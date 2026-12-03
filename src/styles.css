@@ -1129,6 +1129,10 @@ html[data-room-theme='kirakira'] .call-join-icon { background: #00B3A4; color: #
 .gif-grid { flex: 1; overflow-y: auto; columns: 2; column-gap: 6px; padding: 6px; }
 .gif-btn { display: block; width: 100%; margin-bottom: 6px; padding: 0; border-radius: 10px; overflow: hidden; line-height: 0; break-inside: avoid; background: var(--glass-soft); }
 .gif-btn img { width: 100%; height: auto; }
+.sticker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px; max-height: 300px; overflow-y: auto; }
+.sticker-btn { aspect-ratio: 1; padding: 6px; border-radius: 12px; background: none; }
+.sticker-btn:hover { background: var(--glass-soft); }
+.sticker-btn img { width: 100%; height: 100%; object-fit: contain; }
 .gif-btn:hover { outline: 2px solid var(--lav); }
 .gif-credit { display: block; text-align: center; padding: 4px 0 8px; column-span: all; }
 .rec-bar { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 0 0 4px; }

@@ -1,5 +1,5 @@
 export type Device = { id: string; key: string };
-export type Person = { id: string; name: string; key?: string; devices?: Device[] };
+export type Person = { id: string; name: string; /** Profile picture token (see lib/avatars.ts); none = show the initial. */ photo?: string; key?: string; devices?: Device[] };
 export type Message = { id: string; userId: string; name: string; text: string; at: number };
 export type Playback = { videoId: string; playing: boolean; position: number; updatedAt: number; updatedBy: string; revision: number;
   /** The room is waiting while this person's browser shows a YouTube ad. */ hold?: { by: string; name: string } };

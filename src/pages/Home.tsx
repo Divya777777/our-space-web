@@ -51,7 +51,7 @@ export default function Home() {
     {space.waking && <div style={{ marginTop: 20 }}><Notice icon="moon">Waking up the server… this can take up to 30 seconds after a quiet spell.</Notice></div>}
     {space.error && !space.waking && space.rooms.length === 0 && <div style={{ marginTop: 20 }}><Notice tone="error">{space.error} <button className="lav" onClick={() => void space.refresh()}>Try again</button></Notice></div>}
     {waiting.map(r => <Link key={r.code} to={`/room/${r.code}?tab=people`} className="glass panel row" style={{ marginTop: 18, padding: '12px 16px', color: 'var(--text)' }}>
-      <div className="stack">{r.requests.slice(0, 3).map(p => <Avatar key={p.id} name={p.name} size={32} />)}</div>
+      <div className="stack">{r.requests.slice(0, 3).map(p => <Avatar key={p.id} id={p.id} name={p.name} size={32} />)}</div>
       <span className="grow">{r.requests.length === 1 ? `${firstName(r.requests[0].name)} wants to join ${r.name}` : `${r.requests.length} people want to join ${r.name}`}</span>
       <span className="lav small" style={{ fontWeight: 600 }}>Review</span>
     </Link>)}
@@ -66,7 +66,7 @@ export default function Home() {
             <p className="muted">{others.length ? `With ${others.slice(0, 3).map(o => firstName(o.name)).join(', ')}${others.length > 3 ? ` and ${others.length - 3} more` : ''}` : 'Only you so far — invite your person from inside.'}</p>
             <div className="row gap-16"><Link to={`/room/${live.code}`} className="btn primary"><Icon name="play" size={16} />{live.playback?.playing ? 'Jump back in' : 'Enter den'}</Link><span className="room-code">{live.code}</span></div>
           </div>
-          <div className="featured-side"><div className="stack">{live.members.slice(0, 5).map(m => <Avatar key={m.id} name={m.name} size={38} />)}</div></div>
+          <div className="featured-side"><div className="stack">{live.members.slice(0, 5).map(m => <Avatar key={m.id} id={m.id} name={m.name} size={38} />)}</div></div>
         </div>
           : <FirstRun onCreate={() => setSheet('create')} onJoin={() => setSheet('join')} />}
     </div>

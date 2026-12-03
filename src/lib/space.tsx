@@ -8,6 +8,7 @@ import type { CallSignal, IceServer, PlanInfo, SearchResult } from './types';
 import { FREE_LIMITS } from './types';
 import { forgetIdentity, loadIdentity } from './e2e';
 import { appleSong, isApple } from './appleMusic';
+import { rememberPhotos, setPhotoBase } from './avatars';
 /** Apple Music songs travel with their cover, artist and length (from search), so queues and playlists can show them. */
 function withSong<T extends { videoId?: string; art?: string; artist?: string; durationSeconds?: number }>(p: T): T { const s = isApple(p.videoId) ? appleSong(p.videoId) : undefined; return s ? { ...p, art: p.art || s.art, artist: p.artist || s.artist, durationSeconds: p.durationSeconds || s.durationSeconds } : p; }
 
@@ -20,6 +21,8 @@ type Space = {
   signInWithGoogle: (credential: string) => Promise<void>;
   signOut: () => Promise<void>; deleteAccount: () => Promise<void>;
   setDisplayName: (name: string) => Promise<void>;
+  /** Your profile picture: a square JPEG (base64), or null to remove it (then your initial shows). */
+  setPhoto: (jpegBase64: string | null) => Promise<void>;
   refresh: () => Promise<void>;
   createRoom: (name: string) => Promise<Room>; renameRoom: (code: string, name: string) => Promise<void>; setRoomTheme: (code: string, theme: string) => Promise<void>;
   deleteRoom: (code: string) => Promise<'deleted' | 'left'>;
@@ -130,9 +133,22 @@ export function SpaceProvider({ children }: React.PropsWithChildren) {
     });
   }
 
+  // Profile pictures: where they're served from, everyone's from the room lists, and your own from /me.
+  useEffect(() => { if (account) setPhotoBase(account.url + '/api/mobile'); }, [account]);
+  useEffect(() => { rememberPhotos(rooms.flatMap(r => [...r.members, ...r.requests])); }, [rooms]);
+  useEffect(() => {
+    if (!account) return;
+    void request<{ id: string; photo?: string }>('/me').then(me => rememberPhotos([{ id: account.user.id, photo: me.photo || null }])).catch(() => {});
+  }, [account?.user.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  async function setPhoto(jpeg: string | null) {
+    if (!account) throw new Error('Sign in first.');
+    const r = jpeg ? await request<{ photo: string }>('/me/photo', { photo: jpeg }, 'PUT') : await request<{ photo: null }>('/me/photo', undefined, 'DELETE');
+    rememberPhotos([{ id: account.user.id, photo: r.photo }]);
+    void value.refresh();
+  }
   const value: Space = {
     ready: true, synced: !account || syncedFor === account.user.id, signedIn: !!account, waking, error,
-    user: account?.user || nobody, rooms, playlists, needsName, api,
+    user: account?.user || nobody, rooms, playlists, needsName, api, setPhoto,
     plan: { plan: serverPlan?.plan || 'free', limits: serverPlan ? serverPlan.limits : FREE_LIMITS, usage: { rooms: rooms.filter(r => r.hostId === account?.user.id).length, personalPlaylists: playlists.filter(p => p.scope === 'personal').length } },
     async signInWithGoogle(credential) {
       const r = await jsonRequest<{ user: { userId: string; displayName: string }; accessToken: string; refreshToken: string }>(backendUrl + '/api/auth/google', { credential, requestId: uid() }, undefined, undefined, undefined, { retry: true, attempts: 2, timeoutMs: 40000 });
