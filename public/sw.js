@@ -7,14 +7,14 @@ const base = new URL('./', self.location).href; // e.g. https://divya777777.gith
 const target = data => data && data.type === 'moment' && data.id ? `${base}?moment=${encodeURIComponent(data.id)}` : data && data.code ? `${base}room/${encodeURIComponent(data.code)}${data.type === 'message' ? '?tab=chat' : data.type === 'goal' ? '?tab=goals' : data.type === 'game' ? '?tab=play' : data.type === 'request' ? '?tab=people' : ''}` : base;
 
 self.addEventListener('push', event => {
-  let msg = {}; try { msg = event.data ? event.data.json() : {}; } catch { msg = { title: 'Our Space', body: event.data && event.data.text() }; }
+  let msg = {}; try { msg = event.data ? event.data.json() : {}; } catch { msg = { title: 'Denzyy', body: event.data && event.data.text() }; }
   const data = msg.data || {};
   event.waitUntil((async () => {
     // Our Space is open and in front of you: it shows calls and messages itself.
     const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     if (open.some(c => c.visibilityState === 'visible' && c.focused)) return;
     const call = data.type === 'call';
-    await self.registration.showNotification(msg.title || 'Our Space', {
+    await self.registration.showNotification(msg.title || 'Denzyy', {
       body: msg.body || '', icon: `${base}icon-192.png`, badge: `${base}icon-192.png`,
       tag: call ? `call-${data.callId || data.code}` : `${data.type || 'note'}-${data.code || ''}`, renotify: true,
       requireInteraction: call, silent: false, data,
