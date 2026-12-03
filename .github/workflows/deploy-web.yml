@@ -58,6 +58,11 @@ jobs:
         env:
           TEAM: ${{ vars.APPLE_TEAM_ID }}
           SHA: ${{ vars.ANDROID_CERT_SHA256 }}
+      # Guide pages (web/content/pages.mjs) as plain HTML, /guides/, llms.txt and a sitemap that includes them.
+      - name: Guide pages, llms.txt
+        run: node scripts/pages.mjs
+        env:
+          SITE_URL: https://denzyy.com
       # SEO: save the rendered front page into index.html (Google, Bing and link previews read real text), add FAQ
       # data, copy privacy/terms/support onto this domain and write sitemap.xml. Never blocks a deploy.
       - name: Prerender front page for search engines

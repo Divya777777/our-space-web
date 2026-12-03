@@ -123,7 +123,7 @@
 .lp-end h2 { max-width: none; }
 .lp-end .lp-lead { margin-bottom: 30px !important; }
 
-.lp-foot { position: relative; z-index: 1; max-width: 1160px; margin: 80px auto 0; padding: 26px clamp(20px, 5vw, 64px) 36px; display: flex; align-items: center; gap: 22px; border-top: 1px solid rgba(255,255,255,.06); font-size: 13px; color: var(--quiet); }
+.lp-foot { position: relative; z-index: 1; max-width: 1160px; margin: 80px auto 0; padding: 26px clamp(20px, 5vw, 64px) 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; border-top: 1px solid rgba(255,255,255,.06); font-size: 13px; color: var(--quiet); }
 .lp-foot a { color: var(--muted); text-decoration: none; }
 .lp-foot a:hover { color: var(--text); }
 

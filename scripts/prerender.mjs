@@ -72,10 +72,10 @@ async function fetchText(url) {
 
 async function legalPages() {
   const DESC = {
-    privacy: 'How Our Space handles your data: end-to-end encrypted chat, history on your own devices, no ads and no selling of data.',
-    terms: 'The terms for using Our Space, the private room to watch together, call, chat, play and keep goals with your people.',
-    support: 'Help with Our Space: notifications, calls, steps, reporting and blocking, and account deletion.',
-    'delete-account': 'Delete your Our Space account and the data that belongs to it.',
+    privacy: 'How Denzyy handles your data: end-to-end encrypted chat, history on your own devices, no ads and no selling of data.',
+    terms: 'The terms for using Denzyy, the private space to watch together, call, chat, play and keep goals with your people.',
+    support: 'Help with Denzyy: notifications, calls, steps, reporting and blocking, and account deletion.',
+    'delete-account': 'Delete your Denzyy account and the data that belongs to it.',
   };
   for (const name of Object.keys(DESC)) {
     let html = await fetchText(`${API}/${name}`);
@@ -99,5 +99,7 @@ async function sitemap() {
 let failed = false;
 try { await frontPage(); } catch (e) { failed = true; console.log('prerender: front page skipped:', e.message); }
 try { await legalPages(); } catch (e) { console.log('prerender: legal pages skipped:', e.message); }
+// Guide pages built earlier by scripts/pages.mjs.
+try { pages.push(...JSON.parse(await readFile(join(DIST, '.pages.json'), 'utf8'))); } catch { /* none */ }
 await sitemap();
 if (failed) console.log('prerender: the site still works; only the front-page snapshot is missing.');

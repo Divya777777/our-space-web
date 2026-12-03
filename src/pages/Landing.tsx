@@ -157,6 +157,12 @@ export default function Landing() {
     <footer className="lp-foot">
       <Wordmark size={16} />
       <span className="grow" />
+      {/* Plain links to the guide pages (built at deploy from content/pages.mjs) so search engines find them all. */}
+      <a href={`${import.meta.env.BASE_URL}guides/`}>Guides</a>
+      <a href={`${import.meta.env.BASE_URL}watch-netflix-together/`}>Watch Netflix together</a>
+      <a href={`${import.meta.env.BASE_URL}watch-youtube-together/`}>Watch YouTube together</a>
+      <a href={`${import.meta.env.BASE_URL}long-distance-date-ideas/`}>Date ideas</a>
+      <a href={`${import.meta.env.BASE_URL}faq/`}>FAQ</a>
       <a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a>
       <a href={`${import.meta.env.BASE_URL}terms/`}>Terms</a>
       <a href={`${import.meta.env.BASE_URL}support/`}>Support</a>
