@@ -1,4 +1,4 @@
-// getourspace.com/j/CODE — the one invite link for every device.
+// denzyy.com/j/CODE — the one invite link for every device.
 // With the app installed, the phone never shows this page: iOS (Universal Links) and Android (App Links) open the
 // room's join screen in the app straight away (see public/.well-known, written at deploy, and the app's config).
 // This page is for everyone else, and picks the right thing by itself:

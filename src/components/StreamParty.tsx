@@ -38,7 +38,7 @@ function SafariSetupSheet({ name, onClose }: { name: string; onClose: () => void
     <ol className="install-steps small">
       <li>Get <b>Denzyy for Safari</b> from the Mac App Store (free) and open it once.</li>
       <li>In Safari, choose <b>Safari › Settings › Extensions</b> and tick <b>Denzyy</b>.</li>
-      <li>When Safari asks, choose <b>Always Allow on These Websites</b> (or allow it on getourspace.com and {name}).</li>
+      <li>When Safari asks, choose <b>Always Allow on These Websites</b> (or allow it on denzyy.com and {name}).</li>
       <li>Come back to this tab. It carries on by itself.</li>
     </ol>
     <a className="btn primary" href={SAFARI_URL} target="_blank" rel="noreferrer">Get it on the Mac App Store</a>

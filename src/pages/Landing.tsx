@@ -1,4 +1,4 @@
-// The public front page at getourspace.com: what Denzyy is, then "Log in".
+// The public front page at denzyy.com: what Denzyy is, then "Log in".
 // On a computer, Log in goes straight to Google sign-in (the web app). On a phone it first offers the app stores
 // (coming soon until the listings exist) or carrying on in the browser.
 import { useEffect, useRef, useState } from 'react';

@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Served at the root of https://getourspace.com (custom domain, see public/CNAME).
+          # Served at the root of https://denzyy.com (custom domain, see public/CNAME).
           VITE_BASE: ${{ vars.VITE_BASE || '/' }}
           VITE_API_URL: ${{ vars.VITE_API_URL || 'https://our-space-stg.onrender.com' }}
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID || '351421523260-04n8q3b4g79ofjpins9sd4m12933b9rl.apps.googleusercontent.com' }}
@@ -41,7 +41,7 @@ jobs:
           VITE_SAFARI_EXTENSION_URL: ${{ vars.VITE_SAFARI_EXTENSION_URL }}
       # GitHub Pages has no rewrites: serve the app for every path (room links, /join?code=…).
       - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
-      # Invite links (getourspace.com/j/CODE) open the phone app directly when it's installed. These two files prove the
+      # Invite links (denzyy.com/j/CODE) open the phone app directly when it's installed. These two files prove the
       # site belongs to the app. Set the repo variables APPLE_TEAM_ID (developer.apple.com → Membership) and
       # ANDROID_CERT_SHA256 (Play Console → App integrity → App signing key SHA-256; add the upload key too,
       # comma-separated). Without them the links still work through the page.
@@ -67,7 +67,7 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/prerender.mjs
         env:
-          SITE_URL: https://getourspace.com
+          SITE_URL: https://denzyy.com
           VITE_API_URL: ${{ vars.VITE_API_URL || 'https://our-space-stg.onrender.com' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -84,4 +84,4 @@ jobs:
           URLS=$(grep -o '<loc>[^<]*</loc>' dist/sitemap.xml | sed 's#</*loc>##g' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
           curl -sS -o /dev/null -w "IndexNow: HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
             -H 'Content-Type: application/json; charset=utf-8' \
-            -d "{\"host\":\"getourspace.com\",\"key\":\"9f8d5cc9530c05038efbfbac00ca1dcb\",\"keyLocation\":\"https://getourspace.com/9f8d5cc9530c05038efbfbac00ca1dcb.txt\",\"urlList\":$URLS}"
+            -d "{\"host\":\"denzyy.com\",\"key\":\"9f8d5cc9530c05038efbfbac00ca1dcb\",\"keyLocation\":\"https://denzyy.com/9f8d5cc9530c05038efbfbac00ca1dcb.txt\",\"urlList\":$URLS}"

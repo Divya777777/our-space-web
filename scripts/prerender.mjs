@@ -4,7 +4,7 @@
 //     starts normally on top of it (createRoot replaces the saved markup with the live page).
 //  2. Adds FAQ structured data built from the FAQ shown on the page (so it never drifts from the page).
 //  3. Copies the privacy / terms / support / delete-account pages from the backend onto this domain
-//     (getourspace.com/privacy …), with forms still posting to the backend.
+//     (denzyy.com/privacy …), with forms still posting to the backend.
 //  4. Writes sitemap.xml for the pages that exist.
 // Needs: dist/ built and dist/404.html already copied from the plain index.html (room links must not show the
 // front page). Uses Playwright (installed in CI with `npm i --no-save playwright` + `npx playwright install chromium`).
@@ -14,7 +14,7 @@ import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
-const SITE = (process.env.SITE_URL || 'https://getourspace.com').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://denzyy.com').replace(/\/$/, '');
 const API = (process.env.VITE_API_URL || 'https://our-space-stg.onrender.com').replace(/\/$/, '').replace(/\/api$/, '');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.zip': 'application/zip' };
 const today = new Date().toISOString().slice(0, 10);
