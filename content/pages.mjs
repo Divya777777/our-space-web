@@ -9,9 +9,68 @@ export const UPDATED = '2026-12-03';
 export const APPS = 'Denzyy works in your browser today on any computer or phone; the Android and iPhone apps are coming soon.';
 /** Your public profiles (Instagram, YouTube, X, LinkedIn…). Add full URLs here: they tell search engines these accounts are Denzyy. */
 export const SOCIAL = [];
-export const ONE_LINER = 'Denzyy is a free, private space for couples, long-distance partners, family and friends to watch YouTube, Netflix, Prime Video and more together in sync, video call, chat with end-to-end encryption, play games and keep shared goals, from anywhere.';
+export const ONE_LINER = 'Denzyy is a free, private space for couples, long-distance partners, family and friends to watch YouTube, Netflix, Prime Video, JioHotstar and more together in sync, listen to Apple Music together, video call, chat with end-to-end encryption, share moments, play games and keep shared goals and plans, from anywhere.';
 
-const SERVICES = 'Netflix, Prime Video, Apple TV+, JioHotstar, Disney+, HBO Max, Crunchyroll, Sony LIV and ZEE5';
+// ---- Facts used across every page (keep in line with the app)
+export const COMPUTER_SERVICES = ['Netflix', 'Prime Video', 'JioHotstar', 'Apple TV+', 'Disney+', 'HBO Max', 'Crunchyroll', 'Sony LIV', 'ZEE5'];
+export const PHONE_SERVICES = ['Prime Video', 'JioHotstar', 'Apple TV+', 'Disney+', 'HBO Max', 'Sony LIV', 'ZEE5'];
+const SERVICES = COMPUTER_SERVICES.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const PHONE_LIST = PHONE_SERVICES.join(', ').replace(/, ([^,]*)$/, ' and $1');
+export const PLATFORMS = `YouTube and Apple Music on every device; ${SERVICES} on a computer with the free Denzyy browser extension; and, in the Denzyy phone app, ${PHONE_LIST} right on your phone (Netflix and Crunchyroll need a computer).`;
+/** Everything Denzyy does, grouped. Used by the Features page, llms.txt and the FAQ. */
+export const FEATURES = [
+  ['Private dens', ['Invite-only rooms (“dens”) for two or for a group, joined with an invite link', 'You approve who comes in; remove or block anyone at any time', '8 den themes: Midnight, Aurora, Golden hour, Sakura, Deep sea, Fireflies, Spellbound and Kira Kira']],
+  ['Watch together in sync', ['YouTube: search or paste a link, play for everyone, Up next queue anyone can add to and reorder, shared volume', `Streaming services: ${SERVICES}, each person on their own account`, 'Personal and shared den playlists for videos and songs', 'Floating window (picture in picture) that keeps playing while you do other things, plus full screen', 'If a YouTube ad plays for one person, the den waits for them']],
+  ['Listen together', ['Apple Music in sync: shared queue and playlists, each person on their own subscription', 'Keep talking on a call while the music plays']],
+  ['Voice and video calls', ['One-to-one or the whole den, with faces floating over the video', 'Join a call that’s already going', 'Phone-style ringing on the lock screen (iPhone and Android app)', 'Choose a ringtone, or use your own sound from your files']],
+  ['End-to-end encrypted chat', ['Messages, photos and files up to 16 MB, voice messages, GIFs, animated stickers and emoji', 'Reply (double-tap or swipe), react (long-press), edit, delete for everyone, star messages', 'Sent, delivered and seen ticks', 'Private messages to one person inside a group den', 'History on your own devices, backup to a folder you choose, copy chats to a computer with a QR code']],
+  ['Moments', ['Share a square photo of what you’re doing, seen by the dens you pick for 24 hours', 'Dual camera (what’s in front of you, with you in the corner), filters, captions, mood and “watching now” stickers', 'Reactions and comments; end-to-end encrypted', 'Home-screen widget shows your people’s latest moments']],
+  ['Games', ['Scribble: draw and guess on the same canvas', 'Truth or Dare with sweet, fun and spicy decks', 'How well do you know me', 'Monthly scores, and game invites that pop up during a call']],
+  ['Goals together', ['Shared goals with daily progress, cheers and streaks', 'Steps counted automatically from Apple Health or Health Connect, only if you allow it', 'Monthly records, reminders and home-screen widgets']],
+  ['Plans', ['Movie dates, study dates and playdates', 'A reminder one hour before']],
+  ['You', ['Profile picture (or your initial)', 'Notifications for calls, messages and join requests, on phones and on the web', 'Works on the web today; Android and iPhone apps coming soon']],
+];
+
+const SERVICE_NOTES = {
+  'Prime Video': 'movies, Amazon Originals and live sports where available',
+  'JioHotstar': 'cricket, IPL, Indian TV shows and movies',
+  'Apple TV+': 'Apple Originals series and films',
+  'Disney+': 'Disney, Pixar, Marvel and Star Wars',
+  'HBO Max': 'HBO series and Warner Bros. films',
+  'Crunchyroll': 'anime, including simulcasts',
+  'Sony LIV': 'sports, Indian shows and movies',
+  'ZEE5': 'Indian movies, shows and originals in many languages',
+};
+const slugOf = name => 'watch-' + name.toLowerCase().replace(/\+/g, '-plus').replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '') + '-together';
+/** One page per streaming service (Netflix has its own longer page above). */
+function servicePage(name) {
+  const phone = PHONE_SERVICES.includes(name);
+  return {
+    slug: slugOf(name),
+    title: `How to Watch ${name} Together on a Video Call | Denzyy`,
+    description: `Watch ${name} together in sync with your partner or friends while you video call. Free; each person uses their own ${name} account.${phone ? ' Works on phones too.' : ''}`,
+    h1: `How to watch ${name} together`,
+    answer: `Open a den on Denzyy, start a call and pick ${name}. Everyone watches the same title on their own ${name} account while play, pause and seeking stay in sync, and you see and hear each other. ${phone ? `It works on a computer with the free Denzyy extension, and right on your phone in the Denzyy app.` : `It works on a computer with the free Denzyy browser extension.`}`,
+    steps: { name: `Watch ${name} together with Denzyy`, items: [
+      ['Create a den', 'Sign in at denzyy.com and create a den, then send the invite link to your person.'],
+      ['Start a call', 'Voice or video, with your faces floating over the show.'],
+      [phone ? 'Pick your device' : 'Add the extension once', phone ? `On a computer, add the free Denzyy extension once. On a phone, open the Denzyy app; ${name} plays inside it.` : 'On a computer, add the free Denzyy extension for Chrome, Edge, Brave, Arc or Firefox.'],
+      [`Open ${name} from the den`, `Choose ${name} in the den and pick what to watch, each on your own account.`],
+      ['Watch in sync', 'Play, pause and seeking happen for everyone; anyone who falls behind is brought back in line.'],
+    ] },
+    sections: [
+      { h: `Great for`, p: [`${name}: ${SERVICE_NOTES[name] || 'its shows and movies'}, watched side by side from anywhere.`] },
+      { h: 'What you need', list: [`A ${name} account for each person`, phone ? 'A computer with Chrome, Edge, Brave, Arc or Firefox, or the Denzyy phone app' : 'A computer with Chrome, Edge, Brave, Arc or Firefox', 'A free Denzyy account'] },
+      { h: 'Also in your den', list: ['End-to-end encrypted chat, voice messages, GIFs and stickers', 'Games: Scribble, Truth or Dare, How well do you know me', 'YouTube, Apple Music and every other service in the same place', 'Plans with a reminder before your next movie night'] },
+    ],
+    faq: [
+      [`Is it free to watch ${name} together on Denzyy?`, `Yes. Denzyy is free; each person needs their own ${name} subscription.`],
+      [`Can we watch ${name} together on our phones?`, phone ? `Yes, in the Denzyy app for Android and iPhone: ${name} plays inside the app, in sync with the den.` : `Not yet. ${name} needs a computer with the Denzyy extension. YouTube, Apple Music, calls, chat and games work on phones.`],
+      ['Does Denzyy stream or record the video?', `No. Each person streams from their own ${name} account; Denzyy only keeps play, pause and position in sync and never records anything.`],
+    ],
+    related: ['watch-netflix-together', 'watch-party-with-video-call', 'features'],
+  };
+}
 
 export const PAGES = [
   {
@@ -29,12 +88,12 @@ export const PAGES = [
     ] },
     sections: [
       { h: 'What you need', list: ['A computer with Chrome, Edge, Brave, Arc or Firefox for each person', 'A Netflix account for each person (Netflix doesn’t allow sharing one stream)', 'A free Denzyy account', 'Headphones help, so the movie doesn’t echo into the call'] },
-      { h: 'Which other services work the same way', p: [`The same steps work for ${SERVICES}. YouTube works everywhere, including phones, with no extension.`] },
+      { h: 'Which other services work', p: [PLATFORMS], links: COMPUTER_SERVICES.filter(n => n !== 'Netflix').map(n => [`How to watch ${n} together`, `/${slugOf(n)}/`]) },
       { h: 'Why use Denzyy instead of a screen share', p: ['Screen sharing sends a low-quality copy of the movie and is often blocked by streaming services. With Denzyy each person streams in full quality from their own account, and only play, pause and position are kept in sync. Your call, chat, games and plans stay in the same private den.'] },
     ],
     faq: [
       ['Is it free to watch Netflix together on Denzyy?', 'Yes. Denzyy, the extension, calls and chat are free. Each person needs their own Netflix subscription.'],
-      ['Can we watch Netflix together on phones?', 'Not yet. Netflix and the other streaming services need a computer with the extension. YouTube, calls, chat and games work on phones too.'],
+      ['Can we watch Netflix together on phones?', `Not yet: Netflix needs a computer with the extension. In the Denzyy phone app, ${PHONE_LIST} play right on your phone, and YouTube, Apple Music, calls, chat and games work everywhere.`],
       ['Does Denzyy see what we watch?', 'The extension only reads the player’s play, pause, position and title so the people on your call stay in sync. That goes directly between your browsers; Denzyy doesn’t store it.'],
       ['How many people can watch together?', 'Everyone you let into the den can join the call and watch along.'],
     ],
@@ -89,14 +148,14 @@ export const PAGES = [
     title: 'Watch Party With a Video Call, Free and Private | Denzyy',
     description: 'Host a watch party with a built-in video call. Watch YouTube, Netflix, Prime Video and more in sync while you see each other. Free and private.',
     h1: 'A watch party with a video call built in',
-    answer: `Denzyy is a free watch party with a built-in voice and video call: everyone in your den watches the same video in sync while your faces float over it. It works with YouTube on any device, and with ${SERVICES} on a computer through a small browser extension.`,
+    answer: `Denzyy is a free watch party with a built-in voice and video call: everyone in your den watches the same video in sync while your faces float over it. It covers ${PLATFORMS}`,
     sections: [
       { h: 'How it works', list: ['Create a private den and invite people with a link; you approve who joins', 'Start a call: one-to-one or the whole den', 'Pick something on YouTube, or open a streaming service with the extension', 'Play, pause and seeking stay in sync for everyone'] },
-      { h: 'More than a watch party', list: ['End-to-end encrypted chat with photos, voice messages, GIFs and stickers', 'Games: Scribble, Truth or Dare and How well do you know me', 'Moments: share a photo of what you’re doing, gone after 24 hours', 'Shared goals with step counting, and plans with reminders'] },
+      { h: 'More than a watch party', list: ['Listen to Apple Music together, in sync', 'End-to-end encrypted chat with photos, voice messages, GIFs and animated stickers', 'Games: Scribble, Truth or Dare and How well do you know me', 'Moments: share a photo of what you’re doing, gone after 24 hours', 'Shared goals with step counting, plans with reminders, and 8 den themes'] },
       { h: 'Devices', p: [APPS] },
     ],
     faq: [
-      ['Do I need to install anything for a watch party?', 'Not for YouTube, calls, chat or games. Only Netflix, Prime Video and the other streaming services need the small browser extension, added once.'],
+      ['Do I need to install anything for a watch party?', `Not for YouTube, Apple Music, calls, chat or games. On a computer, the streaming services need the small Denzyy browser extension, added once. In the Denzyy phone app, ${PHONE_LIST} work without it.`],
       ['Is the call recorded?', 'No. Calls go directly between devices and are never recorded.'],
     ],
     related: ['watch-netflix-together', 'watch-youtube-together', 'long-distance-relationship-games'],
@@ -108,7 +167,7 @@ export const PAGES = [
     h1: 'Online games for long-distance couples',
     answer: `Denzyy has three free games made for couples and close friends to play on a video call: Scribble (one draws, the other guesses), Truth or Dare with sweet, fun and spicy questions, and How well do you know me. Scores add up each month, so there’s always a rematch.`,
     sections: [
-      { h: 'The games', list: ['Scribble: take turns drawing a word while the other guesses, live on the same canvas', 'Truth or Dare: pick sweet, fun or spicy and take turns', 'How well do you know me: answer questions about each other and see who knows who better', 'Monthly scores for every game'] },
+      { h: 'The games', list: ['Scribble: take turns drawing a word while the other guesses, live on the same canvas', 'Truth or Dare: pick sweet, fun or spicy and take turns', 'How well do you know me: answer questions about each other and see who knows who better', 'Monthly scores for every game', 'Game invites pop up during a call, so starting one takes a tap'] },
       { h: 'How to play', p: ['Open your den on Denzyy, start a call and open the Play tab. Invite your person to a game; it starts for both of you instantly.'] },
       { h: 'Why couples like them', p: ['They give a call something to do together besides talking, they work across any distance, and everything stays private in your den.'] },
     ],
@@ -156,7 +215,7 @@ export const PAGES = [
     h1: 'A private chat for just the two of you',
     answer: `Denzyy’s chat is end-to-end encrypted: messages, photos and voice notes are locked on your device and only your people can read them. Our server only passes along data it can’t read and deletes it once delivered, and your history stays on your own devices.`,
     sections: [
-      { h: 'What you get', list: ['Messages, photos, files, voice messages, GIFs and stickers', 'Sent, delivered and seen ticks', 'Replies (double-tap a message) and reactions (long-press)', 'Backup to a folder you choose, and copy chats to a computer with a QR code', 'Private replies to one person inside a group den'] },
+      { h: 'What you get', list: ['Messages, photos and files up to 16 MB, voice messages, GIFs, animated stickers and emoji', 'Sent, delivered and seen ticks', 'Reply (double-tap or swipe), react (long-press), edit, delete for everyone and star messages', 'Backup to a folder you choose, and copy chats to a computer with a QR code', 'Private messages to one person inside a group den', 'Profile pictures, and voice or video calls from the same chat'] },
       { h: 'Who can see your den', p: ['Only people you approve. Anyone new has to ask to join, and you can remove or block people at any time.'] },
     ],
     faq: [
@@ -175,16 +234,32 @@ export const PAGES = [
     faq: [
       ['What is Denzyy?', ONE_LINER],
       ['Is Denzyy free?', 'Yes. Watching, calls, chat and games are free. Extras for people who want more may come later, and we’ll always say clearly what’s free.'],
-      ['Which streaming services work?', `YouTube everywhere. On a computer: ${SERVICES}. Each of you watches on your own account; Denzyy only keeps play, pause and position in sync.`],
-      ['Does it work on phones?', APPS + ' Netflix, Prime and the other streaming services need a computer for now.'],
+      ['Which streaming services and apps work?', `${PLATFORMS} Each of you watches on your own account; Denzyy only keeps play, pause and position in sync.`],
+      ['Does it work on phones?', `${APPS} In the phone app, ${PHONE_LIST} play right on your phone; Netflix and Crunchyroll need a computer.`],
       ['Can we listen to music together?', 'Yes, with Apple Music: each person connects their own subscription and Denzyy keeps everyone on the same song and second.'],
       ['Where are our chats stored?', 'On your own devices. Messages are end-to-end encrypted and only pass through our server, unreadable, until they reach the other person; then they’re deleted from it.'],
       ['Who can see our den?', 'Only the people you approve. Anyone new has to ask to join, and you can remove or block people anytime.'],
       ['Do I need to install anything?', 'Not for YouTube, calls, chat or games. Only the streaming services need the small browser extension, added once.'],
       ['What games are there?', 'Scribble, Truth or Dare (sweet, fun or spicy) and How well do you know me, with monthly scores.'],
       ['Is Denzyy the same as Our Space?', 'Yes. Our Space is now called Denzyy, and getourspace.com moved to denzyy.com.'],
+      ['What are Moments?', 'A square photo of what you’re doing right now (or a Dual photo with you in the corner), with filters, a caption and stickers, seen by the dens you pick for 24 hours. End-to-end encrypted, with a home-screen widget.'],
+      ['Can we set shared goals?', 'Yes: shared goals with daily progress, cheers, streaks and monthly records. Step goals count automatically from Apple Health or Health Connect if you allow it.'],
+      ['Can we plan dates?', 'Yes. Add movie dates, study dates or playdates to Plans and everyone gets a reminder an hour before.'],
+      ['Can I change how our den looks?', 'Yes, pick one of 8 themes: Midnight, Aurora, Golden hour, Sakura, Deep sea, Fireflies, Spellbound or Kira Kira.'],
+      ['Do calls ring like a normal phone call?', 'In the phone app, yes: calls ring on the lock screen like a regular call, with a ringtone you choose or your own sound.'],
       ['How do I delete my account?', 'In the app: You → Delete account. It’s deleted immediately. You can also ask at denzyy.com/delete-account/.'],
     ],
     related: ['watch-netflix-together', 'watch-youtube-together', 'private-chat-for-couples'],
   },
+  {
+    slug: 'features',
+    title: 'Denzyy Features: Watch, Listen, Call, Chat, Play | Denzyy',
+    description: 'Everything in Denzyy: watch YouTube, Netflix, Prime Video, JioHotstar and more in sync, Apple Music, calls, encrypted chat, moments, games, goals and plans.',
+    h1: 'Everything you can do in Denzyy',
+    answer: ONE_LINER,
+    sections: [{ h: 'Where it works', p: [PLATFORMS, APPS] }, ...FEATURES.map(([h, list]) => ({ h, list }))],
+    faq: [['Is all of this free?', 'Yes. Watching, listening, calls, chat, moments, games, goals and plans are free.']],
+    related: ['watch-party-with-video-call', 'faq', 'guides'],
+  },
+  ...COMPUTER_SERVICES.filter(n => n !== 'Netflix').map(servicePage),
 ];

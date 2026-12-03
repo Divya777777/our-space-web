@@ -32,7 +32,7 @@ function layout({ site, path, title, description, body, schema }) {
 <meta name="twitter:card" content="summary_large_image"><style>${CSS}</style>${schema.map(ld).join('')}</head><body>
 <header><a class="brand" href="/"><img src="/icon-192.png" alt="">${SITE_NAME}</a><a class="cta" href="/">Open ${SITE_NAME}</a></header>
 <main>${body}</main>
-<footer><nav><a href="/">Home</a><a href="/guides/">Guides</a>${PAGES.map(p => `<a href="/${p.slug}/">${esc(p.h1.replace(/^How to /, '').replace(/^./, c => c.toUpperCase()))}</a>`).join('')}<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav>
+<footer><nav><a href="/">Home</a><a href="/features/">Features</a><a href="/guides/">All guides</a><a href="/watch-netflix-together/">Watch Netflix together</a><a href="/watch-youtube-together/">Watch YouTube together</a><a href="/listen-to-apple-music-together/">Listen to Apple Music together</a><a href="/long-distance-date-ideas/">Date ideas</a><a href="/faq/">FAQ</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav>
 <p>© ${new Date(UPDATED).getFullYear()} ${SITE_NAME}. ${esc(ONE_LINER)}</p></footer></body></html>`;
 }
 
@@ -41,7 +41,7 @@ const crumbs = (site, items) => ({ '@context': 'https://schema.org', '@type': 'B
 const faqLd = faq => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 
 function pageBody(p) {
-  const sec = p.sections.map(s => `<h2>${esc(s.h)}</h2>${(s.p || []).map(t => `<p>${esc(t)}</p>`).join('')}${s.list ? `<ul>${s.list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`).join('');
+  const sec = p.sections.map(s => `<h2>${esc(s.h)}</h2>${(s.p || []).map(t => `<p>${esc(t)}</p>`).join('')}${s.list ? `<ul>${s.list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${s.links ? `<ul>${s.links.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>` : ''}`).join('');
   const steps = p.steps ? `<h2>Step by step</h2><ol class="steps">${p.steps.items.map(([n, t]) => `<li><b>${esc(n)}.</b> ${esc(t)}</li>`).join('')}</ol>` : '';
   const faq = p.faq?.length ? `<h2>${p.slug === 'faq' ? 'All questions' : 'Questions'}</h2>${p.faq.map(([q, a]) => `<details${p.slug === 'faq' ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}` : '';
   const rel = (p.related || []).filter(s => byslug[s]).map(s => `<a href="/${s}/">${esc(byslug[s].h1)}</a>`).join('');
@@ -64,7 +64,7 @@ function schemaFor(site, p) {
 
 const md = p => [`# ${p.h1}`, '', p.answer, '',
   ...(p.steps ? ['## Step by step', ...p.steps.items.map(([n, t], i) => `${i + 1}. **${n}.** ${t}`), ''] : []),
-  ...p.sections.flatMap(s => [`## ${s.h}`, ...(s.p || []), ...(s.list || []).map(t => `- ${t}`), '']),
+  ...p.sections.flatMap(s => [`## ${s.h}`, ...(s.p || []), ...(s.list || []).map(t => `- ${t}`), ...(s.links || []).map(([t, h]) => `- [${t}](https://denzyy.com${h})`), '']),
   ...(p.faq?.length ? ['## Questions', ...p.faq.flatMap(([q, a]) => [`**${q}**`, a, '']) ] : []), `Source: https://denzyy.com/${p.slug}/`, ''].join('\n');
 
 export async function buildPages(DIST, site) {

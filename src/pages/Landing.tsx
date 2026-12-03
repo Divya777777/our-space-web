@@ -139,8 +139,8 @@ export default function Landing() {
       <h2 data-reveal>Questions</h2>
       {[
         ['Is it free?', 'Yes. Watching, calls, chat and games are free. Extras for people who want more may come later, and we’ll always say clearly what’s free.'],
-        ['Which streaming services work?', 'YouTube everywhere. On a computer: Netflix, Prime Video, Apple TV+, JioHotstar, Disney+, HBO Max, Crunchyroll, Sony LIV and ZEE5. Each of you watches on your own account; Denzyy only keeps play, pause and position in sync.'],
-        ['Does it work on phones?', 'In your phone’s browser today. The Android app is coming soon, with iPhone after that. Netflix, Prime and the other streaming services need a computer for now.'],
+        ['Which streaming services work?', 'YouTube and Apple Music everywhere. On a computer: Netflix, Prime Video, Apple TV+, JioHotstar, Disney+, HBO Max, Crunchyroll, Sony LIV and ZEE5. In the phone app, Prime Video, JioHotstar, Apple TV+, Disney+, HBO Max, Sony LIV and ZEE5 play right on your phone. Each of you watches on your own account; Denzyy only keeps play, pause and position in sync.'],
+        ['Does it work on phones?', 'In your phone’s browser today, and the Android and iPhone apps are coming soon. In the apps, most streaming services play right on your phone; Netflix and Crunchyroll need a computer.'],
         ['Where are our chats stored?', 'On your own devices. Messages are end-to-end encrypted and only pass through our server, unreadable, until they reach the other person, then they’re deleted from it. Your history lives on your phone or computer, and the phone app can back it up to a folder you choose.'],
         ['Who can see our den?', 'Only the people you approve. Anyone new has to ask to join, and you can remove or block people anytime.'],
         ['Do I need to install anything?', 'Not for YouTube, calls, chat or games. Only the streaming services (Netflix, Prime Video and the rest) need the small browser extension, added once.'],
