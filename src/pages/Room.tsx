@@ -66,6 +66,20 @@ export default function RoomPage() {
   const ended = useRef('');
   const screen = useRef<HTMLDivElement>(null);
   const chat = useRoomChat(room);
+  // A reply to someone's moment, handed over from the moments viewer: sent once the chat has loaded.
+  const said = useRef('');
+  const say = params.get('say')?.trim() || '';
+  useEffect(() => {
+    if (!say || !chat.loaded || said.current === say) return;
+    said.current = say;
+    const to = params.get('to');
+    let re: { id: string; name: string; text: string } | undefined;
+    try { const raw = params.get('re'); re = raw ? JSON.parse(raw) : undefined; } catch { re = undefined; }
+    setParams(p => { p.delete('say'); p.delete('to'); p.delete('re'); return p; }, { replace: true });
+    void chat.sendText(say, to ? [to] : undefined, re)
+      .then(() => toast(to ? 'Reply sent privately' : 'Reply sent'))
+      .catch(e => toast((e as Error).message || 'Could not send your reply.', { tone: 'error' }));
+  }, [say, chat.loaded]); // eslint-disable-line react-hooks/exhaustive-deps
   const [seenChat, setSeenChat] = useState(0);
   useEffect(() => { if (tab === 'chat') setSeenChat(chat.items.length); }, [tab, chat.items.length]);
   const full = useFullscreen();

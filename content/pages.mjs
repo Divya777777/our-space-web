@@ -4,7 +4,7 @@
 // Keep facts in line with the front page (src/pages/Landing.tsx). When the phone apps launch, change APPS below.
 
 export const SITE_NAME = 'Denzyy';
-export const UPDATED = '2026-12-03';
+export const UPDATED = '2026-12-06';
 /** One line about where Denzyy runs. Update when the store listings are live. */
 export const APPS = 'Denzyy works in your browser today on any computer or phone; the Android and iPhone apps are coming soon.';
 /** Your public profiles (Instagram, YouTube, X, LinkedIn…). Add full URLs here: they tell search engines these accounts are Denzyy. */
@@ -225,6 +225,73 @@ export const PAGES = [
     related: ['watch-party-with-video-call', 'faq', 'long-distance-date-ideas'],
   },
   {
+    slug: 'watch-movies-together-online',
+    title: 'Watch Movies Together Online, Free and in Sync | Denzyy',
+    description: 'How to watch movies together online with someone far away: Netflix, Prime Video, Disney+, YouTube and more play in sync for both of you, with a video call. Free.',
+    h1: 'How to watch movies together online',
+    answer: `Make a free den on Denzyy, send your person the link, pick a movie and press play: it plays for both of you at the same second, with your faces on a video call on top. It covers ${PLATFORMS}`,
+    sections: [
+      { h: 'Step by step', list: ['Open denzyy.com and create a den (it takes a few seconds)', 'Send the invite link to your person and approve them when they ask to join', 'Start a voice or video call from the den', 'Pick a movie: YouTube right inside Denzyy, or Netflix, Prime Video, Disney+ and the rest with the free browser extension', 'Press play. Pause, seeking and the next episode stay in sync for both of you'] },
+      { h: 'What you need', p: ['Each of you watches on your own streaming account; Denzyy only keeps everyone at the same moment. Nothing to install for YouTube, calls or chat.', APPS] },
+      { h: 'Make it a movie night', list: ['Share snacks on camera with your faces floating over the film', 'React in the encrypted chat without pausing', 'Plan the next one in Plans and get a reminder an hour before', 'Play Scribble or Truth or Dare while the credits roll'] },
+    ],
+    faq: [
+      ['Is it free to watch movies together on Denzyy?', 'Yes. Denzyy is free; you only need your own subscription for paid services like Netflix or Prime Video.'],
+      ['Does it work for long-distance couples?', 'That is exactly who it was made for: watch the same movie at the same second from different cities or countries, with a call on top.'],
+      ['How many people can watch together?', 'As many as you invite to your den. Calls work one-to-one or with the whole den.'],
+    ],
+    related: ['long-distance-movie-night', 'watch-netflix-together', 'watch-party-with-video-call'],
+  },
+  {
+    slug: 'watch-together-app',
+    title: 'Watch Together App for Couples and Friends | Denzyy',
+    description: 'Denzyy is a free watch-together app: movies, shows, YouTube and Apple Music in perfect sync, with a video call, private chat and games. Browser, Android and iPhone.',
+    h1: 'A watch-together app for you and your people',
+    answer: `Denzyy is a free watch-together app. Everyone in your private den watches the same thing at the same second, with a video call and an end-to-end encrypted chat beside it. It covers ${PLATFORMS}`,
+    sections: [
+      { h: 'What you can watch together', list: ['Movies and shows on Netflix, Prime Video, JioHotstar, Disney+, Apple TV+, HBO Max, Crunchyroll, Sony LIV and ZEE5', 'YouTube videos, playlists and live streams', 'Music on Apple Music, in sync'] },
+      { h: 'Why people pick Denzyy', list: ['Private: only people you approve can join your den', 'The call is built in, so you see each other while you watch', 'Chats are end-to-end encrypted and stay on your own devices', 'Games, moments, shared goals and plans for the days you are not watching'] },
+      { h: 'Where it works', p: [APPS] },
+    ],
+    faq: [
+      ['What is the best app to watch together?', 'One that keeps the video in sync and lets you see each other. Denzyy does both, for free, and works with the services you already pay for.'],
+      ['Is Denzyy the same as Denzy?', 'Yes. The name is spelled Denzyy, with two y’s.'],
+    ],
+    related: ['watch-movies-together-online', 'watch-youtube-together', 'features'],
+  },
+  {
+    slug: 'long-distance-movie-night',
+    title: 'Long-Distance Movie Night: Watch a Movie Together | Denzyy',
+    description: 'Plan a long-distance movie night that feels like the same sofa: watch the same movie in sync on a video call, plus snack ideas, games and a reminder. Free.',
+    h1: 'A long-distance movie night that feels like the same sofa',
+    answer: 'With Denzyy you and your person watch the same movie at the same second from different cities, with your faces on a video call over it. Add the date to Plans and both of you get a reminder an hour before.',
+    sections: [
+      { h: 'Set it up in two minutes', list: ['Make a den and send your person the link', 'Add the movie night to Plans so you both get a reminder', 'At the time, start a call and press play', 'Everything stays in sync, even if one of you pauses for snacks'] },
+      { h: 'Ideas to make it special', list: ['Order the same snack to both places', 'Pick the movie with a round of How well do you know me', 'Share a Moment of your setup before it starts', 'Change your den to the Midnight or Golden hour theme'] },
+    ],
+    faq: [
+      ['What do we need for a long-distance movie night?', 'A phone or computer each, the Denzyy link, and your own account on the streaming service if the movie is on one.'],
+      ['Can we watch on different devices?', 'Yes. One of you can be on a laptop and the other on a phone; it stays in sync either way.'],
+    ],
+    related: ['long-distance-date-ideas', 'watch-movies-together-online', 'long-distance-relationship-games'],
+  },
+  {
+    slug: 'netflix-party-alternative',
+    title: 'A Netflix Party Alternative With a Video Call | Denzyy',
+    description: 'Looking for a Netflix Party (Teleparty) alternative? Denzyy keeps Netflix in sync and adds a built-in video call, encrypted chat and more services. Free.',
+    h1: 'A Netflix Party alternative with the call built in',
+    answer: `Denzyy keeps Netflix in sync for everyone in your den, like Netflix Party (now Teleparty), and adds a built-in voice and video call, an end-to-end encrypted chat and more services: ${COMPUTER_SERVICES.join(', ')} and YouTube.`,
+    sections: [
+      { h: 'What you get', list: ['Netflix and other services in sync, each person on their own account', 'Your faces on a video call over the movie', 'Private, invite-only dens instead of public links', 'YouTube and Apple Music together too, on phones as well'] },
+      { h: 'How to switch', list: ['Add the free Denzyy browser extension (Chrome, Edge, Firefox, Safari)', 'Create a den and send the link', 'Open Netflix from the den and press play'] },
+    ],
+    faq: [
+      ['Is Denzyy free like Netflix Party?', 'Yes. You only need your own Netflix account.'],
+      ['Does it work on phones?', 'YouTube and Apple Music do, and in the phone app Prime Video, JioHotstar, Disney+ and others too. Netflix needs a computer.'],
+    ],
+    related: ['watch-netflix-together', 'watch-party-with-video-call', 'watch-movies-together-online'],
+  },
+  {
     slug: 'faq',
     title: 'Denzyy FAQ: Watching Together, Calls, Chat, Privacy',
     description: 'Answers about Denzyy: is it free, which streaming services work, phones, privacy, encrypted chat, Apple Music, games and how to invite people.',
@@ -242,6 +309,7 @@ export const PAGES = [
       ['Do I need to install anything?', 'Not for YouTube, calls, chat or games. Only the streaming services need the small browser extension, added once.'],
       ['What games are there?', 'Scribble, Truth or Dare (sweet, fun or spicy) and How well do you know me, with monthly scores.'],
       ['Is Denzyy the same as Our Space?', 'Yes. Our Space is now called Denzyy, and getourspace.com moved to denzyy.com.'],
+      ['Is it Denzyy or Denzy?', 'Denzyy, with two y’s (say “den-zee”). If you searched for Denzy or Denzi, it’s the same app for watching movies together online.'],
       ['What are Moments?', 'A square photo of what you’re doing right now (or a Dual photo with you in the corner), with filters, a caption and stickers, seen by the dens you pick for 24 hours. End-to-end encrypted, with a home-screen widget.'],
       ['Can we set shared goals?', 'Yes: shared goals with daily progress, cheers, streaks and monthly records. Step goals count automatically from Apple Health or Health Connect if you allow it.'],
       ['Can we plan dates?', 'Yes. Add movie dates, study dates or playdates to Plans and everyone gets a reminder an hour before.'],

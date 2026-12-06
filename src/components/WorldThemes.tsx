@@ -25,7 +25,7 @@ const Spark = ({ cls = '' }: { cls?: string }) => <svg className={`wt-spark ${cl
 
 /** Wick, the candle sprite (Spellbound). */
 export function Wick({ mood = 'idle' }: { mood?: Mood }) {
-  return <svg className={`ch ch-wick is-${mood}`} viewBox="0 0 64 80" aria-hidden="true">
+  return <svg className={`wt-ch ch-wick is-${mood}`} viewBox="0 0 64 80" aria-hidden="true">
     <circle className="wk-glow" cx="32" cy="22" r="20" />
     <g className="wk-flame">
       <path d="M32 4C40 14 44 20 44 25C44 31 38.6 35 32 35C25.4 35 20 31 20 25C20 20 24 14 32 4Z" fill="#FF9F2E" />
@@ -52,7 +52,7 @@ export function Wick({ mood = 'idle' }: { mood?: Mood }) {
 
 /** Page, the paper bird (Spellbound). */
 export function Page({ flying = false }: { flying?: boolean }) {
-  return <svg className={`ch ch-page${flying ? ' is-flying' : ''}`} viewBox="0 0 64 48" aria-hidden="true">
+  return <svg className={`wt-ch ch-page${flying ? ' is-flying' : ''}`} viewBox="0 0 64 48" aria-hidden="true">
     <polygon points="52,34 63,23 47,26" fill="#DCC79C" />
     <polygon className="pg-wing b" points="24,25 36,3 41,27" fill="#DFCBA0" />
     <polygon points="8,30 34,18 52,34 30,41" fill="#FFF6DF" />
@@ -67,7 +67,7 @@ export function Page({ flying = false }: { flying?: boolean }) {
 
 /** Mochi, the round sleepy companion (Kira Kira). */
 export function Mochi({ mood = 'idle' }: { mood?: Mood }) {
-  return <svg className={`ch ch-mochi is-${mood}`} viewBox="0 0 76 62" aria-hidden="true">
+  return <svg className={`wt-ch ch-mochi is-${mood}`} viewBox="0 0 76 62" aria-hidden="true">
     <ellipse className="mc-shadow" cx="36" cy="57" rx="23" ry="3.4" />
     <g className="mc-all">
       <path className="mc-tail" d="M58 44q11-2 9-13" stroke="#1B1430" strokeWidth="2.4" fill="none" strokeLinecap="round" />
@@ -91,7 +91,7 @@ export function Mochi({ mood = 'idle' }: { mood?: Mood }) {
 /** Hoshi, the star-hooded kid (Kira Kira). Sits on an edge with legs dangling. */
 export function Hoshi({ mood = 'idle' }: { mood?: Mood }) {
   const ink = { stroke: '#1B1430', strokeWidth: 2.2, strokeLinejoin: 'round' as const };
-  return <svg className={`ch ch-hoshi is-${mood}`} viewBox="0 0 76 88" aria-hidden="true">
+  return <svg className={`wt-ch ch-hoshi is-${mood}`} viewBox="0 0 76 88" aria-hidden="true">
     <path className="hs-scarf" d="M48 50q13 0 20-8q3 8-3 14q-8 6-18 1Z" fill="#29D3C2" {...ink} />
     <g className="hs-leg l"><rect x="25" y="62" width="9" height="16" rx="4.5" fill="#3A2E74" {...ink} /><ellipse cx="29" cy="80" rx="6.5" ry="4.2" fill="#FFD23F" {...ink} /></g>
     <g className="hs-leg r"><rect x="39" y="62" width="9" height="16" rx="4.5" fill="#3A2E74" {...ink} /><ellipse cx="44" cy="80" rx="6.5" ry="4.2" fill="#FFD23F" {...ink} /></g>

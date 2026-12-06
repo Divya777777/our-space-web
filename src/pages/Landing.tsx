@@ -77,7 +77,7 @@ export default function Landing() {
       <div className="lp-hero-copy">
         <p className="lp-kicker" data-reveal>For couples, best friends and family far apart</p>
         <h1 data-reveal style={{ ['--d' as string]: '80ms' }}>Watch together,<br /><span className="lp-grad">from anywhere.</span></h1>
-        <p className="lp-lead" data-reveal style={{ ['--d' as string]: '160ms' }}>Denzyy is a private den for you and your person. Press play and it plays for both of you at the same second, with your faces on a call right on top.</p>
+        <p className="lp-lead" data-reveal style={{ ['--d' as string]: '160ms' }}>Denzyy is a private den for you and your person to watch movies, shows and YouTube together. Press play and it plays for both of you at the same second, with your faces on a call right on top.</p>
         <div className="lp-cta" data-reveal style={{ ['--d' as string]: '240ms' }}>
           <button className="lp-btn primary" onClick={login}>Get started, it’s free <Icon name="fwd" size={16} /></button>
           <button className="lp-btn ghost" onClick={() => go('how')}>See how it works</button>
@@ -143,6 +143,7 @@ export default function Landing() {
         ['Does it work on phones?', 'In your phone’s browser today, and the Android and iPhone apps are coming soon. In the apps, most streaming services play right on your phone; Netflix and Crunchyroll need a computer.'],
         ['Where are our chats stored?', 'On your own devices. Messages are end-to-end encrypted and only pass through our server, unreadable, until they reach the other person, then they’re deleted from it. Your history lives on your phone or computer, and the phone app can back it up to a folder you choose.'],
         ['Who can see our den?', 'Only the people you approve. Anyone new has to ask to join, and you can remove or block people anytime.'],
+        ['Is it Denzyy or Denzy?', 'Denzyy, with two y’s (say “den-zee”). If you searched for Denzy, Denzi or Our Space, you’re in the right place: it’s the same app for watching movies together online.'],
         ['Do I need to install anything?', 'Not for YouTube, calls, chat or games. Only the streaming services (Netflix, Prime Video and the rest) need the small browser extension, added once.'],
       ].map(([q, a], i) => <details key={q} className="glass-card" data-reveal style={{ ['--d' as string]: `${i * 60}ms` }}><summary>{q}<Icon name="plus" size={18} /></summary><p>{a}</p></details>)}
     </section>
@@ -175,7 +176,7 @@ export default function Landing() {
           : <div className="lp-choice off"><Icon name="download" size={20} /><span className="grow"><b>Android app</b><small>Coming soon</small></span></div>}
         {IOS_URL ? <a className="lp-choice" href={IOS_URL} target="_blank" rel="noreferrer"><Icon name="download" size={20} /><span className="grow"><b>iPhone app</b><small>Get it on the App Store</small></span><Icon name="fwd" size={16} /></a>
           : <div className="lp-choice off"><Icon name="download" size={20} /><span className="grow"><b>iPhone app</b><small>Coming soon</small></span></div>}
-        <button className="lp-choice go" onClick={() => { setChoose(false); nav('/signin'); }}><Icon name="enter" size={20} /><span className="grow"><b>Continue in the browser</b><small>Sign in with Google, nothing to install</small></span><Icon name="fwd" size={16} /></button>
+        <button className="lp-choice go" onClick={() => { setChoose(false); nav('/signin'); }}><Icon name="enter" size={20} /><span className="grow"><b>Continue in the browser</b><small>Sign in with Google or Apple, nothing to install</small></span><Icon name="fwd" size={16} /></button>
       </div>
     </Sheet>}
   </div>;

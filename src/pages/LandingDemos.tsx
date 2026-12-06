@@ -50,12 +50,35 @@ function Chapter({ n, kicker, title, lines, step, chapterRef, tone, children }: 
 }
 
 /* Device frames */
-const Laptop = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => <div className={`dv-laptop ${className}`}>
-  <div className="dv-lid"><span className="dv-cam" /><div className="dv-screen">{children}</div></div><div className="dv-base"><span /></div>
-</div>;
-const Phone = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => <div className={`dv-phone ${className}`}>
-  <div className="dv-screen"><span className="dv-island" />{children}</div>
-</div>;
+/** Each mock screen's width when the page is seen at 100% on a 1440×900 window: the size its text and spacing were
+ *  designed for. When the screen is smaller (browser zoomed in, or a short window) everything inside is zoomed down
+ *  by the same ratio, like a picture, so labels never outgrow the device. Phones (≤760 px wide) keep their own sizes. */
+function screenDesignWidth(screen: HTMLElement) {
+  const lap = screen.closest('.dv-laptop');
+  if (lap) return lap.classList.contains('hero-lap') ? 399 : lap.closest('.dm-pair') ? 553 : 676;
+  const phone = screen.closest('.dv-phone');
+  if (phone?.classList.contains('hero-phn')) return 123;
+  return phone?.previousElementSibling?.classList.contains('dv-laptop') ? 214 : 237;
+}
+function useFitScreen(design?: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current; if (!el || typeof ResizeObserver === 'undefined') return;
+    const fit = () => {
+      const z = window.innerWidth <= 760 ? 1 : Math.max(0.45, Math.min(1, el.getBoundingClientRect().width / (design || screenDesignWidth(el))));
+      el.style.setProperty('--z', z.toFixed(3));
+    };
+    const ro = new ResizeObserver(fit); ro.observe(el); fit();
+    return () => ro.disconnect();
+  }, [design]);
+  return ref;
+}
+const Laptop = ({ children, className = '', design }: { children: React.ReactNode; className?: string; design?: number }) => { const fit = useFitScreen(design); return <div className={`dv-laptop ${className}`}>
+  <div className="dv-lid"><span className="dv-cam" /><div className="dv-screen" ref={fit}>{children}</div></div><div className="dv-base"><span /></div>
+</div>; };
+const Phone = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => { const fit = useFitScreen(); return <div className={`dv-phone ${className}`}>
+  <div className="dv-screen" ref={fit}><span className="dv-island" />{children}</div>
+</div>; };
 
 const Scene = ({ className = '' }: { className?: string }) => <div className={`dm-scene ${className}`}><span className="sun" /><span className="hill a" /><span className="hill b" /></div>;
 const Face = ({ who, size = 44 }: { who: 'A' | 'R'; size?: number }) => <span className={`dm-face ${who === 'A' ? 'a' : 'r'}`} style={{ width: size, height: size, fontSize: size * 0.38 }}>{who}</span>;
@@ -136,7 +159,7 @@ export function StreamDemo() {
   const [ref, step] = useChapter(4);
   return <Chapter n={4} tone="red" kicker="Netflix, Prime & more" title="Movie night on Netflix, Prime, Hotstar and more." step={step} chapterRef={ref}
     lines={['On a computer, pick a service in your den: Netflix, Prime Video, Apple TV+, JioHotstar and five more.', 'Add the small Denzyy extension once. That’s all the setup.', 'Each of you watches on your own account, perfectly in sync.', 'And your call floats on top the whole movie.']}>
-    <Laptop className="solo">
+    <Laptop design={620} className="solo">
       <div className="dm-tabs"><span className="dot" /><span className="dot" /><span className="dot" /><span className="dm-tab on">{step === 0 ? 'Denzyy' : 'Netflix'}</span>
         <span className={`dm-ext ${step >= 1 ? 'on' : ''}`}><span className="dm-star" />{step >= 1 ? 'Denzyy' : ''}</span></div>
       <div className="dm-video tall film">

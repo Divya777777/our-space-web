@@ -19,6 +19,7 @@ type Space = {
   user: Session; rooms: Room[]; playlists: Playlist[]; plan: PlanInfo; needsName: boolean;
   api: Api;
   signInWithGoogle: (credential: string) => Promise<void>;
+  signInWithApple: (identityToken: string, fullName?: string) => Promise<void>;
   signOut: () => Promise<void>; deleteAccount: () => Promise<void>;
   setDisplayName: (name: string) => Promise<void>;
   /** Your profile picture: a square JPEG (base64), or null to remove it (then your initial shows). */
@@ -146,15 +147,23 @@ export function SpaceProvider({ children }: React.PropsWithChildren) {
     rememberPhotos([{ id: account.user.id, photo: r.photo }]);
     void value.refresh();
   }
+  /** After Google or Apple: keep the new session and ask for a name on the first sign-in. */
+  async function signedIn(r: { user: { userId: string; displayName: string }; accessToken: string; refreshToken: string }) {
+    const next: Account = { url: backendUrl, user: { id: String(r.user.userId), name: r.user.displayName, token: r.accessToken }, refreshToken: r.refreshToken };
+    try { const me = await jsonRequest<{ firstLogin: boolean }>(backendUrl + '/api/mobile/me', undefined, next.user.token, undefined, undefined, { attempts: 2 }); setNeedsName(!!me.firstLogin); } catch { setNeedsName(false); }
+    setRooms([]); setPlaylists([]); setError(''); use(next);
+  }
   const value: Space = {
     ready: true, synced: !account || syncedFor === account.user.id, signedIn: !!account, waking, error,
     user: account?.user || nobody, rooms, playlists, needsName, api, setPhoto,
     plan: { plan: serverPlan?.plan || 'free', limits: serverPlan ? serverPlan.limits : FREE_LIMITS, usage: { rooms: rooms.filter(r => r.hostId === account?.user.id).length, personalPlaylists: playlists.filter(p => p.scope === 'personal').length } },
     async signInWithGoogle(credential) {
       const r = await jsonRequest<{ user: { userId: string; displayName: string }; accessToken: string; refreshToken: string }>(backendUrl + '/api/auth/google', { credential, requestId: uid() }, undefined, undefined, undefined, { retry: true, attempts: 2, timeoutMs: 40000 });
-      const next: Account = { url: backendUrl, user: { id: String(r.user.userId), name: r.user.displayName, token: r.accessToken }, refreshToken: r.refreshToken };
-      try { const me = await jsonRequest<{ firstLogin: boolean }>(backendUrl + '/api/mobile/me', undefined, next.user.token, undefined, undefined, { attempts: 2 }); setNeedsName(!!me.firstLogin); } catch { setNeedsName(false); }
-      setRooms([]); setPlaylists([]); setError(''); use(next);
+      await signedIn(r);
+    },
+    async signInWithApple(identityToken, fullName) {
+      const r = await jsonRequest<{ user: { userId: string; displayName: string }; accessToken: string; refreshToken: string }>(backendUrl + '/api/auth/apple', { identityToken, ...(fullName ? { fullName } : {}), requestId: uid() }, undefined, undefined, undefined, { retry: true, attempts: 2, timeoutMs: 40000 });
+      await signedIn(r);
     },
     async signOut() {
       const active = accountRef.current;

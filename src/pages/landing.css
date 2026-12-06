@@ -181,7 +181,9 @@
 .ch-stage { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 1180px; display: flex; align-items: center; justify-content: center; container-type: size; }
 .ch-stage::before { content: ''; position: absolute; inset: 8% 14%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 20%, transparent), transparent); filter: blur(40px); z-index: -1; }
 
-/* Device frames, sized from the space available */
+/* Device frames, sized from the space available. What's inside a screen is zoomed by --z (set in LandingDemos.tsx from
+   the screen's real width), so text and spacing shrink together with the device when the browser is zoomed in. */
+.dv-screen > :not(.dv-island) { zoom: var(--z, 1); }
 .dv-laptop { --w: min(100cqw, 160cqh); width: var(--w); flex: none; }
 .dv-laptop.solo { --w: min(92cqw, 150cqh); }
 .dv-lid { position: relative; margin: 0 6%; padding: 2.2% 2.2% 2.6%; border-radius: 18px 18px 6px 6px; background: linear-gradient(180deg, #2A2C36, #1A1B22); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 60px 120px -50px rgba(0,0,0,.95); }

@@ -364,8 +364,10 @@ export function ChatPanel({ room, chat, onReport, compact }: { room: Room; chat:
         <button className={`emoji-toggle ${emojiOpen ? 'on' : ''}`} onClick={() => setEmojiOpen(o => !o)} aria-label="Emoji and GIFs" title="Emoji and GIFs"><Icon name="smile" size={19} /></button>
       </div>
       {/* The voice button stays put; send appears beside it while there's something to send. */}
-      {!idle && <IconButton icon={editing ? 'check' : 'send'} variant="accent" label={editing ? 'Save the edit' : 'Send message'} onClick={() => void (editing ? saveEdit() : send())} disabled={(!text.trim() && !staged.length) || !!progress} />}
-      {!editing && <IconButton icon="mic" variant={idle ? 'accent' : undefined} label="Record a voice message" onClick={() => void voice.start()} disabled={!!progress} />}
+      {/* One button that swaps: send (or save) while there's something to send, the microphone when the box is empty. */}
+      {!idle || editing
+        ? <IconButton icon={editing ? 'check' : 'send'} variant="accent" label={editing ? 'Save the edit' : 'Send message'} onClick={() => void (editing ? saveEdit() : send())} disabled={(!text.trim() && !staged.length) || !!progress} />
+        : <IconButton icon="mic" variant="accent" label="Record a voice message" onClick={() => void voice.start()} disabled={!!progress} />}
       </>}
     </div></>}
   </div>;

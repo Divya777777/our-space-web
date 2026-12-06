@@ -13,8 +13,8 @@
 @media (max-width: 420px) { .theme-card.world .theme-card-text small { display: -webkit-box; -webkit-line-clamp: 1; } }
 .theme-card-tag { position: absolute; top: 8px; left: 8px; z-index: 2; height: 20px; padding: 0 8px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(10, 6, 20, .6); }
 
-.ch { display: block; width: 100%; height: auto; overflow: visible; }
-.scene .ch, .scene .wt-spark { position: static; }
+.wt-ch { display: block; width: 100%; height: auto; overflow: visible; }
+.scene .wt-ch, .scene .wt-spark { position: static; }
 .wt-spark { display: block; width: 100%; height: auto; }
 @keyframes chBlink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @keyframes chHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-22%); } }
@@ -485,7 +485,7 @@ html[data-room-theme='kirakira'] .stage > :not(.screen) :is(.h3, .row.between > 
 @media (max-width: 640px) { .wt-empty { zoom: .62; } }
 @media (max-width: 900px) { .wt-burst { left: 0; right: 0; top: 0; bottom: 0; width: auto; border-radius: 0; } .wt-courier { display: none; } html[data-room-theme='kirakira'] .screen { box-shadow: 0 0 0 3px #1B1430, 5px 5px 0 3px #1B1430; } }
 @media (prefers-reduced-motion: reduce) {
-  .wt-layer *, .wt-perch *, .wt-empty *, .ch, .ch * { animation: none !important; }
+  .wt-layer *, .wt-perch *, .wt-empty *, .wt-ch, .wt-ch * { animation: none !important; }
   .wt-click, .wt-burst, .wt-courier, .sb-dust, .sb-shoot, .sb-book, .kk-streak, .kk-plane, .kk-burst, .kk-rail .train { display: none !important; }
   html[data-room-theme='spellbound'] :is(.msg, .toast, .sheet, .room-name, .ornament .icon-btn.accent), html[data-room-theme='spellbound'] .screen::after, html[data-room-theme='spellbound'] .ornament .icon-btn.accent::before { animation: none !important; }
   html[data-room-theme='kirakira'] :is(.msg, .toast, .sheet, .screen, .ornament .icon-btn.accent), html[data-room-theme='kirakira'] .bar > i::after { animation: none !important; }

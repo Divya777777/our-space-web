@@ -26,17 +26,17 @@ function layout({ site, path, title, description, body, schema }) {
   const url = `${site}${path}`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="icon" type="image/png" href="/favicon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="${SITE_NAME}"><meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${site}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image"><style>${CSS}</style>${schema.map(ld).join('')}</head><body>
 <header><a class="brand" href="/"><img src="/icon-192.png" alt="">${SITE_NAME}</a><a class="cta" href="/">Open ${SITE_NAME}</a></header>
 <main>${body}</main>
-<footer><nav><a href="/">Home</a><a href="/features/">Features</a><a href="/guides/">All guides</a><a href="/watch-netflix-together/">Watch Netflix together</a><a href="/watch-youtube-together/">Watch YouTube together</a><a href="/listen-to-apple-music-together/">Listen to Apple Music together</a><a href="/long-distance-date-ideas/">Date ideas</a><a href="/faq/">FAQ</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav>
+<footer><nav><a href="/">Home</a><a href="/features/">Features</a><a href="/guides/">All guides</a><a href="/watch-netflix-together/">Watch Netflix together</a><a href="/watch-movies-together-online/">Watch movies together online</a><a href="/watch-youtube-together/">Watch YouTube together</a><a href="/listen-to-apple-music-together/">Listen to Apple Music together</a><a href="/long-distance-date-ideas/">Date ideas</a><a href="/faq/">FAQ</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav>
 <p>© ${new Date(UPDATED).getFullYear()} ${SITE_NAME}. ${esc(ONE_LINER)}</p></footer></body></html>`;
 }
 
-const org = site => ({ '@type': 'Organization', '@id': `${site}/#org`, name: SITE_NAME, url: `${site}/`, logo: `${site}/icon-512.png`, ...(SOCIAL.length ? { sameAs: SOCIAL } : {}) });
+const org = site => ({ '@type': 'Organization', '@id': `${site}/#org`, name: SITE_NAME, url: `${site}/`, logo: `${site}/logo-512.png`, alternateName: ['Denzy', 'Denzyy app'], ...(SOCIAL.length ? { sameAs: SOCIAL } : {}) });
 const crumbs = (site, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site}${path}` })) });
 const faqLd = faq => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 

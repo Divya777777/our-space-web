@@ -95,3 +95,10 @@ html.app-full .mo-pile { display: none; }
 .mo-filter-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .mo-filter-thumb i { position: absolute; right: 3px; top: 3px; padding: 0 4px; border-radius: 5px; background: var(--gold); color: #2A1F0B; font-size: 8px; font-weight: 700; font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .mo-viewer, .mo-snap, .mo-comments { animation: none; } .mo-pile-card { transition: none; } }
+
+/* Private reply to a moment (goes to your personal chat with them). */
+.mo-reply { display: flex; gap: 8px; align-items: center; }
+.mo-reply input { flex: 1; min-width: 0; height: 44px; border-radius: 22px; padding: 0 18px; color: #fff; font: inherit; background: rgba(10, 12, 24, 0.55); border: 1px solid rgba(255, 255, 255, 0.35); }
+.mo-reply input::placeholder { color: rgba(255, 255, 255, 0.7); }
+.mo-reply input:focus-visible { outline: 2px solid var(--lav); outline-offset: 2px; }
+.mo-reply .btn { height: 44px; width: 44px; padding: 0; border-radius: 22px; justify-content: center; }

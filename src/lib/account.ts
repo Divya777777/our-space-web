@@ -50,4 +50,35 @@ export async function renderGoogleButton(el: HTMLElement, onCredential: (credent
   el.innerHTML = '';
   google.accounts.id.renderButton(el, { type: 'standard', theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', logo_alignment: 'left', width });
 }
+/** Sign in with Apple on the web: an Apple "Services ID" (Apple Developer › Identifiers › Services IDs) with
+ *  denzyy.com as a domain and https://denzyy.com/signin as a return URL. The backend must list it in APPLE_AUDIENCES. */
+export const appleServiceId = import.meta.env.VITE_APPLE_SERVICE_ID || 'com.denzyy.web';
+type AppleId = { auth: { init: (o: Record<string, unknown>) => void; signIn: () => Promise<{ authorization: { id_token: string }; user?: { name?: { firstName?: string; lastName?: string } } }> } };
+let ajs: Promise<AppleId> | null = null;
+function loadApple(): Promise<AppleId> {
+  const w = window as unknown as { AppleID?: AppleId };
+  if (w.AppleID) return Promise.resolve(w.AppleID);
+  if (!ajs) ajs = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js'; s.async = true;
+    s.onload = () => (w.AppleID ? resolve(w.AppleID) : reject(new Error('Apple sign-in did not load.')));
+    s.onerror = () => { ajs = null; reject(new Error('Apple sign-in could not load. Check your connection or ad blocker.')); };
+    document.head.appendChild(s);
+  });
+  return ajs;
+}
+/** Opens Apple's sign-in popup. Resolves null when the person closes it. */
+export async function appleSignIn(): Promise<{ identityToken: string; fullName: string } | null> {
+  const apple = await loadApple();
+  apple.auth.init({ clientId: appleServiceId, scope: 'name email', redirectURI: `${location.origin}/signin`, usePopup: true });
+  try {
+    const r = await apple.auth.signIn();
+    const fullName = [r.user?.name?.firstName, r.user?.name?.lastName].filter(Boolean).join(' ');
+    return { identityToken: r.authorization.id_token, fullName };
+  } catch (e) {
+    const code = (e as { error?: string })?.error;
+    if (code === 'popup_closed_by_user' || code === 'user_cancelled_authorize') return null;
+    throw new Error(code === 'popup_blocked_by_browser' ? 'Your browser blocked the Apple sign-in window. Allow pop-ups for this site and try again.' : 'Apple sign-in could not be completed. Please try again.');
+  }
+}
 export function googleSignOut() { try { window.google?.accounts.id.disableAutoSelect(); } catch { /* not loaded */ } }

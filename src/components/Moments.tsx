@@ -82,7 +82,24 @@ export function MomentViewer({ moments, startId, onClose, onSnapBack }: { moment
   const confirm = useConfirm();
   const toast = useToast();
   const nav = useNavigate();
+  const space = useSpace();
+  const [reply, setReply] = useState('');
   const mine = m?.from.id === moments.myId;
+  // Reply privately: goes to your personal chat with them — your two-person den, or privately in a den you share.
+  const sendReply = () => {
+    const text = reply.trim();
+    if (!text || !m) return;
+    const shared = space.rooms.filter(r => r.members.some(x => x.id === m.from.id));
+    const pair = shared.find(r => r.members.length === 2);
+    const room = pair || shared.find(r => m.rooms.some(x => x.code === r.code)) || shared[0];
+    if (!room) { toast('You don’t share a den with them any more.', { tone: 'error' }); return; }
+    const cap = (full[m.id]?.meta.caption || m.caption || '').trim();
+    const q = new URLSearchParams({ tab: 'chat', say: text, re: JSON.stringify({ id: `moment-${m.id}`, name: m.from.name, text: `📸 Moment${cap ? ` · ${cap}` : ''}`.slice(0, 140) }) });
+    if (!pair) q.set('to', m.from.id);
+    setReply('');
+    onClose();
+    nav(`/room/${room.code}?${q.toString()}`);
+  };
 
   useEffect(() => () => { urls.current.forEach(u => URL.revokeObjectURL(u)); }, []);
   const go = useCallback((delta: number) => {
@@ -104,12 +121,12 @@ export function MomentViewer({ moments, startId, onClose, onSnapBack }: { moment
   // Auto-advance (paused while holding, typing a comment, or the photo is still loading).
   const loaded = !!(m && full[m.id]);
   useEffect(() => {
-    if (!m || paused || panel || !loaded) return;
+    if (!m || paused || panel || reply || !loaded) return;
     const started = Date.now() - progress * SHOW_MS;
     const t = setInterval(() => { const p = (Date.now() - started) / SHOW_MS; if (p >= 1) { clearInterval(t); go(1); } else setProgress(p); }, 80);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [m?.id, paused, panel, loaded]);
+  }, [m?.id, paused, panel, !!reply, loaded]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === 'INPUT') { if (e.key === 'Escape') setPanel(false); return; }
@@ -171,9 +188,12 @@ export function MomentViewer({ moments, startId, onClose, onSnapBack }: { moment
             {quick.map(e => <button key={e} className={myReaction === e ? 'on' : ''} aria-label={`React ${e}`} aria-pressed={myReaction === e}
               onClick={() => void moments.react(m.id, myReaction === e ? null : e).catch(() => toast('Could not send that reaction.', { tone: 'error' }))}>{e}</button>)}
           </div>
+          <form className="mo-reply" onSubmit={e => { e.preventDefault(); sendReply(); }}>
+            <input value={reply} onChange={e => setReply(e.target.value)} maxLength={1000} placeholder={`Reply to ${firstName(m.from.name)}…`} aria-label={`Reply to ${m.from.name} privately`} />
+            {!!reply.trim() && <button type="submit" className="btn primary sm" aria-label="Send reply"><Icon name="send" size={16} /></button>}
+          </form>
           <div className="mo-actions">
             <button className="btn secondary" onClick={() => setPanel(true)}><Icon name="chat" size={16} />{m.comments ? `Comments · ${m.comments}` : 'Comment'}</button>
-            {m.rooms[0] && <button className="btn ghost" onClick={() => { onClose(); nav(`/room/${m.rooms[0].code}?tab=chat`); }}><Icon name="reply" size={16} />Reply in chat</button>}
             <button className="btn primary" onClick={() => { onClose(); onSnapBack(); }}><Icon name="camera" size={16} />Snap one back</button>
           </div>
         </>}

@@ -96,7 +96,7 @@ export function useMoments() {
   }, [space.api, me, myId]);
   useEffect(() => {
     void refresh();
-    const t = setInterval(() => { if (document.visibilityState === 'visible') void refresh(); }, 60000);
+    const t = setInterval(() => { if (document.visibilityState === 'visible') void refresh(); }, 20000);
     const v = () => { if (document.visibilityState === 'visible') void refresh(); };
     document.addEventListener('visibilitychange', v);
     window.addEventListener('ourspace:moments', v);

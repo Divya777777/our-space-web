@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Denzyy – Watch Netflix, YouTube & Prime Video Together</title>
-    <meta name="description" content="Private rooms to watch YouTube, Netflix, Prime Video, Disney+ and more in sync, video call, chat privately, play games and keep goals together, from anywhere. Free." />
+    <title>Denzyy – Watch Movies Together Online, in Sync (Netflix, YouTube, Prime Video)</title>
+    <meta name="description" content="Watch movies together online, free: Netflix, YouTube, Prime Video, Disney+ and more play in sync for both of you, with a video call on top. Perfect for long-distance movie nights, couples and friends." />
     <link rel="canonical" href="https://denzyy.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#070A14" />
+    <meta name="theme-color" content="#0C101C" />
     <meta name="application-name" content="Denzyy" />
 
     <!-- Link previews (WhatsApp, Instagram, iMessage, LinkedIn, X, Facebook) -->
@@ -25,7 +25,11 @@
     <meta name="twitter:description" content="Watch YouTube, Netflix, Prime Video and more in sync, call, chat privately, play and keep goals together." />
     <meta name="twitter:image" content="https://denzyy.com/og-image.jpg" />
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Google shows the icon next to search results: it needs a square icon whose size is a multiple of 48 px. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preconnect" href="https://www.youtube.com" />
@@ -41,14 +45,15 @@
           "@id": "https://denzyy.com/#org",
           "name": "Denzyy",
           "url": "https://denzyy.com/",
-          "logo": "https://denzyy.com/icon-512.png",
+          "alternateName": ["Denzy", "Denzyy app"],
+          "logo": { "@type": "ImageObject", "url": "https://denzyy.com/logo-512.png", "width": 512, "height": 512 },
           "sameAs": ["https://www.instagram.com/meetinourspace/"]
         },
         {
           "@type": "WebSite",
           "@id": "https://denzyy.com/#website",
           "name": "Denzyy",
-          "alternateName": ["Denzyy app", "getourspace", "Our Space"],
+          "alternateName": ["Denzy", "Denzi", "Denzyy app", "Denzyy watch together", "getourspace", "Our Space"],
           "url": "https://denzyy.com/",
           "publisher": { "@id": "https://denzyy.com/#org" }
         },
