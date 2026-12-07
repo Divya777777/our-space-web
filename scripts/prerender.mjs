@@ -81,7 +81,10 @@ async function legalPages() {
     let html = await fetchText(`${API}/${name}`);
     if (!html || !/<html/i.test(html)) { console.log(`prerender: skipped /${name} (backend didn't answer)`); continue; }
     html = html.replace(/action="\//g, `action="${API}/`); // forms keep posting to the backend
-    const head = `<link rel="canonical" href="${SITE}/${name}/" /><meta name="description" content="${DESC[name]}" /><link rel="icon" type="image/png" href="/favicon.png" />`;
+    // Link to the real page addresses (with the trailing slash). "/privacy" makes the host answer with a redirect to
+    // "/privacy/", which Google reports as "Page with redirect".
+    html = html.replace(/href="\/(privacy|terms|support|delete-account)"/g, 'href="/$1/"');
+    const head = `<link rel="canonical" href="${SITE}/${name}/" /><meta name="description" content="${DESC[name]}" /><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />`;
     html = /<\/head>/i.test(html) ? html.replace(/<\/head>/i, `${head}</head>`) : head + html;
     await mkdir(join(DIST, name), { recursive: true });
     await writeFile(join(DIST, name, 'index.html'), html);
