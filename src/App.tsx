@@ -18,6 +18,7 @@ import You from './pages/You';
 import RoomPage from './pages/Room';
 import Join from './pages/Join';
 import Invite from './pages/Invite';
+import Redeem from './pages/Redeem';
 
 export default function App() {
   return <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
@@ -34,7 +35,7 @@ function Gate() {
     // The front page explains Denzyy; "Log in" leads to /signin. Every other link (an invite, a room) goes
     // straight to sign-in and comes back to where it pointed afterwards.
     if (location.pathname === '/') return <Landing />;
-    if (location.pathname === '/join' || location.pathname.startsWith('/room/')) sessionStorage.setItem('ourspace.afterSignIn', location.pathname + location.search);
+    if (location.pathname === '/join' || location.pathname === '/redeem' || location.pathname.startsWith('/room/')) sessionStorage.setItem('ourspace.afterSignIn', location.pathname + location.search);
     return <Welcome />;
   }
   const after = sessionStorage.getItem('ourspace.afterSignIn');
@@ -51,6 +52,8 @@ function Gate() {
           <Route path="/library" element={<Library />} />
           <Route path="/you" element={<You />} />
           <Route path="/join" element={<Join />} />
+          <Route path="/redeem" element={<Redeem />} />
+          <Route path="/plus" element={<Navigate to="/you" replace />} />
           <Route path="/room/:code" element={<RoomPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

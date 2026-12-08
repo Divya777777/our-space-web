@@ -26,6 +26,8 @@ type State = { server: 'unknown' | 'on' | 'off'; loading: boolean; connected: bo
 let state: State = { server: 'unknown', loading: false, connected: false, error: '' };
 const listeners = new Set<() => void>();
 const set = (patch: Partial<State>) => { state = { ...state, ...patch }; listeners.forEach(fn => fn()); };
+/** Signed in to Apple Music in this browser (MusicKit loaded and authorised). */
+export const appleMusicConnected = () => state.connected;
 export function useAppleMusic() { return useSyncExternalStore(fn => { listeners.add(fn); return () => listeners.delete(fn); }, () => state); }
 
 let kit: Promise<MusicKitInstance> | null = null;

@@ -12,6 +12,7 @@ import { useRoomChat } from '../lib/useRoomChat';
 import YouTubePlayer from '../components/YouTubePlayer';
 import AppleMusicPlayer from '../components/AppleMusicPlayer';
 import { AppleMusicSearch } from '../components/AppleMusicSearch';
+import { listenAlong } from '../components/AppleMusicPlayer';
 import { isApple } from '../lib/appleMusic';
 import { thumbnail } from '../lib/youtube';
 import { YouTubeSearch } from '../components/YouTubeSearch';
@@ -361,7 +362,7 @@ export default function RoomPage() {
         <Segments label="Search in" value={source} onChange={setSource} options={[{ value: 'youtube', label: 'YouTube' }, { value: 'apple', label: 'Apple Music' }]} />
         {source === 'youtube'
           ? <YouTubeSearch saved={space.playlists} onPlay={t => playNow(t)} onQueue={pb ? t => void space.queue(code, 'add', { videoId: t.videoId, title: t.title }).then(() => toast('Added to Up next', { icon: 'queue' })).catch(fail) : undefined} />
-          : <AppleMusicSearch onPlay={t => playNow(t)} onQueue={pb ? t => void space.queue(code, 'add', { videoId: t.videoId, title: t.title }).then(() => toast('Added to Up next', { icon: 'queue' })).catch(fail) : undefined} />}
+          : <AppleMusicSearch onPlay={t => { listenAlong(); playNow(t); }} onQueue={pb ? t => void space.queue(code, 'add', { videoId: t.videoId, title: t.title }).then(() => toast('Added to Up next', { icon: 'queue' })).catch(fail) : undefined} />}
       </div>
       {!watch.party.service && <StreamTiles onPick={s => pickService(s)} />}
       {others.length === 0 && <InviteCard room={room} />}

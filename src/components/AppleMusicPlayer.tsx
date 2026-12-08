@@ -6,16 +6,24 @@ import type { Playback } from '../lib/model';
 import { positionNow } from '../lib/model';
 import { useSpace } from '../lib/space';
 import type { PlayerEvents } from './YouTubePlayer';
-import { appleCatalogId, appleSong, connectAppleMusic, loadMusicKit, lookupSongs, musicKit, NOTE_ART, useAppleMusic, useAppleSongs } from '../lib/appleMusic';
+import { appleCatalogId, appleMusicConnected, appleSong, connectAppleMusic, loadMusicKit, lookupSongs, musicKit, NOTE_ART, useAppleMusic, useAppleSongs } from '../lib/appleMusic';
 import type { MusicKitInstance } from '../lib/appleMusic';
 import { Icon } from './Icon';
 
 const fmt = (s: number) => { const t = Math.max(0, Math.floor(s)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 
+// Once you've tapped "Listen along" (or picked a song yourself), later songs start by themselves while this tab is
+// open: no tap per song. (Browsers allow sound after you've interacted with the page.)
+let listening = false;
+const listeners = new Set<(on: boolean) => void>();
+/** You picked a song to play: start listening in this tab straight away. */
+export function listenAlong() { if (!listening && appleMusicConnected()) { listening = true; listeners.forEach(f => f(true)); } }
+
 export default function AppleMusicPlayer({ playback, volume = 100, events }: { playback: Playback; volume?: number; events: PlayerEvents; nudge?: number }) {
   const space = useSpace();
   const am = useAppleMusic(); useAppleSongs();
-  const [joined, setJoined] = useState(false);
+  const [joined, setJoined] = useState(listening);
+  useEffect(() => { const f = (on: boolean) => setJoined(on); listeners.add(f); return () => { listeners.delete(f); }; }, []);
   const [time, setTime] = useState(positionNow(playback));
   const [dur, setDur] = useState(0);
   const [note, setNote] = useState('');
@@ -126,7 +134,7 @@ export default function AppleMusicPlayer({ playback, volume = 100, events }: { p
       st.current.loading = id; st.current.quietUntil = Date.now() + 4000; st.current.expected = playing;
       await startSong(mk, id, playback);
       setNote(mk.previewOnly ? 'You’re hearing a preview. With an Apple Music subscription you hear the full song.' : '');
-      setJoined(true);
+      listening = true; setJoined(true);
     } catch { ev.current.onError?.('Apple Music couldn’t play this song right now.'); }
     finally { st.current.loading = ''; }
   };

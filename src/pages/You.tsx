@@ -8,6 +8,7 @@ import { Icon, IconName } from '../components/Icon';
 import { FeedbackSheet } from '../components/Feedback';
 import { LinkSheet } from '../components/LinkSheet';
 import { enableNotifications } from '../lib/webNotify';
+import { Billing, dayText, getBilling, partnerLink, planLine, removePartner } from '../lib/billing';
 
 export default function You() {
   const space = useSpace();
@@ -23,6 +24,8 @@ export default function You() {
   const [feedback, setFeedback] = useState(false);
   const [blockedOpen, setBlockedOpen] = useState(false);
   useEffect(() => setName(space.user.name), [space.user.name]);
+  const [billing, setBilling] = useState<Billing | null>(null);
+  useEffect(() => { getBilling(space.api).then(setBilling).catch(() => {}); }, [space.api]);
   const row = (icon: IconName, title: string, sub: string, action?: React.ReactNode, href?: string) => {
     const body = <><span className="center" style={{ width: 40, height: 40, borderRadius: 12, background: 'rgba(255,255,255,.06)', flex: 'none' }}><Icon name={icon} /></span><span className="grow"><span className="h3" style={{ display: 'block' }}>{title}</span><span className="small muted">{sub}</span></span>{action}</>;
     return href ? <a className="list-row" href={href} target="_blank" rel="noreferrer" style={{ color: 'var(--text)' }}>{body}<Icon name="fwd" size={16} /></a> : <div className="list-row">{body}</div>;
@@ -59,7 +62,7 @@ export default function You() {
 
     <div className="section-head"><h2 className="h2">Your plan</h2></div>
     <div className="glass panel col gap-16" style={{ padding: 20 }}>
-      {limits ? <>
+      {billing && billing.status !== 'off' ? <PlusPanel billing={billing} setBilling={setBilling} /> : limits ? <>
         <Usage label="Dens you host" used={space.plan.usage.rooms} max={limits.rooms} />
         <Usage label="Personal playlists" used={space.plan.usage.personalPlaylists} max={limits.personalPlaylists} />
         <p className="small muted">Watching, calls, private chat, games and goals are free. Plus — with unlimited dens and playlists — is coming soon.</p>
@@ -119,4 +122,28 @@ export default function You() {
 }
 function Usage({ label, used, max }: { label: string; used: number; max: number }) {
   return <div className="col gap-8"><div className="row between small"><span>{label}</span><span className="muted">{used} of {max}</span></div><div className="bar"><i style={{ width: `${Math.min(100, used / max * 100)}%`, background: used >= max ? 'var(--gold)' : 'var(--lav)' }} /></div></div>;
+}
+
+/** Denzyy Plus status once billing is on: trial/plan line, gift codes, and the partner seat. */
+function PlusPanel({ billing, setBilling }: { billing: Billing; setBilling: (b: Billing) => void }) {
+  const space = useSpace();
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  async function invite() {
+    setBusy(true);
+    try { const l = await partnerLink(space.api); await navigator.clipboard?.writeText(l.url).catch(() => {}); toast('Invite link copied. Send it to your person; it works for 7 days.'); }
+    catch (e) { toast((e as Error).message, { tone: 'error' }); } finally { setBusy(false); }
+  }
+  async function remove() {
+    setBusy(true);
+    try { setBilling(await removePartner(space.api)); toast('Removed. You can add someone again from here.'); } catch (e) { toast((e as Error).message, { tone: 'error' }); } finally { setBusy(false); }
+  }
+  return <>
+    <p style={{ fontWeight: 600 }}>{planLine(billing)}</p>
+    {billing.status === 'expired' && <p className="small muted">Your dens, chats and moments are still here. Get Denzyy Plus in the app to keep watching, calling and playing together.</p>}
+    {billing.canAddPartner && (billing.partner
+      ? <div className="row gap-12"><p className="grow small">Your person: <b>{billing.partner.name}</b>{billing.partnerChangeAfter ? <span className="muted"> · can change after {dayText(billing.partnerChangeAfter)}</span> : null}</p><Button size="sm" variant="secondary" busy={busy} onClick={() => void remove()}>Remove</Button></div>
+      : <div className="row gap-12"><p className="grow small">Your plan covers one more person.</p><Button size="sm" busy={busy} onClick={() => void invite()}>Add your person</Button></div>)}
+    <a className="small" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/redeem`}>Have a gift code? Redeem it →</a>
+  </>;
 }
